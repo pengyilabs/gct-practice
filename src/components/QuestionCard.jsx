@@ -14,10 +14,12 @@ export default function QuestionCard({
   selected,
   onSelect,
   onPlayAudio,
+  essayValue = '',
+  onEssayChange,
 }) {
   // answering is the only thing that opens the review: it stays for as long as
   // the answer exists, so there is nothing to collapse
-  const revealed = selected != null
+  const revealed = selected != null && q.type !== 'essay'
   const [revealTick, setRevealTick] = useState(0)
   const reviewRef = useRef(null)
   const isListening = q.audioStart != null
@@ -54,6 +56,8 @@ export default function QuestionCard({
           selected={selected}
           onSelect={choose}
           revealed={revealed}
+          essayValue={essayValue}
+          onEssayChange={onEssayChange}
         />
       </div>
 
@@ -66,7 +70,61 @@ export default function QuestionCard({
   )
 }
 
-function QContent({ q, base, selected, onSelect, revealed }) {
+function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayChange }) {
+  if (q.type === 'essay') {
+    const text = essayValue || ''
+    const count = text.replace(/\s/g, '').length
+    const need = q.minWords || 0
+    return (
+      <>
+        {q.image && (
+          <img
+            className="q-image"
+            src={base + q.image}
+            alt="第 71 题看图写作图片"
+            loading="eager"
+            decoding="async"
+          />
+        )}
+        <p className="q-prompt">{q.prompt}</p>
+        <textarea
+          className="essay-box"
+          value={text}
+          onChange={(e) => onEssayChange?.(e.target.value)}
+          placeholder={`请在这里写作，不少于 ${need} 字`}
+          rows={10}
+        />
+        <p className="essay-meta">
+          {count} 字{need ? ` / 至少 ${need} 字` : ''}
+          {need && count >= need ? ' · 已达字数要求' : ''}
+        </p>
+      </>
+    )
+  }
+
+  if (q.type === 'paraorder') {
+    return (
+      <>
+        <div className="para-list">
+          {Object.entries(q.paragraphs || {}).map(([key, text]) => (
+            <div className="para-item" key={key}>
+              <span className="para-key">{key}</span>
+              <span className="para-text">{text}</span>
+            </div>
+          ))}
+        </div>
+        <p className="q-prompt">{q.prompt}</p>
+        <ChoiceRow
+          q={q}
+          selected={selected}
+          onSelect={onSelect}
+          revealed={revealed}
+          variant="chip"
+        />
+      </>
+    )
+  }
+
   if (q.type === 'picture') {
     return (
       <>
@@ -147,7 +205,8 @@ function QContent({ q, base, selected, onSelect, revealed }) {
   // default: mcq
   return (
     <>
-      <p className="q-prompt">{q.prompt}</p>
+      {q.passage && <p className="q-passage">{q.passage}</p>}
+      {q.prompt && <p className="q-prompt">{q.prompt}</p>}
       <ChoiceRow
         q={q}
         selected={selected}

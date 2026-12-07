@@ -510,6 +510,76 @@ input {
   background: #fff;
 }
 
+.q-passage {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.para-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.para-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.para-key {
+  min-width: 16px;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.para-text {
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
+.essay-box {
+  width: 100%;
+  min-height: 220px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.85;
+  resize: vertical;
+}
+
+.essay-box:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.essay-meta {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.score-note {
+  margin: -6px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .word-chips {
   display: flex;
   flex-wrap: wrap;

@@ -2,6 +2,7 @@ export default function ScoreSummary({ pack, answers, score, onClose, onJump }) 
   const s = score || { total: 0, questionCount: pack.questions.length, bySection: {}, wrong: [] }
   const total = s.questionCount || pack.questions.length
   const pct = Math.round((s.total / total) * 100)
+  const writingCount = pack.questions.filter((q) => q.graded === false).length
 
   return (
     <div className="sheet-overlay" role="dialog" aria-label="成绩" onClick={onClose}>
@@ -16,6 +17,11 @@ export default function ScoreSummary({ pack, answers, score, onClose, onJump }) 
           </div>
         </div>
         <p className="score-pct">正确率 {pct}%</p>
+        {writingCount > 0 && (
+          <p className="score-note">
+            写作 {writingCount} 题不计入自动评分，请对照范文自行修改。
+          </p>
+        )}
 
         <div className="score-breakdown">
           {Object.entries(s.bySection || {}).map(([name, v]) => (
