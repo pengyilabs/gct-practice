@@ -25,5 +25,14 @@
     "questionCount": 65,
     "durationSec": 773,
     "path": "tests/gct-202611-3/pack.json"
+  },
+  {
+    "id": "hsk5-2026-sample",
+    "title": "HSK5 · 官方样卷（3.0）",
+    "level": "HSK5",
+    "language": "zh",
+    "questionCount": 72,
+    "durationSec": 6600,
+    "path": "tests/hsk5-2026-sample/pack.json"
   }
 ]

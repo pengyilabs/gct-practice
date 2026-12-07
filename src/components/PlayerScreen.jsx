@@ -11,6 +11,7 @@ export default function PlayerScreen() {
   const [error, setError] = useState(null)
 
   const [answers, setAnswers] = useState({})
+  const [essays, setEssays] = useState({})
   const [score, setScore] = useState(null)
   const [scoreOpen, setScoreOpen] = useState(false)
   const [gridOpen, setGridOpen] = useState(false)
@@ -38,6 +39,7 @@ export default function PlayerScreen() {
         const prog = loadProgress(p.id)
         if (prog) {
           setAnswers(prog.answers || {})
+          setEssays(prog.essays || {})
           setScore(prog.score || null)
         }
       })
@@ -60,21 +62,36 @@ export default function PlayerScreen() {
 
   // ---- persistence -----------------------------------------------------
   const persist = useCallback(
-    (nextAnswers, nextScore) => {
-      saveProgress(id, { answers: nextAnswers, score: nextScore })
+    (nextAnswers, nextScore, nextEssays) => {
+      saveProgress(id, {
+        answers: nextAnswers,
+        score: nextScore,
+        essays: nextEssays ?? essays,
+      })
     },
-    [id]
+    [id, essays]
   )
 
   const selectAnswer = useCallback(
     (n, key) => {
       setAnswers((prev) => {
         const next = { ...prev, [n]: key }
-        persist(next, score)
+        persist(next, score, essays)
         return next
       })
     },
-    [persist, score]
+    [persist, score, essays]
+  )
+
+  const changeEssay = useCallback(
+    (n, text) => {
+      setEssays((prev) => {
+        const next = { ...prev, [n]: text }
+        persist(answers, score, next)
+        return next
+      })
+    },
+    [persist, answers, score]
   )
 
   // ---- question = track helpers ---------------------------------------
@@ -162,8 +179,11 @@ export default function PlayerScreen() {
     if (!pack) return
     const bySection = {}
     let total = 0
+    let scored = 0
     const wrong = []
     for (const q of pack.questions) {
+      if (q.graded === false) continue
+      scored += 1
       const sec = pack.sections.find((s) => s.id === q.section)
       const name = sec ? sec.part : '其他'
       if (!bySection[name]) bySection[name] = { correct: 0, total: 0 }
@@ -175,11 +195,11 @@ export default function PlayerScreen() {
         wrong.push(q.n)
       }
     }
-    const s = { total, questionCount: pack.questions.length, bySection, wrong, at: Date.now() }
+    const s = { total, questionCount: scored, bySection, wrong, at: Date.now() }
     setScore(s)
-    persist(answers, s)
+    persist(answers, s, essays)
     setScoreOpen(true)
-  }, [pack, answers, persist])
+  }, [pack, answers, essays, persist])
 
   if (error) {
     return (
@@ -194,7 +214,9 @@ export default function PlayerScreen() {
   if (!pack) return <div className="screen screen-center"><p className="hint">正在加载练习…</p></div>
 
   const total = pack.questions.length
-  const answeredCount = pack.questions.filter((q) => answers[q.n] != null).length
+  const isDone = (q) =>
+    q.type === 'essay' ? (essays[q.n] || '').trim().length > 0 : answers[q.n] != null
+  const answeredCount = pack.questions.filter(isDone).length
   const base = `/tests/${pack.id}/`
   const sectionOf = (q) => pack.sections.find((s) => s.id === q.section)
   const focusSection = sectionOf(focusQ)
@@ -230,12 +252,12 @@ export default function PlayerScreen() {
                   {secQs.map((q) => (
                     <button
                       key={q.n}
-                      className={`q-side-chip ${answers[q.n] != null ? 'is-done' : ''} ${
+                      className={`q-side-chip ${isDone(q) ? 'is-done' : ''} ${
                         q.n === focusN ? 'is-focus' : ''
                       }`}
                       onClick={() => goTo(q.n)}
                       aria-current={q.n === focusN ? 'true' : undefined}
-                      aria-label={`第 ${q.n} 题${answers[q.n] != null ? '，已答' : ''}`}
+                      aria-label={`第 ${q.n} 题${isDone(q) ? '，已答' : ''}`}
                     >
                       {q.n}
                     </button>
@@ -282,6 +304,8 @@ export default function PlayerScreen() {
             selected={answers[focusQ.n]}
             onSelect={(key) => selectAnswer(focusQ.n, key)}
             onPlayAudio={playQuestion}
+            essayValue={essays[focusQ.n] || ''}
+            onEssayChange={(text) => changeEssay(focusQ.n, text)}
           />
         </div>
 
@@ -342,7 +366,7 @@ export default function PlayerScreen() {
               {pack.questions.map((q) => (
                 <button
                   key={q.n}
-                  className={`grid-chip ${answers[q.n] != null ? 'grid-answered' : ''} ${
+                  className={`grid-chip ${isDone(q) ? 'grid-answered' : ''} ${
                     q.n === focusN ? 'grid-focus' : ''
                   }`}
                   onClick={() => {

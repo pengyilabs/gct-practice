@@ -85,10 +85,12 @@ export default function HomeScreen({ manifest, error }) {
                   {prog && prog.score && (
                     <span
                       className={`score-badge ${
-                        prog.score.total >= 46 ? 'score-good' : 'score-bad'
+                        prog.score.total / (prog.score.questionCount || t.questionCount) >= 0.6
+                          ? 'score-good'
+                          : 'score-bad'
                       }`}
                     >
-                      上次 {prog.score.total}/{t.questionCount}
+                      上次 {prog.score.total}/{prog.score.questionCount || t.questionCount}
                     </span>
                   )}
                 </div>
