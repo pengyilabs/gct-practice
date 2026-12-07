@@ -1,0 +1,83 @@
+{
+  "id": "hskk5-2026-sample",
+  "title": "HSKK5 · 官方口语样卷（3.0）",
+  "level": "HSKK5",
+  "language": "zh",
+  "audio": "audio.mp3",
+  "durationSec": 1469,
+  "description": "HSK 3.0 五级口语官方样卷：听后复述 2 题、看图说话 1 题、回答问题 2 题，共 5 题，全部考试约 23 分钟（含 10 分钟准备时间）。",
+  "sections": [
+    {
+      "id": "part1",
+      "part": "第一部分",
+      "title": "听后复述",
+      "instruction": "每题先听一段话，然后在 1.5 分钟内复述你听到的内容。录音可在练习时反复播放。"
+    },
+    {
+      "id": "part2",
+      "part": "第二部分",
+      "title": "看图说话",
+      "instruction": "准备 3 分钟，然后根据图片讲述一个完整的故事，答题 2 分钟。"
+    },
+    {
+      "id": "part3",
+      "part": "第三部分",
+      "title": "回答问题",
+      "instruction": "每题准备 3.5 分钟，然后回答 2.5 分钟。"
+    }
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "section": "part1",
+      "type": "retell",
+      "title": "听后复述",
+      "prompt": "先听录音，然后用 1.5 分钟复述你听到的内容。",
+      "audioStart": 97.5,
+      "audioEnd": 149.8,
+      "prepSec": 0,
+      "answerSec": 90,
+      "reference": "有人去山中看望朋友。因为是第一次去，所以绕了很多弯路，用了很长时间才找到朋友的房子。朋友知道后，因为没能亲自前去迎接而感到抱歉。他却笑着说：虽然走了不少弯路，但也在这个过程中看到了许多风景。路边的野花、天空的白云，这些都令我心情愉快，我应该谢谢你才对。"
+    },
+    {
+      "n": 2,
+      "section": "part1",
+      "type": "retell",
+      "title": "听后复述",
+      "prompt": "先听录音，然后用 1.5 分钟复述你听到的内容。",
+      "audioStart": 239.5,
+      "audioEnd": 279.2,
+      "prepSec": 0,
+      "answerSec": 90,
+      "reference": "当孩子讲故事时，父母应该善于做孩子的听众。不管之前有没有听过，你都要表现出好像是第一次听到的那种新鲜感，甚至可以一边听一边好奇地发问。这样的小互动不仅能引起孩子的兴趣，更能让孩子获得阅读的成就感。如果能经常这样的话，父母会惊喜地发现孩子已经喜欢上了阅读。"
+    },
+    {
+      "n": 3,
+      "section": "part2",
+      "type": "picture",
+      "title": "看图说话",
+      "prompt": "请根据下面三幅图讲述一个完整的故事。",
+      "images": ["pic1.jpg", "pic2.jpg", "pic3.jpg"],
+      "prepSec": 180,
+      "answerSec": 120
+    },
+    {
+      "n": 4,
+      "section": "part3",
+      "type": "question",
+      "title": "回答问题",
+      "prompt": "你认为互联网对你的生活产生了哪些影响？",
+      "prepSec": 210,
+      "answerSec": 150
+    },
+    {
+      "n": 5,
+      "section": "part3",
+      "type": "question",
+      "title": "回答问题",
+      "prompt": "人们常说：“活到老，学到老。”你是怎么理解这句话的？请谈谈你的看法。",
+      "prepSec": 210,
+      "answerSec": 150
+    }
+  ]
+}

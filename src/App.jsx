@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import HomeScreen from './components/HomeScreen.jsx'
 import PlayerScreen from './components/PlayerScreen.jsx'
+import SpeakingScreen from './components/SpeakingScreen.jsx'
 
 export default function App() {
   const [manifest, setManifest] = useState(null)
+  const [speaking, setSpeaking] = useState(null)
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -17,14 +19,24 @@ export default function App() {
       .catch((e) => setError(e.message))
   }, [])
 
+  useEffect(() => {
+    fetch('/speaking/index.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setSpeaking)
+      .catch(() => setSpeaking([]))
+  }, [])
+
   return (
     <div className="app-shell">
       <Routes>
         <Route
           path="/"
-          element={<HomeScreen manifest={manifest} error={error} />}
+          element={
+            <HomeScreen manifest={manifest} speaking={speaking} error={error} />
+          }
         />
         <Route path="/test/:id" element={<PlayerScreen />} />
+        <Route path="/speaking/:id" element={<SpeakingScreen />} />
         <Route
           path="*"
           element={
