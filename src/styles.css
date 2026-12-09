@@ -391,6 +391,39 @@ input {
   white-space: nowrap;
 }
 
+.article-utils {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.article-utils .article-pack {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
 /* section context stays on one line so the question keeps the room */
 .article-kicker {
   margin: 0;
@@ -1042,6 +1075,13 @@ input {
   background: rgba(255, 255, 255, 0.05);
 }
 
+.ctrl-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 /* ---- segment scrub ---- */
 .scrub {
   padding: 10px 2px;
@@ -1488,6 +1528,30 @@ input {
   color: var(--muted);
 }
 
+.seg {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.seg-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 13px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seg-btn.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+
 .switch {
   flex: 0 0 auto;
   width: 46px;
@@ -1914,4 +1978,105 @@ input {
   .sp-actions .btn-danger {
     flex: 1 1 auto;
   }
+}
+
+/* ============ larger reading size (default) ============ */
+html[data-font='large'] .test-card-title {
+  font-size: 19.5px;
+}
+
+html[data-font='large'] .test-card-meta {
+  font-size: 13.5px;
+}
+
+html[data-font='large'] .article-title {
+  font-size: 17.5px;
+}
+
+html[data-font='large'] .article-lede {
+  font-size: 14.5px;
+}
+
+html[data-font='large'] .q-prompt {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+html[data-font='large'] .q-statement {
+  font-size: clamp(19.5px, 1.75vw, 24px);
+}
+
+html[data-font='large'] .q-passage {
+  font-size: 17.5px;
+}
+
+html[data-font='large'] .para-text {
+  font-size: 17px;
+}
+
+html[data-font='large'] .choice {
+  font-size: 18px;
+}
+
+html[data-font='large'] .choice-sentence {
+  font-size: 18px;
+}
+
+html[data-font='large'] .word-chip {
+  font-size: 17px;
+}
+
+html[data-font='large'] .essay-box {
+  font-size: 17.5px;
+}
+
+html[data-font='large'] .review-result {
+  font-size: 14.5px;
+}
+
+html[data-font='large'] .review-caption {
+  font-size: 12px;
+}
+
+html[data-font='large'] .review-text {
+  font-size: 15.5px;
+}
+
+html[data-font='large'] .review-pinyin {
+  font-size: 12.5px;
+}
+
+html[data-font='large'] .review-en {
+  font-size: 13.5px;
+}
+
+html[data-font='large'] .sp-instr {
+  font-size: 14px;
+}
+
+html[data-font='large'] .sp-prompt {
+  font-size: clamp(19px, 1.7vw, 22px);
+}
+
+html[data-font='large'] .sp-reference summary {
+  font-size: 13.5px;
+}
+
+html[data-font='large'] .sp-reference p {
+  font-size: 15.5px;
+}
+
+html[data-font='large'] .settings-name {
+  font-size: 16px;
+}
+
+html[data-font='large'] .settings-desc {
+  font-size: 13.5px;
+}
+
+html[data-font='large'] .settings-note {
+  font-size: 12.5px;
+}
+
+html[data-font='large'] .seg-btn {
+  font-size: 14px;
 }

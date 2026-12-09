@@ -112,6 +112,7 @@ export default function ControlBar({
   onRate,
   onGrid,
   onSubmit,
+  onSettings,
 }) {
   const cycleRate = () => onRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length])
   const [slow, setSlow] = useState(false)
@@ -210,16 +211,25 @@ export default function ControlBar({
           )}
         </div>
 
-        <button
-          className="ctrl-chip ctrl-grid"
-          onClick={onGrid}
-          aria-label={`题目导航，第 ${focusN} / ${total} 题`}
-        >
-          <span aria-hidden="true">▤</span>
-          <span>
-            {focusN}/{total}
-          </span>
-        </button>
+        <div className="ctrl-right">
+          <button
+            className="ctrl-chip"
+            onClick={onSettings}
+            aria-label="打开设置"
+          >
+            <span aria-hidden="true">⚙</span>
+          </button>
+          <button
+            className="ctrl-chip ctrl-grid"
+            onClick={onGrid}
+            aria-label={`题目导航，第 ${focusN} / ${total} 题`}
+          >
+            <span aria-hidden="true">▤</span>
+            <span>
+              {focusN}/{total}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   )

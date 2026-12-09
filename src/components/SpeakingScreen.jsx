@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import SettingsSheet from './SettingsSheet.jsx'
 import { fmtTime, loadProgress, saveProgress } from '../lib/storage.js'
 
 function pickMime() {
@@ -22,6 +23,7 @@ export default function SpeakingScreen() {
   const [recUrl, setRecUrl] = useState(null)
   const [micError, setMicError] = useState(null)
   const [audioPlaying, setAudioPlaying] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   const audioRef = useRef(null)
   const timerRef = useRef(null)
@@ -256,7 +258,16 @@ export default function SpeakingScreen() {
           <Link className="cancel-btn" to="/">
             ← 返回首页
           </Link>
-          <span className="article-pack">{pack.title}</span>
+          <div className="article-utils">
+            <span className="article-pack">{pack.title}</span>
+            <button
+              className="icon-btn"
+              onClick={() => setSettingsOpen(true)}
+              aria-label="打开设置"
+            >
+              ⚙
+            </button>
+          </div>
         </div>
         <h1 className="sp-heading">口语专项练习</h1>
         <p className="sp-sub">{pack.description}</p>
@@ -449,6 +460,8 @@ export default function SpeakingScreen() {
       >
         <track kind="captions" />
       </audio>
+
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
     </div>
   )
 }

@@ -20,6 +20,7 @@ export default function SettingsSheet({ onClose }) {
   const [settings, setSettings] = useState(loadSettings)
 
   const toggle = (key) => setSettings(saveSettings({ [key]: !settings[key] }))
+  const setFont = (fontSize) => setSettings(saveSettings({ fontSize }))
 
   return (
     <div className="sheet-overlay" role="dialog" aria-label="设置" onClick={onClose}>
@@ -30,6 +31,31 @@ export default function SettingsSheet({ onClose }) {
           <button className="settings-close" onClick={onClose} aria-label="关闭设置">
             ✕
           </button>
+        </div>
+
+        <div className="settings-row">
+          <div className="settings-copy">
+            <p className="settings-name">字体大小</p>
+            <p className="settings-desc">题目、选项和解析的字号</p>
+          </div>
+          <div className="seg" role="group" aria-label="字体大小">
+            <button
+              type="button"
+              className={`seg-btn ${settings.fontSize === 'small' ? 'is-active' : ''}`}
+              aria-pressed={settings.fontSize === 'small'}
+              onClick={() => setFont('small')}
+            >
+              标准
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${settings.fontSize !== 'small' ? 'is-active' : ''}`}
+              aria-pressed={settings.fontSize !== 'small'}
+              onClick={() => setFont('large')}
+            >
+              大
+            </button>
+          </div>
         </div>
 
         <div className="settings-row">

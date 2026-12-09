@@ -1,6 +1,6 @@
 const KEY = 'gct.settings'
 
-const DEFAULTS = { pinyin: false, english: false }
+const DEFAULTS = { pinyin: false, english: false, fontSize: 'large' }
 
 export function loadSettings() {
   try {
@@ -11,6 +11,11 @@ export function loadSettings() {
   }
 }
 
+export function applyFontSize(value) {
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.font = value === 'small' ? 'small' : 'large'
+}
+
 export function saveSettings(patch) {
   const next = { ...loadSettings(), ...patch }
   try {
@@ -18,5 +23,6 @@ export function saveSettings(patch) {
   } catch {
     // storage unavailable (private mode): keep the in-memory value only
   }
+  if (patch.fontSize) applyFontSize(next.fontSize)
   return next
 }
