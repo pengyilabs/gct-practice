@@ -296,53 +296,6 @@ export default function PlayerScreen() {
 
   return (
     <div className="screen player-screen">
-      <aside className="q-side" aria-label="题目列表">
-        <div className="q-side-head">
-          <p className="q-side-pack">{pack.title}</p>
-          <p className="q-side-progress">
-            已答 {answeredCount} / {total}
-          </p>
-          <div className="q-side-bar">
-            <i style={{ width: `${(answeredCount / total) * 100}%` }} />
-          </div>
-        </div>
-
-        <nav className="q-side-list">
-          {pack.sections.map((sec) => {
-            const secQs = pack.questions.filter((q) => q.section === sec.id)
-            if (!secQs.length) return null
-            return (
-              <div className="q-side-group" key={sec.id}>
-                <p className="q-side-sec">
-                  {sec.part} · {sec.title}
-                </p>
-                <div className="q-side-chips">
-                  {secQs.map((q) => (
-                    <button
-                      key={q.n}
-                      className={`q-side-chip ${isDone(q) ? 'is-done' : ''} ${
-                        q.n === focusN ? 'is-focus' : ''
-                      }`}
-                      onClick={() => goTo(q.n)}
-                      aria-current={q.n === focusN ? 'true' : undefined}
-                      aria-label={`第 ${q.n} 题${isDone(q) ? '，已答' : ''}`}
-                    >
-                      {q.n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
-        </nav>
-
-        <div className="q-side-foot">
-          <button className="btn-primary q-side-submit" onClick={submit}>
-            交卷
-          </button>
-        </div>
-      </aside>
-
       <div className="player-main">
         <div className="q-focus">
           {focusSection && (
@@ -424,31 +377,63 @@ export default function PlayerScreen() {
         <div
           className="sheet-overlay"
           role="dialog"
-          aria-label="答题卡"
+          aria-label="题目导航"
           onClick={() => setGridOpen(false)}
         >
           <div className="score-sheet grid-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="sheet-handle" aria-hidden="true" />
-            <h2 className="score-title">答题卡</h2>
-            <p className="hint">
-              已答 {answeredCount} / {total} · 点击题号跳转
-            </p>
-            <div className="grid-chips">
-              {pack.questions.map((q) => (
-                <button
-                  key={q.n}
-                  className={`grid-chip ${isDone(q) ? 'grid-answered' : ''} ${
-                    q.n === focusN ? 'grid-focus' : ''
-                  }`}
-                  onClick={() => {
-                    setGridOpen(false)
-                    goTo(q.n)
-                  }}
-                >
-                  {q.n}
-                </button>
-              ))}
+            <h2 className="score-title">题目导航</h2>
+            <div className="grid-progress">
+              <div className="grid-progress-head">
+                <span className="grid-progress-pack">{pack.title}</span>
+                <span>
+                  已答 {answeredCount} / {total}
+                </span>
+              </div>
+              <div className="grid-progress-track">
+                <i style={{ width: `${(answeredCount / total) * 100}%` }} />
+              </div>
             </div>
+
+            {pack.sections.map((sec) => {
+              const secQs = pack.questions.filter((q) => q.section === sec.id)
+              if (!secQs.length) return null
+              return (
+                <section className="grid-section" key={sec.id}>
+                  <h3 className="grid-section-title">
+                    {sec.part} · {sec.title}
+                  </h3>
+                  <div className="grid-chips">
+                    {secQs.map((q) => (
+                      <button
+                        key={q.n}
+                        className={`grid-chip ${isDone(q) ? 'grid-answered' : ''} ${
+                          q.n === focusN ? 'grid-focus' : ''
+                        }`}
+                        onClick={() => {
+                          setGridOpen(false)
+                          goTo(q.n)
+                        }}
+                        aria-current={q.n === focusN ? 'true' : undefined}
+                        aria-label={`第 ${q.n} 题${isDone(q) ? '，已答' : ''}`}
+                      >
+                        {q.n}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )
+            })}
+
+            <button
+              className="btn-primary grid-submit"
+              onClick={() => {
+                setGridOpen(false)
+                submit()
+              }}
+            >
+              交卷
+            </button>
           </div>
         </div>
       )}
