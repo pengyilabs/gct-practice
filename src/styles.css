@@ -145,9 +145,9 @@ input {
 .hero-title {
   margin: 0;
   font-size: clamp(28px, 3.6vw, 42px);
-  line-height: 1.2;
+  line-height: 1.15;
   font-weight: 900;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
 }
 
 .hero-accent {
@@ -305,8 +305,8 @@ input {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 200px;
-  margin: 4px clamp(20px, 5vw, 72px) 22px;
+  min-height: clamp(300px, 44vh, 430px);
+  margin: 4px clamp(20px, 5vw, 72px) 26px;
   border-radius: 24px;
   overflow: hidden;
   text-decoration: none;
@@ -322,8 +322,8 @@ input {
 }
 
 .featured .cover-glyph {
-  font-size: 200px;
-  opacity: 0.16;
+  font-size: clamp(220px, 24vw, 380px);
+  opacity: 0.13;
 }
 
 .featured:hover .cover {
@@ -347,42 +347,68 @@ input {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 24px clamp(18px, 3vw, 32px);
+  padding: 32px clamp(22px, 3.5vw, 44px);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 10px;
 }
 
 .featured-kicker {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   color: var(--accent-2);
 }
 
 .featured-title {
   margin: 0;
-  font-size: clamp(20px, 2.4vw, 28px);
+  max-width: 18ch;
+  font-size: clamp(26px, 3.6vw, 44px);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .featured-meta {
   margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
   font-size: var(--fs-meta);
   color: var(--muted);
+}
+
+.featured-count {
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .featured-cta {
   position: relative;
   flex: 0 0 auto;
-  margin: 0 22px 24px 0;
-  padding: 10px 20px;
+  margin: 0 28px 30px 0;
+  padding: 13px 26px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
+}
+
+.featured-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.featured-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
 }
 
 /* ---- library ---- */
@@ -430,9 +456,10 @@ input {
 
 .tile-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .tile-meta {
@@ -544,20 +571,23 @@ input {
 .np {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .np .cover {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   flex: 0 0 auto;
 }
 
 .np .cover-glyph {
-  font-size: 15px;
-  bottom: -3px;
+  font-size: 17px;
+  bottom: -4px;
   right: -1px;
   opacity: 0.5;
 }

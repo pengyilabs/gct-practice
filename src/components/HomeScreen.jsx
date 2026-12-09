@@ -45,7 +45,8 @@ export default function HomeScreen({ manifest, speaking, error }) {
       const n = prog?.answers ? Object.keys(prog.answers).length : 0
       if (!pick || n > pick.n) pick = { t, n }
     }
-    return pick.n > 0 ? pick.t : all[0]
+    const t = pick.n > 0 ? pick.t : all[0]
+    return { t, answered: pick.t === t ? pick.n : 0 }
   }, [all])
 
   const tests = useMemo(() => {
@@ -62,6 +63,14 @@ export default function HomeScreen({ manifest, speaking, error }) {
   }, [all, query, level])
 
   const showFeatured = featured && !query.trim() && level === '全部'
+  const featuredTotal = featured
+    ? featured.t.kind === 'speaking'
+      ? featured.t.taskCount
+      : featured.t.questionCount
+    : 0
+  const featuredPct = featuredTotal
+    ? Math.min(100, Math.round((featured.answered / featuredTotal) * 100))
+    : 0
 
   return (
     <div className="screen home-screen">
@@ -110,15 +119,23 @@ export default function HomeScreen({ manifest, speaking, error }) {
       {!manifest && !error && <p className="hint">正在加载练习列表…</p>}
 
       {showFeatured && (
-        <Link to={packHref(featured)} className="featured">
-          <PackCover level={featured.level} seed={featured.id} />
+        <Link to={packHref(featured.t)} className="featured">
+          <PackCover level={featured.t.level} seed={featured.t.id} />
           <span className="featured-scrim" />
           <div className="featured-body">
-            <span className="featured-kicker">继续练习 · {featured.level}</span>
-            <h2 className="featured-title">{featured.title}</h2>
-            <p className="featured-meta">{packMeta(featured)}</p>
+            <span className="featured-kicker">继续练习 · {featured.t.level}</span>
+            <h2 className="featured-title">{featured.t.title}</h2>
+            <p className="featured-meta">
+              {packMeta(featured.t)}
+              <span className="featured-count">
+                已答 {featured.answered} / {featuredTotal}
+              </span>
+            </p>
           </div>
           <span className="featured-cta">继续</span>
+          <span className="featured-progress" aria-hidden="true">
+            <span style={{ width: `${featuredPct}%` }} />
+          </span>
         </Link>
       )}
 
