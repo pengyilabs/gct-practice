@@ -19,6 +19,7 @@ export default function WordSheet({ word, onClose }) {
   const entries = word.entries || []
   const [pick, setPick] = useState(0)
   const [replays, setReplays] = useState({})
+  const [armRemove, setArmRemove] = useState(false)
   const vocab = useVocab()
 
   const entry = entries[pick] || null
@@ -42,6 +43,7 @@ export default function WordSheet({ word, onClose }) {
   // a different reading means different characters: start the drawings fresh
   useEffect(() => {
     setReplays({})
+    setArmRemove(false)
   }, [entry?.w])
 
   const save = () => {
@@ -156,11 +158,15 @@ export default function WordSheet({ word, onClose }) {
           </button>
           <button
             type="button"
-            className={`word-save ${saved ? 'is-saved' : ''}`}
-            onClick={save}
+            className={`word-save ${saved ? 'is-saved' : ''} ${armRemove ? 'is-armed' : ''}`}
+            onClick={saved && !armRemove ? () => setArmRemove(true) : save}
             disabled={!entry}
           >
-            {saved ? '已加入生词本 · 点击移除' : '加入生词本'}
+            {!saved
+              ? '加入生词本'
+              : armRemove
+                ? '再次点击确认移除'
+                : '已加入生词本 · 点击移除'}
           </button>
         </div>
       </div>
