@@ -878,7 +878,34 @@ input {
 
 /* ---- answer feedback (shown once the answer is revealed) ---- */
 .choice-correct {
-  background: rgba(143, 178, 214, 0.14);
+  background-color: rgba(143, 178, 214, 0.10);
+  background-image: linear-gradient(
+    100deg,
+    rgba(143, 178, 214, 0.30) 0%,
+    rgba(143, 178, 214, 0.10) 52%,
+    rgba(143, 178, 214, 0.02) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  box-shadow: inset 0 0 0 1px rgba(143, 178, 214, 0.24),
+    0 14px 34px rgba(72, 116, 168, 0.16);
+  animation: correct-sweep 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes correct-sweep {
+  0% {
+    background-position: 100% 0;
+    transform: scale(0.982);
+    box-shadow: inset 0 0 0 1px rgba(143, 178, 214, 0.05),
+      0 0 0 rgba(72, 116, 168, 0);
+  }
+  45% {
+    transform: scale(1.008);
+  }
+  100% {
+    background-position: 0% 0;
+    transform: scale(1);
+  }
 }
 
 .choice-wrong {
@@ -888,6 +915,34 @@ input {
 .choice-correct .choice-key {
   background: var(--green);
   color: var(--accent-ink);
+  animation: key-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes key-pop {
+  0% {
+    transform: scale(0.78);
+  }
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.choice-correct .choice-mark {
+  animation: mark-in 360ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+@keyframes mark-in {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 .choice-wrong .choice-key {
