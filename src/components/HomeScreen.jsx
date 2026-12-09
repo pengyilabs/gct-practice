@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loadProgress, fmtTime } from '../lib/storage.js'
+import { useVocab } from '../lib/vocab.js'
 import SettingsSheet from './SettingsSheet.jsx'
 import ExamIntroSheet from './ExamIntroSheet.jsx'
 import PackCover from './PackCover.jsx'
@@ -18,6 +20,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
   const [level, setLevel] = useState('全部')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [intro, setIntro] = useState(null)
+  const vocab = useVocab()
 
   const all = useMemo(
     () => [
@@ -72,13 +75,22 @@ export default function HomeScreen({ manifest, speaking, error }) {
   return (
     <div className="screen home-screen">
       <header className="home-hero">
-        <button
-          className="home-settings"
-          onClick={() => setSettingsOpen(true)}
-          aria-label="打开设置"
-        >
-          <GearIcon size={13} /> 设置
-        </button>
+        <div className="home-actions">
+          <Link
+            className="home-settings"
+            to="/vocab"
+            aria-label={`生词本，已收 ${vocab.length} 个词`}
+          >
+            生词本{vocab.length > 0 ? ` ${vocab.length}` : ''}
+          </Link>
+          <button
+            className="home-settings"
+            onClick={() => setSettingsOpen(true)}
+            aria-label="打开设置"
+          >
+            <GearIcon size={13} /> 设置
+          </button>
+        </div>
         <div className="hero-badge">UESTC · GCT</div>
         <h1 className="hero-title">
           汉语听力<span className="hero-accent">阅读</span>练习

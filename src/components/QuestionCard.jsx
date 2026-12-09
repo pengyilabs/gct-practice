@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ReviewBlock from './ReviewBlock.jsx'
+import TappableText from './TappableText.jsx'
 
 // the bar is taller on phones (extra strip under the Netlify badge), so the
 // clearance is measured instead of hard-coded
@@ -14,6 +15,7 @@ export default function QuestionCard({
   selected,
   onSelect,
   onPlayAudio,
+  source,
   essayValue = '',
   onEssayChange,
 }) {
@@ -62,6 +64,7 @@ export default function QuestionCard({
           selected={selected}
           onSelect={choose}
           revealed={revealed}
+          source={source}
           essayValue={essayValue}
           onEssayChange={onEssayChange}
         />
@@ -69,14 +72,14 @@ export default function QuestionCard({
 
       {revealed && (
         <div ref={reviewRef}>
-          <ReviewBlock question={q} selected={selected} />
+          <ReviewBlock question={q} selected={selected} source={source} />
         </div>
       )}
     </article>
   )
 }
 
-function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayChange }) {
+function QContent({ q, base, selected, onSelect, revealed, source, essayValue, onEssayChange }) {
   if (q.type === 'essay') {
     const text = essayValue || ''
     const count = text.replace(/\s/g, '').length
@@ -92,7 +95,9 @@ function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayCh
             decoding="async"
           />
         )}
-        <p className="q-prompt">{q.prompt}</p>
+        <p className="q-prompt">
+          <TappableText text={q.prompt} source={source} />
+        </p>
         <textarea
           className="essay-box"
           value={text}
@@ -115,11 +120,15 @@ function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayCh
           {Object.entries(q.paragraphs || {}).map(([key, text]) => (
             <div className="para-item" key={key}>
               <span className="para-key">{key}</span>
-              <span className="para-text">{text}</span>
+              <span className="para-text">
+                <TappableText text={text} context={text} source={source} />
+              </span>
             </div>
           ))}
         </div>
-        <p className="q-prompt">{q.prompt}</p>
+        <p className="q-prompt">
+          <TappableText text={q.prompt} source={source} />
+        </p>
         <ChoiceRow
           q={q}
           selected={selected}
@@ -159,7 +168,7 @@ function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayCh
       <>
         <p className="q-statement">
           <span className="star">★</span>
-          {q.prompt}
+          <TappableText text={q.prompt} source={source} />
         </p>
         <ChoiceRow
           q={q}
@@ -196,7 +205,9 @@ function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayCh
   if (q.type === 'char') {
     return (
       <>
-        <p className="q-statement q-blank-sentence">{q.prompt}</p>
+        <p className="q-statement q-blank-sentence">
+          <TappableText text={q.prompt} source={source} />
+        </p>
         <ChoiceRow
           q={q}
           selected={selected}
@@ -211,7 +222,11 @@ function QContent({ q, base, selected, onSelect, revealed, essayValue, onEssayCh
   // default: mcq
   return (
     <>
-      {q.passage && <p className="q-passage">{q.passage}</p>}
+      {q.passage && (
+        <p className="q-passage">
+          <TappableText text={q.passage} context={q.passage} source={source} />
+        </p>
+      )}
       {q.prompt && <p className="q-prompt">{q.prompt}</p>}
       <ChoiceRow
         q={q}

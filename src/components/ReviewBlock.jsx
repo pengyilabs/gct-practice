@@ -1,7 +1,7 @@
 import Annotated from './Annotated.jsx'
 import { loadSettings } from '../lib/settings.js'
 
-export default function ReviewBlock({ question: q, selected }) {
+export default function ReviewBlock({ question: q, selected, source }) {
   const isRight = selected === q.answer
   const { pinyin: showPinyin, english: showEnglish } = loadSettings()
 
@@ -21,6 +21,7 @@ export default function ReviewBlock({ question: q, selected }) {
                 text={line}
                 showPinyin={showPinyin}
                 en={showEnglish ? q.transcriptEn?.[i] : null}
+                source={source}
               />
             ))}
           </div>
@@ -35,9 +36,14 @@ export default function ReviewBlock({ question: q, selected }) {
               text={q.explanation}
               showPinyin={showPinyin}
               en={showEnglish ? q.explanationEn : null}
+              source={source}
             />
           </div>
         </>
+      )}
+
+      {(q.transcript?.length > 0 || q.explanation) && (
+        <p className="review-hint">轻点原文里的词语，可查释义并收进生词本。</p>
       )}
     </div>
   )

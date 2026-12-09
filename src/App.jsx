@@ -3,6 +3,8 @@ import { Routes, Route, Link } from 'react-router-dom'
 import HomeScreen from './components/HomeScreen.jsx'
 import PlayerScreen from './components/PlayerScreen.jsx'
 import SpeakingScreen from './components/SpeakingScreen.jsx'
+import VocabScreen from './components/VocabScreen.jsx'
+import { WordLookupProvider } from './components/WordLookup.jsx'
 
 export default function App() {
   const [manifest, setManifest] = useState(null)
@@ -28,27 +30,30 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Routes>
+      <WordLookupProvider>
+        <Routes>
         <Route
           path="/"
           element={
             <HomeScreen manifest={manifest} speaking={speaking} error={error} />
           }
         />
-        <Route path="/test/:id" element={<PlayerScreen />} />
-        <Route path="/speaking/:id" element={<SpeakingScreen />} />
-        <Route
-          path="*"
-          element={
-            <div className="screen-center">
-              <p>页面不存在</p>
-              <Link className="btn-primary" to="/">
-                返回首页
-              </Link>
-            </div>
-          }
-        />
-      </Routes>
+          <Route path="/test/:id" element={<PlayerScreen />} />
+          <Route path="/speaking/:id" element={<SpeakingScreen />} />
+          <Route path="/vocab" element={<VocabScreen />} />
+          <Route
+            path="*"
+            element={
+              <div className="screen-center">
+                <p>页面不存在</p>
+                <Link className="btn-primary" to="/">
+                  返回首页
+                </Link>
+              </div>
+            }
+          />
+        </Routes>
+      </WordLookupProvider>
     </div>
   )
 }

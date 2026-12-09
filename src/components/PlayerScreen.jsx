@@ -6,6 +6,7 @@ import ScoreSummary from './ScoreSummary.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
 import PackCover from './PackCover.jsx'
 import { loadProgress, saveProgress } from '../lib/storage.js'
+import { loadDict } from '../lib/dict.js'
 
 export default function PlayerScreen() {
   const { id } = useParams()
@@ -60,6 +61,12 @@ export default function PlayerScreen() {
       alive = false
     }
   }, [id])
+
+  // the dictionary is only needed once a word is tapped, but fetching it while
+  // the pack loads keeps the first tap instant
+  useEffect(() => {
+    loadDict()
+  }, [])
 
   // ---- warm the image cache so picture questions switch instantly -------
   useEffect(() => {
@@ -328,6 +335,7 @@ export default function PlayerScreen() {
             key={focusQ.n}
             question={focusQ}
             base={base}
+            source={`${pack.title} · 第 ${focusQ.n} 题`}
             selected={answers[focusQ.n]}
             onSelect={(key) => selectAnswer(focusQ.n, key)}
             onPlayAudio={playQuestion}

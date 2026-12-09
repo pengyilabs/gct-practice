@@ -17,3 +17,9 @@
   for = "/tests/*/audio.mp3"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# The lookup dictionary is a single large, rarely changed file
+[[headers]]
+  for = "/dictionary/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

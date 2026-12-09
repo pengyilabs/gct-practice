@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import TappableText from './TappableText.jsx'
 
 const HAN = /[\u4e00-\u9fff]/
 
-export default function Annotated({ text, showPinyin, en }) {
+export default function Annotated({ text, showPinyin, en, source }) {
   const [py, setPy] = useState(null)
 
   // pinyin-pro carries a large dictionary, so it is only fetched once someone
@@ -22,10 +23,21 @@ export default function Annotated({ text, showPinyin, en }) {
     }
   }, [text, showPinyin])
 
+  // dialogue lines start with a speaker label; those characters are not words
+  // the reader would ever look up, so they stay outside the tappable body
+  const turn = /^([男女问答])[：:]\s*/.exec(text)
+
   return (
     <>
       {py && <p className="review-pinyin">{py}</p>}
-      <p className="review-line">{text}</p>
+      <p className="review-line">
+        {turn && <span className="review-turn">{turn[1]}：</span>}
+        <TappableText
+          text={turn ? text.slice(turn[0].length) : text}
+          context={text}
+          source={source}
+        />
+      </p>
       {en && <p className="review-en">{en}</p>}
     </>
   )
