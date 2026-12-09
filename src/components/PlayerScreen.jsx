@@ -4,6 +4,7 @@ import QuestionCard from './QuestionCard.jsx'
 import ControlBar from './ControlBar.jsx'
 import ScoreSummary from './ScoreSummary.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
+import PackCover from './PackCover.jsx'
 import { loadProgress, saveProgress } from '../lib/storage.js'
 
 export default function PlayerScreen() {
@@ -304,9 +305,12 @@ export default function PlayerScreen() {
             <header className="article-head">
               <div className="article-nav">
                 <button className="cancel-btn" onClick={() => setConfirmExit(true)}>
-                  ✕ 退出练习
+                  × 退出练习
                 </button>
-                <span className="article-pack">{pack.title}</span>
+                <div className="np">
+                  <PackCover level={pack.level} />
+                  <span className="np-pack">{pack.title}</span>
+                </div>
               </div>
               <h2 className="article-title">
                 <span className="article-kicker">{kicker}</span>
