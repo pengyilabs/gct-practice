@@ -3,7 +3,7 @@
  "title": "HSK5 · 官方样卷（3.0）",
  "level": "HSK5",
  "language": "zh",
- "audio": "audio.mp3",
+ "audio": "audio.m4a",
  "audioDuration": 1591.98,
  "timeLimitMin": 105,
  "sections": [
@@ -2382,5 +2382,6 @@
    "prompt": "话题作文：尝试可能会成功，也可能会失败，但不去试一试就永远不会成功。请写一篇不少于 200 字的作文，分享你曾经做过的一次尝试，以及你尝试后的感受。",
    "minWords": 200
   }
- ]
+ ],
+ "audioFallback": "audio.mp3"
 }

@@ -1,25 +1,69 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { fmtTime } from '../lib/storage.js'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
 function TrackScrub({ currentTime, duration, onSeek }) {
   const trackRef = useRef(null)
+  const dragging = useRef(false)
+  const previewRef = useRef(null)
+  const [preview, setPreview] = useState(null)
   const len = Math.max(0, duration)
-  const cur = Math.min(Math.max(currentTime, 0), len)
+  const shown = preview != null ? preview : currentTime
+  const cur = Math.min(Math.max(shown, 0), len)
   const pct = len > 0 ? (cur / len) * 100 : 0
 
-  const seekFromEvent = useCallback(
+  const timeFromEvent = useCallback(
     (e) => {
       const el = trackRef.current
-      if (!el || len <= 0) return
+      if (!el || len <= 0) return null
       const rect = el.getBoundingClientRect()
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left
-      const frac = Math.max(0, Math.min(1, x / rect.width))
-      onSeek(frac * len)
+      const clientX = e.touches?.[0]?.clientX ?? e.clientX
+      const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+      return frac * len
     },
-    [len, onSeek]
+    [len]
   )
+
+  const start = (e) => {
+    const t = timeFromEvent(e)
+    if (t == null) return
+    dragging.current = true
+    previewRef.current = t
+    setPreview(t)
+  }
+
+  const move = (e) => {
+    if (!dragging.current) return
+    const t = timeFromEvent(e)
+    if (t == null) return
+    previewRef.current = t
+    setPreview(t)
+  }
+
+  // only commit the seek on release: dragging used to fire dozens of seeks,
+  // which left iPad Safari stuck waiting on a cancelled range request
+  const finish = () => {
+    if (!dragging.current) return
+    dragging.current = false
+    const t = previewRef.current
+    previewRef.current = null
+    setPreview(null)
+    if (t != null) onSeek(t)
+  }
+
+  const onMouseDown = (e) => {
+    e.preventDefault()
+    start(e)
+    const onMove = (ev) => move(ev)
+    const onUp = () => {
+      finish()
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+    }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+  }
 
   return (
     <div
@@ -30,19 +74,13 @@ function TrackScrub({ currentTime, duration, onSeek }) {
       aria-valuemin={0}
       aria-valuemax={Math.round(len)}
       aria-valuenow={Math.round(cur)}
+      aria-disabled={len <= 0}
       tabIndex={0}
-      onMouseDown={(e) => {
-        seekFromEvent(e)
-        const move = (ev) => seekFromEvent(ev)
-        const up = () => {
-          window.removeEventListener('mousemove', move)
-          window.removeEventListener('mouseup', up)
-        }
-        window.addEventListener('mousemove', move)
-        window.addEventListener('mouseup', up)
-      }}
-      onTouchStart={seekFromEvent}
-      onTouchMove={seekFromEvent}
+      onMouseDown={onMouseDown}
+      onTouchStart={start}
+      onTouchMove={move}
+      onTouchEnd={finish}
+      onTouchCancel={finish}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') onSeek(Math.max(0, cur - 5))
         if (e.key === 'ArrowRight') onSeek(Math.min(len, cur + 5))
@@ -63,8 +101,11 @@ export default function ControlBar({
   currentTime,
   duration,
   playing,
+  buffering,
+  audioError,
   rate,
   onToggle,
+  onRetry,
   onPrev,
   onNext,
   onSeek,
@@ -73,6 +114,17 @@ export default function ControlBar({
   onSubmit,
 }) {
   const cycleRate = () => onRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length])
+  const [slow, setSlow] = useState(false)
+
+  // if a seek sits on "buffering" for too long, give the user a way out
+  useEffect(() => {
+    if (!buffering) {
+      setSlow(false)
+      return
+    }
+    const t = setTimeout(() => setSlow(true), 8000)
+    return () => clearTimeout(t)
+  }, [buffering])
 
   return (
     <div className={`ctrl-bar ${hasAudio ? '' : 'ctrl-bar-quiet'}`}>
@@ -81,6 +133,32 @@ export default function ControlBar({
           <span className="ctrl-time">{fmtTime(currentTime)}</span>
           <TrackScrub currentTime={currentTime} duration={duration} onSeek={onSeek} />
           <span className="ctrl-time">{fmtTime(duration)}</span>
+        </div>
+      )}
+
+      {hasAudio && (buffering || audioError) && (
+        <div
+          className={`ctrl-status ${audioError ? 'is-error' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          {audioError ? (
+            <>
+              音频加载失败
+              <button className="ctrl-retry" onClick={onRetry}>
+                重试
+              </button>
+            </>
+          ) : (
+            <>
+              缓冲中…
+              {slow && (
+                <button className="ctrl-retry" onClick={onRetry}>
+                  加载较慢，重试
+                </button>
+              )}
+            </>
+          )}
         </div>
       )}
 
@@ -111,11 +189,14 @@ export default function ControlBar({
           {hasAudio && (
             <button
               className="ctrl-play"
-              onClick={onToggle}
-              disabled={duration <= 0}
-              aria-label={playing ? '暂停' : '播放'}
+              onClick={audioError ? onRetry : onToggle}
+              disabled={duration <= 0 && !audioError}
+              aria-label={
+                audioError ? '重试加载音频' : playing ? '暂停' : '播放'
+              }
+              aria-busy={buffering}
             >
-              {playing ? '❚❚' : '▶'}
+              {audioError ? '↻' : buffering ? '…' : playing ? '❚❚' : '▶'}
             </button>
           )}
           {focusN >= total ? (
