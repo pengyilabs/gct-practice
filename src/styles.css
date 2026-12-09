@@ -1,18 +1,18 @@
 /* ============ design tokens ============ */
 :root {
-  /* warm ink: the page temperature comes from the neutrals, not from a hue */
-  --bg: #0c0e0c;
-  --surface: #151814;
-  --surface-2: #1c201a;
-  --line: rgba(255, 255, 255, 0.055);
-  --text: #ece9df;
-  --muted: #8b8e81;
-  /* one accent: celadon. it doubles as the "correct answer" colour */
-  --accent: #7cb193;
-  --accent-2: #a9cdb6;
-  --accent-ink: #0a1611;
-  --green: #7cb193;
-  --red: #c08072;
+  /* neutral graphite ladder: depth comes from surface steps, not borders */
+  --bg: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --line: rgba(255, 255, 255, 0.07);
+  --text: #f4f3f0;
+  --muted: #a3a29d;
+  /* one accent: celadon, doubling as the "correct answer" colour */
+  --accent: #74c39a;
+  --accent-2: #9fd7b8;
+  --accent-ink: #06140f;
+  --green: #74c39a;
+  --red: #e08b7d;
   --radius: 18px;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   --fs-body: 16.5px;
@@ -114,8 +114,8 @@ input {
 .home-hero {
   padding: clamp(28px, 4vw, 52px) clamp(20px, 5vw, 72px) 12px;
   background:
-    radial-gradient(1100px 380px at 85% -60px, rgba(110, 168, 133, 0.16), transparent 65%),
-    radial-gradient(700px 300px at -10% 0%, rgba(46, 84, 62, 0.10), transparent 60%);
+    radial-gradient(1200px 460px at 78% -150px, rgba(116, 195, 154, 0.13), transparent 68%),
+    radial-gradient(760px 320px at 0% 0%, rgba(116, 195, 154, 0.05), transparent 62%);
 }
 
 .hero-badge {
@@ -124,7 +124,7 @@ input {
   letter-spacing: 0.14em;
   font-weight: 700;
   color: var(--accent-2);
-  background: rgba(124, 177, 147, 0.10);
+  background: rgba(116, 195, 154, 0.10);
   border: 0;
   border-radius: 999px;
   padding: 5px 12px;
@@ -241,7 +241,7 @@ input {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: transparent;
+  background: var(--surface);
   border: 0;
   border-radius: 14px;
   padding: 16px 12px;
@@ -255,7 +255,7 @@ input {
 }
 
 .test-card:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--surface-2);
 }
 
 .test-card-main {
@@ -286,12 +286,12 @@ input {
 
 .score-good {
   color: var(--green);
-  background: rgba(124, 177, 147, 0.12);
+  background: rgba(116, 195, 154, 0.12);
 }
 
 .score-bad {
   color: var(--red);
-  background: rgba(192, 128, 114, 0.12);
+  background: rgba(224, 139, 125, 0.12);
 }
 
 .test-card-title {
@@ -319,9 +319,9 @@ input {
 }
 
 @media (hover: none) {
-  /* no hover on touch, so keep a faint surface to show the row is tappable */
-  .test-card {
-    background: rgba(255, 255, 255, 0.025);
+  /* touch has no hover, so lean on the surface step for tap feedback */
+  .test-card:active {
+    background: var(--surface-2);
   }
 }
 
@@ -358,8 +358,8 @@ input {
   overflow: hidden;
   padding-bottom: 0;
   background:
-    radial-gradient(1100px 380px at 85% -60px, rgba(110, 168, 133, 0.13), transparent 65%),
-    radial-gradient(700px 300px at -10% 0%, rgba(46, 84, 62, 0.08), transparent 60%);
+    radial-gradient(1000px 420px at 50% -170px, rgba(116, 195, 154, 0.09), transparent 70%),
+    radial-gradient(700px 280px at 6% 0%, rgba(116, 195, 154, 0.04), transparent 60%);
 }
 
 /* the only scrolling region: the control bar sits below it in normal flow */
@@ -509,7 +509,7 @@ input {
   font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--accent-2);
-  background: rgba(124, 177, 147, 0.10);
+  background: rgba(116, 195, 154, 0.10);
   border: 0;
   border-radius: 999px;
   padding: 6px 14px;
@@ -661,7 +661,7 @@ input {
 }
 
 .choice-selected {
-  background: rgba(124, 177, 147, 0.18);
+  background: rgba(116, 195, 154, 0.18);
 }
 
 .choice-key {
@@ -685,11 +685,11 @@ input {
 
 /* ---- answer feedback (shown once the answer is revealed) ---- */
 .choice-correct {
-  background: rgba(124, 177, 147, 0.12);
+  background: rgba(116, 195, 154, 0.12);
 }
 
 .choice-wrong {
-  background: rgba(192, 128, 114, 0.12);
+  background: rgba(224, 139, 125, 0.12);
 }
 
 .choice-correct .choice-key {
@@ -818,7 +818,7 @@ input {
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 10px 20px rgba(124, 177, 147, 0.14);
+  box-shadow: 0 10px 20px rgba(116, 195, 154, 0.14);
 }
 
 .btn-large {
@@ -920,8 +920,9 @@ input {
   bottom: 0;
   width: 100%;
   z-index: 40;
-  background: var(--bg);
-  backdrop-filter: blur(18px);
+  background: rgba(11, 11, 11, 0.82);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border-top: 0;
   padding: 6px clamp(16px, 4vw, 56px) calc(12px + env(safe-area-inset-bottom));
   box-shadow: none;
@@ -935,7 +936,8 @@ input {
   bottom: auto;
   z-index: auto;
   flex: 0 0 auto;
-  box-shadow: none;
+  background: var(--surface);
+  box-shadow: 0 -18px 34px rgba(0, 0, 0, 0.42);
 }
 
 .ctrl-scrub-row {
@@ -1031,7 +1033,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px rgba(124, 177, 147, 0.20);
+  box-shadow: 0 8px 18px rgba(116, 195, 154, 0.20);
   transition: transform 0.1s ease, opacity 0.15s ease;
 }
 
@@ -1141,7 +1143,7 @@ input {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(6, 8, 6, 0.65);
+  background: rgba(0, 0, 0, 0.62);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1281,7 +1283,7 @@ input {
   height: 38px;
   padding: 0 10px;
   border-radius: 11px;
-  background: rgba(192, 128, 114, 0.14);
+  background: rgba(224, 139, 125, 0.14);
   border: 0;
   color: var(--red);
   font-size: var(--fs-meta);
@@ -1383,7 +1385,7 @@ input {
 
 .grid-answered {
   color: var(--text);
-  background: rgba(124, 177, 147, 0.14);
+  background: rgba(116, 195, 154, 0.18);
 }
 
 .grid-focus {
@@ -1585,7 +1587,7 @@ input {
 }
 
 .switch.is-on {
-  background: rgba(124, 177, 147, 0.50);
+  background: rgba(116, 195, 154, 0.50);
 }
 
 .switch.is-on i {
@@ -1642,8 +1644,8 @@ input {
 /* ============ speaking practice ============ */
 .speaking-screen {
   background:
-    radial-gradient(1100px 380px at 85% -60px, rgba(110, 168, 133, 0.13), transparent 65%),
-    radial-gradient(700px 300px at -10% 0%, rgba(46, 84, 62, 0.08), transparent 60%);
+    radial-gradient(1000px 420px at 50% -170px, rgba(116, 195, 154, 0.09), transparent 70%),
+    radial-gradient(700px 280px at 6% 0%, rgba(116, 195, 154, 0.04), transparent 60%);
   padding-bottom: 64px;
 }
 
@@ -1713,7 +1715,7 @@ input {
 }
 
 .sp-chip-done:not(.sp-chip-active) {
-  background: rgba(124, 177, 147, 0.08);
+  background: rgba(116, 195, 154, 0.08);
 }
 
 .sp-chip-done:not(.sp-chip-active) small {
@@ -1788,14 +1790,14 @@ input {
   padding: 10px 18px;
   border-radius: 999px;
   border: 0;
-  background: rgba(124, 177, 147, 0.10);
+  background: rgba(116, 195, 154, 0.10);
   color: var(--accent-2);
   font-size: var(--fs-meta);
   font-weight: 600;
 }
 
 .sp-play.is-playing {
-  background: rgba(124, 177, 147, 0.20);
+  background: rgba(116, 195, 154, 0.20);
 }
 
 .sp-audio-hint {
@@ -1846,7 +1848,7 @@ input {
 }
 
 .sp-timer.is-answer {
-  background: rgba(192, 128, 114, 0.08);
+  background: rgba(224, 139, 125, 0.08);
 }
 
 .sp-timer.is-answer .sp-timer-value {
@@ -1909,7 +1911,7 @@ input {
   padding: 14px;
   border-radius: 14px;
   border: 0;
-  background: rgba(124, 177, 147, 0.07);
+  background: rgba(116, 195, 154, 0.07);
 }
 
 .sp-playback-title {
