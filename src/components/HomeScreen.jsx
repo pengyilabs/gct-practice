@@ -111,7 +111,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
 
       {showFeatured && (
         <Link to={packHref(featured)} className="featured">
-          <PackCover level={featured.level} />
+          <PackCover level={featured.level} seed={featured.id} />
           <span className="featured-scrim" />
           <div className="featured-body">
             <span className="featured-kicker">继续练习 · {featured.level}</span>
@@ -133,7 +133,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
               : null
           return (
             <Link key={t.id} to={packHref(t)} className="tile">
-              <PackCover level={t.level} />
+              <PackCover level={t.level} seed={t.id} />
               <div className="tile-body">
                 <p className="tile-artist">{t.level}</p>
                 <h2 className="tile-title">{t.title}</h2>

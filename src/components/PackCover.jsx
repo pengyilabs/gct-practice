@@ -1,15 +1,19 @@
 const COVERS = {
-  GCT: { a: '#17403a', c: '#0e2b27', b: '#0a1512', ink: '#8fd6c0', glyph: '听' },
-  HSK5: { a: '#1d4a36', c: '#123024', b: '#08120d', ink: '#74c39a', glyph: '读' },
-  HSKK5: { a: '#4b3620', c: '#2f2112', b: '#120c06', ink: '#e0b07d', glyph: '说' },
+  GCT: { a: '#1b2a3a', c: '#101a26', b: '#080c11', ink: '#9dc0e0', glyph: '听' },
+  HSK5: { a: '#3a2118', c: '#26150f', b: '#140c08', ink: '#e0a07d', glyph: '读' },
+  HSKK5: { a: '#2b2b30', c: '#1a1a1e', b: '#0b0b0d', ink: '#d8d8dc', glyph: '说' },
 }
 
 // artwork is a generated duotone panel: it carries the only colour on the page
-export default function PackCover({ level, className = '', glyph }) {
+export default function PackCover({ level, seed = '', className = '', glyph }) {
   const cover = COVERS[level] || COVERS.HSK5
+  // same level, different composition, so a shelf of packs never looks cloned
+  const variant =
+    [...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 3
   return (
     <span
       className={`cover ${className}`}
+      data-var={variant}
       style={{
         '--cv-a': cover.a,
         '--cv-c': cover.c,

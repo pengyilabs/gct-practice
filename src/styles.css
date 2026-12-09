@@ -1,18 +1,18 @@
 /* ============ design tokens ============ */
 :root {
-  /* neutral graphite ladder: depth comes from surface steps, not borders */
-  --bg: #0b0b0b;
-  --surface: #151515;
-  --surface-2: #1e1e1e;
+  /* warm black + paper: the chrome carries no hue at all */
+  --bg: #0c0b0a;
+  --surface: #161412;
+  --surface-2: #201d19;
   --line: rgba(255, 255, 255, 0.07);
-  --text: #f4f3f0;
-  --muted: #a3a29d;
-  /* one accent: celadon, doubling as the "correct answer" colour */
-  --accent: #74c39a;
-  --accent-2: #9fd7b8;
-  --accent-ink: #06140f;
-  --green: #74c39a;
-  --red: #e08b7d;
+  --text: #f4f1ea;
+  --muted: #a29a8f;
+  /* primary actions are paper, not a brand hue; colour is kept for meaning */
+  --accent: #e8e2d6;
+  --accent-2: #c9c0b0;
+  --accent-ink: #171310;
+  --green: #8fb2d6;
+  --red: #d97757;
   --radius: 18px;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   --fs-body: 16.5px;
@@ -48,6 +48,17 @@ button {
   border: none;
   background: none;
   touch-action: manipulation;
+}
+
+/* film grain: keeps large dark fields from looking like flat vector fill */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 input {
@@ -114,8 +125,8 @@ input {
 .home-hero {
   padding: clamp(22px, 3vw, 36px) clamp(20px, 5vw, 72px) 8px;
   background:
-    radial-gradient(1200px 460px at 78% -150px, rgba(116, 195, 154, 0.13), transparent 68%),
-    radial-gradient(760px 320px at 0% 0%, rgba(116, 195, 154, 0.05), transparent 62%);
+    radial-gradient(1200px 460px at 78% -150px, rgba(232, 226, 214, 0.10), transparent 68%),
+    radial-gradient(760px 320px at 0% 0%, rgba(232, 226, 214, 0.04), transparent 62%);
 }
 
 .hero-badge {
@@ -124,7 +135,7 @@ input {
   letter-spacing: 0.14em;
   font-weight: 700;
   color: var(--accent-2);
-  background: rgba(116, 195, 154, 0.10);
+  background: rgba(232, 226, 214, 0.08);
   border: 0;
   border-radius: 999px;
   padding: 5px 12px;
@@ -243,6 +254,20 @@ input {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
   isolation: isolate;
   transition: transform 0.35s ease;
+}
+
+.cover[data-var='1'] {
+  background:
+    radial-gradient(84% 92% at 82% 8%, var(--cv-a), transparent 62%),
+    radial-gradient(96% 100% at 8% 96%, var(--cv-c), transparent 66%),
+    var(--cv-b);
+}
+
+.cover[data-var='2'] {
+  background:
+    radial-gradient(120% 84% at 46% -6%, var(--cv-a), transparent 66%),
+    radial-gradient(78% 86% at 92% 88%, var(--cv-c), transparent 62%),
+    var(--cv-b);
 }
 
 .cover::before {
@@ -431,12 +456,12 @@ input {
 
 .score-good {
   color: var(--green);
-  background: rgba(116, 195, 154, 0.12);
+  background: rgba(143, 178, 214, 0.14);
 }
 
 .score-bad {
   color: var(--red);
-  background: rgba(224, 139, 125, 0.12);
+  background: rgba(217, 119, 87, 0.12);
 }
 
 .home-footer {
@@ -479,8 +504,8 @@ input {
   overflow: hidden;
   padding-bottom: 0;
   background:
-    radial-gradient(1000px 420px at 50% -170px, rgba(116, 195, 154, 0.09), transparent 70%),
-    radial-gradient(700px 280px at 6% 0%, rgba(116, 195, 154, 0.04), transparent 60%);
+    radial-gradient(1000px 420px at 50% -170px, rgba(232, 226, 214, 0.07), transparent 70%),
+    radial-gradient(700px 280px at 6% 0%, rgba(232, 226, 214, 0.03), transparent 60%);
 }
 
 /* the only scrolling region: the control bar sits below it in normal flow */
@@ -647,7 +672,7 @@ input {
   font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--accent-2);
-  background: rgba(116, 195, 154, 0.10);
+  background: rgba(244, 241, 234, 0.07);
   border: 0;
   border-radius: 999px;
   padding: 6px 14px;
@@ -799,7 +824,7 @@ input {
 }
 
 .choice-selected {
-  background: rgba(116, 195, 154, 0.18);
+  background: rgba(244, 241, 234, 0.12);
 }
 
 .choice-key {
@@ -823,11 +848,11 @@ input {
 
 /* ---- answer feedback (shown once the answer is revealed) ---- */
 .choice-correct {
-  background: rgba(116, 195, 154, 0.12);
+  background: rgba(143, 178, 214, 0.14);
 }
 
 .choice-wrong {
-  background: rgba(224, 139, 125, 0.12);
+  background: rgba(217, 119, 87, 0.12);
 }
 
 .choice-correct .choice-key {
@@ -956,7 +981,7 @@ input {
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 10px 20px rgba(116, 195, 154, 0.14);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
 }
 
 .btn-large {
@@ -1174,7 +1199,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px rgba(116, 195, 154, 0.20);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
   transition: transform 0.1s ease, opacity 0.15s ease;
 }
 
@@ -1265,7 +1290,7 @@ input {
   border-radius: 50%;
   background: #fff;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 5px rgba(116, 195, 154, 0.14), 0 2px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 5px rgba(244, 241, 234, 0.14), 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 @keyframes sheet-up {
@@ -1424,7 +1449,7 @@ input {
   height: 38px;
   padding: 0 10px;
   border-radius: 11px;
-  background: rgba(224, 139, 125, 0.14);
+  background: rgba(217, 119, 87, 0.14);
   border: 0;
   color: var(--red);
   font-size: var(--fs-meta);
@@ -1526,7 +1551,7 @@ input {
 
 .grid-answered {
   color: var(--text);
-  background: rgba(116, 195, 154, 0.18);
+  background: rgba(244, 241, 234, 0.12);
 }
 
 .grid-focus {
@@ -1731,7 +1756,7 @@ input {
 }
 
 .switch.is-on {
-  background: rgba(116, 195, 154, 0.50);
+  background: rgba(244, 241, 234, 0.42);
 }
 
 .switch.is-on i {
@@ -1788,8 +1813,8 @@ input {
 /* ============ speaking practice ============ */
 .speaking-screen {
   background:
-    radial-gradient(1000px 420px at 50% -170px, rgba(116, 195, 154, 0.09), transparent 70%),
-    radial-gradient(700px 280px at 6% 0%, rgba(116, 195, 154, 0.04), transparent 60%);
+    radial-gradient(1000px 420px at 50% -170px, rgba(232, 226, 214, 0.07), transparent 70%),
+    radial-gradient(700px 280px at 6% 0%, rgba(232, 226, 214, 0.03), transparent 60%);
   padding-bottom: 64px;
 }
 
@@ -1859,7 +1884,7 @@ input {
 }
 
 .sp-chip-done:not(.sp-chip-active) {
-  background: rgba(116, 195, 154, 0.08);
+  background: rgba(143, 178, 214, 0.10);
 }
 
 .sp-chip-done:not(.sp-chip-active) small {
@@ -1934,14 +1959,14 @@ input {
   padding: 10px 18px;
   border-radius: 999px;
   border: 0;
-  background: rgba(116, 195, 154, 0.10);
+  background: rgba(244, 241, 234, 0.07);
   color: var(--accent-2);
   font-size: var(--fs-meta);
   font-weight: 600;
 }
 
 .sp-play.is-playing {
-  background: rgba(116, 195, 154, 0.20);
+  background: rgba(244, 241, 234, 0.12);
 }
 
 .sp-audio-hint {
@@ -1992,7 +2017,7 @@ input {
 }
 
 .sp-timer.is-answer {
-  background: rgba(224, 139, 125, 0.08);
+  background: rgba(217, 119, 87, 0.08);
 }
 
 .sp-timer.is-answer .sp-timer-value {
@@ -2055,7 +2080,7 @@ input {
   padding: 14px;
   border-radius: 14px;
   border: 0;
-  background: rgba(116, 195, 154, 0.07);
+  background: rgba(143, 178, 214, 0.07);
 }
 
 .sp-playback-title {
