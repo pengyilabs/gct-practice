@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { loadProgress, fmtTime } from '../lib/storage.js'
 import SettingsSheet from './SettingsSheet.jsx'
+import ExamIntroSheet from './ExamIntroSheet.jsx'
 import PackCover from './PackCover.jsx'
 import { GearIcon } from './Icons.jsx'
 
@@ -13,14 +13,11 @@ function packMeta(t) {
       }`
 }
 
-function packHref(t) {
-  return t.kind === 'speaking' ? `/speaking/${t.id}` : `/test/${t.id}`
-}
-
 export default function HomeScreen({ manifest, speaking, error }) {
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('全部')
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [intro, setIntro] = useState(null)
 
   const all = useMemo(
     () => [
@@ -119,7 +116,12 @@ export default function HomeScreen({ manifest, speaking, error }) {
       {!manifest && !error && <p className="hint">正在加载练习列表…</p>}
 
       {showFeatured && (
-        <Link to={packHref(featured.t)} className="featured">
+        <button
+          type="button"
+          className="featured"
+          onClick={() => setIntro(featured.t)}
+          aria-label={`查看 ${featured.t.title} 的考试说明`}
+        >
           <PackCover level={featured.t.level} seed={featured.t.id} />
           <span className="featured-scrim" />
           <div className="featured-body">
@@ -136,7 +138,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
           <span className="featured-progress" aria-hidden="true">
             <span style={{ width: `${featuredPct}%` }} />
           </span>
-        </Link>
+        </button>
       )}
 
       <div className="library">
@@ -149,7 +151,13 @@ export default function HomeScreen({ manifest, speaking, error }) {
               ? prog.score.total / (prog.score.questionCount || t.questionCount || 1)
               : null
           return (
-            <Link key={t.id} to={packHref(t)} className="tile">
+            <button
+              type="button"
+              key={t.id}
+              className="tile"
+              onClick={() => setIntro(t)}
+              aria-label={`查看 ${t.title} 的考试说明`}
+            >
               <PackCover level={t.level} seed={t.id} />
               <div className="tile-body">
                 <p className="tile-artist">{t.level}</p>
@@ -172,7 +180,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
                   )
                 )}
               </div>
-            </Link>
+            </button>
           )
         })}
         {all.length > 0 && tests.length === 0 && (
@@ -185,6 +193,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
       </footer>
 
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
+      {intro && <ExamIntroSheet pack={intro} onClose={() => setIntro(null)} />}
     </div>
   )
 }
