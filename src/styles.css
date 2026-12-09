@@ -374,9 +374,23 @@ input {
 
 /* ============ player (blog-style article) ============ */
 .player-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding-bottom: 0;
   background:
     radial-gradient(1100px 380px at 85% -60px, rgba(124, 108, 255, 0.22), transparent 65%),
     radial-gradient(700px 300px at -10% 0%, rgba(34, 211, 238, 0.12), transparent 60%);
+}
+
+/* the only scrolling region: the control bar sits below it in normal flow */
+.player-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .article-head {
@@ -441,10 +455,19 @@ input {
 
 /* ============ question focus (one at a time) ============ */
 .q-focus {
-  padding: 14px clamp(14px, 5vw, 80px) 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px clamp(14px, 5vw, 80px) 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* keep the article and question at their natural height inside the scroller */
+.q-focus > * {
+  flex-shrink: 0;
 }
 
 .q-flat {
@@ -895,6 +918,17 @@ input {
   box-shadow: var(--shadow);
 }
 
+/* inside the player the bar is part of the flex column, not an overlay */
+.player-main .ctrl-bar {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  flex: 0 0 auto;
+  box-shadow: none;
+}
+
 .ctrl-scrub-row {
   display: flex;
   align-items: center;
@@ -1316,16 +1350,16 @@ input {
   .player-screen {
     display: grid;
     grid-template-columns: 264px minmax(0, 1fr);
-    align-items: start;
+    align-items: stretch;
     padding-bottom: 0;
   }
 
   .q-side {
     display: flex;
     flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    position: relative;
+    height: 100%;
+    min-height: 0;
     padding: 20px 14px 16px;
     background: linear-gradient(180deg, #171c29 0%, var(--bg) 65%);
     border-right: 1px solid var(--line);
@@ -1352,13 +1386,8 @@ input {
 
   .player-main {
     min-width: 0;
-    padding-bottom: 140px;
-  }
-
-  /* the rail only covers the test area, not the sidebar */
-  .ctrl-bar {
-    left: 264px;
-    width: auto;
+    min-height: 0;
+    padding-bottom: 0;
   }
 
   /* the rail replaces the answer-sheet popup on wide screens */
@@ -1541,7 +1570,7 @@ input {
   }
 
   .player-screen {
-    padding-bottom: 196px;
+    padding-bottom: 0;
   }
 }
 
