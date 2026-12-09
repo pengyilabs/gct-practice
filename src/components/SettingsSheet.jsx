@@ -29,7 +29,7 @@ export default function SettingsSheet({ onClose }) {
         <div className="settings-head">
           <h2 className="settings-title">设置</h2>
           <button className="settings-close" onClick={onClose} aria-label="关闭设置">
-            ✕
+            ×
           </button>
         </div>
 

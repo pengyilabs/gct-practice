@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fmtTime } from '../lib/storage.js'
+import { GearIcon, GridIcon } from './Icons.jsx'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
@@ -217,14 +218,14 @@ export default function ControlBar({
             onClick={onSettings}
             aria-label="打开设置"
           >
-            <span aria-hidden="true">⚙</span>
+            <GearIcon size={15} />
           </button>
           <button
             className="ctrl-chip ctrl-grid"
             onClick={onGrid}
             aria-label={`题目导航，第 ${focusN} / ${total} 题`}
           >
-            <span aria-hidden="true">▤</span>
+            <GridIcon size={15} />
             <span>
               {focusN}/{total}
             </span>

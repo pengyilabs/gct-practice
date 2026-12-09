@@ -2,6 +2,20 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadProgress, fmtTime } from '../lib/storage.js'
 import SettingsSheet from './SettingsSheet.jsx'
+import PackCover from './PackCover.jsx'
+import { GearIcon } from './Icons.jsx'
+
+function packMeta(t) {
+  return t.kind === 'speaking'
+    ? `${t.taskCount} 题 · 口语 · 约 ${Math.round(t.durationSec / 60)} 分钟（含准备）`
+    : `${t.questionCount} 题 · ${fmtTime(t.durationSec)} 听力音频 · ${
+        t.language === 'zh' ? '中文' : t.language
+      }`
+}
+
+function packHref(t) {
+  return t.kind === 'speaking' ? `/speaking/${t.id}` : `/test/${t.id}`
+}
 
 export default function HomeScreen({ manifest, speaking, error }) {
   const [query, setQuery] = useState('')
@@ -22,6 +36,18 @@ export default function HomeScreen({ manifest, speaking, error }) {
     return ['全部', ...Array.from(set)]
   }, [all])
 
+  // the pack with the most answered questions, so "continue" is real
+  const featured = useMemo(() => {
+    if (!all.length) return null
+    let pick = null
+    for (const t of all) {
+      const prog = loadProgress(t.id)
+      const n = prog?.answers ? Object.keys(prog.answers).length : 0
+      if (!pick || n > pick.n) pick = { t, n }
+    }
+    return pick.n > 0 ? pick.t : all[0]
+  }, [all])
+
   const tests = useMemo(() => {
     const q = query.trim().toLowerCase()
     return all.filter((t) => {
@@ -35,6 +61,8 @@ export default function HomeScreen({ manifest, speaking, error }) {
     })
   }, [all, query, level])
 
+  const showFeatured = featured && !query.trim() && level === '全部'
+
   return (
     <div className="screen home-screen">
       <header className="home-hero">
@@ -43,7 +71,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
           onClick={() => setSettingsOpen(true)}
           aria-label="打开设置"
         >
-          ⚙ 设置
+          <GearIcon size={13} /> 设置
         </button>
         <div className="hero-badge">UESTC · GCT</div>
         <h1 className="hero-title">
@@ -81,57 +109,51 @@ export default function HomeScreen({ manifest, speaking, error }) {
       {error && <p className="hint-error">加载失败：{error}</p>}
       {!manifest && !error && <p className="hint">正在加载练习列表…</p>}
 
-      <div className="test-list">
+      {showFeatured && (
+        <Link to={packHref(featured)} className="featured">
+          <PackCover level={featured.level} />
+          <span className="featured-scrim" />
+          <div className="featured-body">
+            <span className="featured-kicker">继续练习 · {featured.level}</span>
+            <h2 className="featured-title">{featured.title}</h2>
+            <p className="featured-meta">{packMeta(featured)}</p>
+          </div>
+          <span className="featured-cta">继续</span>
+        </Link>
+      )}
+
+      <div className="library">
         {tests.map((t) => {
           const prog = loadProgress(t.id)
           const speakingDone =
             t.kind === 'speaking' && prog?.done ? Object.keys(prog.done).length : 0
+          const pct =
+            prog && prog.score
+              ? prog.score.total / (prog.score.questionCount || t.questionCount || 1)
+              : null
           return (
-            <Link
-              key={t.id}
-              to={t.kind === 'speaking' ? `/speaking/${t.id}` : `/test/${t.id}`}
-              className="test-card"
-            >
-              <div className="test-card-main">
-                <div className="test-card-top">
-                  <span className="level-tag">{t.level}</span>
-                  {t.kind === 'speaking' ? (
-                    speakingDone > 0 && (
-                      <span className="score-badge score-good">
-                        已练 {speakingDone}/{t.taskCount}
-                      </span>
-                    )
-                  ) : (
-                    prog &&
-                    prog.score && (
-                      <span
-                        className={`score-badge ${
-                          prog.score.total /
-                            (prog.score.questionCount || t.questionCount) >=
-                          0.6
-                            ? 'score-good'
-                            : 'score-bad'
-                        }`}
-                      >
-                        上次 {prog.score.total}/
-                        {prog.score.questionCount || t.questionCount}
-                      </span>
-                    )
-                  )}
-                </div>
-                <h2 className="test-card-title">{t.title}</h2>
-                <p className="test-card-meta">
-                  {t.kind === 'speaking'
-                    ? `${t.taskCount} 题 · 口语 · 约 ${Math.round(
-                        t.durationSec / 60
-                      )} 分钟（含准备）`
-                    : `${t.questionCount} 题 · ${fmtTime(t.durationSec)} 听力音频 · ${
-                        t.language === 'zh' ? '中文' : t.language
-                      }`}
-                </p>
-              </div>
-              <div className="test-card-arrow" aria-hidden="true">
-                ›
+            <Link key={t.id} to={packHref(t)} className="tile">
+              <PackCover level={t.level} />
+              <div className="tile-body">
+                <p className="tile-artist">{t.level}</p>
+                <h2 className="tile-title">{t.title}</h2>
+                <p className="tile-meta">{packMeta(t)}</p>
+                {t.kind === 'speaking' ? (
+                  speakingDone > 0 && (
+                    <span className="score-badge score-good">
+                      已练 {speakingDone}/{t.taskCount}
+                    </span>
+                  )
+                ) : (
+                  pct != null && (
+                    <span
+                      className={`score-badge ${pct >= 0.6 ? 'score-good' : 'score-bad'}`}
+                    >
+                      上次 {prog.score.total}/
+                      {prog.score.questionCount || t.questionCount}
+                    </span>
+                  )
+                )}
               </div>
             </Link>
           )

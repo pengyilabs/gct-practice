@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SettingsSheet from './SettingsSheet.jsx'
+import PackCover from './PackCover.jsx'
+import { GearIcon } from './Icons.jsx'
 import { fmtTime, loadProgress, saveProgress } from '../lib/storage.js'
 
 function pickMime() {
@@ -259,13 +261,16 @@ export default function SpeakingScreen() {
             ← 返回首页
           </Link>
           <div className="article-utils">
-            <span className="article-pack">{pack.title}</span>
+            <div className="np">
+              <PackCover level={pack.level} />
+              <span className="np-pack">{pack.title}</span>
+            </div>
             <button
               className="icon-btn"
               onClick={() => setSettingsOpen(true)}
               aria-label="打开设置"
             >
-              ⚙
+              <GearIcon size={16} />
             </button>
           </div>
         </div>

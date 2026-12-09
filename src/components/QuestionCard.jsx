@@ -259,7 +259,7 @@ function ChoiceRow({ q, selected, onSelect, revealed, variant }) {
             )}
             {(isRight || isWrong) && (
               <span className={`choice-mark ${isRight ? 'choice-mark-ok' : 'choice-mark-bad'}`}>
-                {isRight ? '✓' : '✗'}
+                {isRight ? '✓' : '×'}
               </span>
             )}
           </button>
