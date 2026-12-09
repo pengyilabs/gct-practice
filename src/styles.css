@@ -639,13 +639,24 @@ input {
 
 .pack-menu-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  align-items: center;
+  gap: 11px;
   width: 100%;
   padding: 10px 12px;
   border-radius: 11px;
   text-align: left;
+}
+
+.pack-menu-row > svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.pack-menu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .pack-menu-row:hover {
@@ -2805,11 +2816,6 @@ input {
   font-weight: 600;
 }
 
-.word-save.is-armed {
-  background: rgba(217, 119, 87, 0.13);
-  color: var(--red);
-  font-weight: 700;
-}
 
 @media (min-width: 700px) {
   .word-sheet {
@@ -2940,6 +2946,163 @@ input {
   font-size: calc(var(--fs-meta) - 1.5px);
   color: var(--muted);
   opacity: 0.7;
+}
+
+/* in the drawer there is no room for two columns: word + reading, then gloss */
+.vocab-row.is-compact {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.vocab-row.is-compact.is-confirming {
+  margin: 0 -8px;
+  padding: 0 8px;
+}
+
+.vocab-row.is-compact .vocab-main {
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'word py'
+    'gloss gloss';
+  column-gap: 10px;
+  row-gap: 3px;
+  padding: 13px 0;
+}
+
+.vocab-row.is-compact .vocab-word {
+  font-size: var(--fs-body);
+}
+
+.vocab-row.is-compact .vocab-source {
+  display: none;
+}
+
+/* ---- toast: confirms a save without covering the word sheet ---- */
+.toast {
+  position: fixed;
+  z-index: 90;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(92vw, 460px);
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(32, 29, 25, 0.94);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: var(--fs-meta);
+  color: var(--text);
+  animation: toast-in 0.2s ease;
+}
+
+.toast-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: rgba(143, 178, 214, 0.18);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.toast-text {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-count {
+  flex: 0 0 auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toast > svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transform: rotate(-90deg);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---- vocabulary drawer ---- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vocab-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 420px);
+  height: 100%;
+  padding-top: env(safe-area-inset-top);
+  background: var(--surface);
+  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.45);
+  transform: translateX(100%);
+  transition: transform 0.26s cubic-bezier(0.32, 0.72, 0.3, 1);
+  will-change: transform;
+}
+
+.vocab-drawer.is-shown {
+  transform: translateX(0);
+}
+
+.vocab-drawer.is-dragging {
+  transition: none;
+}
+
+.vocab-drawer-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 18px 14px;
+}
+
+.vocab-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 18px calc(28px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.vocab-drawer-empty {
+  margin: 8px 0;
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+  color: var(--muted);
 }
 
 .vocab-del {

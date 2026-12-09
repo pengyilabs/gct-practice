@@ -5,13 +5,17 @@ import ControlBar from './ControlBar.jsx'
 import ScoreSummary from './ScoreSummary.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
 import PackCover from './PackCover.jsx'
-import { ChevronIcon } from './Icons.jsx'
+import { ChevronIcon, PlayIcon, CheckIcon, BookIcon, ExitIcon } from './Icons.jsx'
 import { loadProgress, saveProgress } from '../lib/storage.js'
 import { loadDict } from '../lib/dict.js'
+import { useVocab } from '../lib/vocab.js'
+import { useVocabPanel } from './WordLookup.jsx'
 
 export default function PlayerScreen() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const openVocab = useVocabPanel()
+  const vocab = useVocab()
   const [pack, setPack] = useState(null)
   const [error, setError] = useState(null)
 
@@ -357,8 +361,28 @@ export default function PlayerScreen() {
                           className="pack-menu-row"
                           onClick={() => setMenuOpen(false)}
                         >
-                          <span className="pack-menu-label">继续答题</span>
-                          <span className="pack-menu-note">回到第 {focusN} 题</span>
+                          <PlayIcon />
+                          <span className="pack-menu-copy">
+                            <span className="pack-menu-label">继续答题</span>
+                            <span className="pack-menu-note">回到第 {focusN} 题</span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="pack-menu-row"
+                          onClick={() => {
+                            setMenuOpen(false)
+                            openVocab()
+                          }}
+                        >
+                          <BookIcon />
+                          <span className="pack-menu-copy">
+                            <span className="pack-menu-label">生词本</span>
+                            <span className="pack-menu-note">
+                              {vocab.length > 0 ? `共 ${vocab.length} 个词` : '还没有生词'}
+                            </span>
+                          </span>
                         </button>
                         <button
                           type="button"
@@ -370,11 +394,14 @@ export default function PlayerScreen() {
                             submit()
                           }}
                         >
-                          <span className="pack-menu-label">交卷看成绩</span>
-                          <span className="pack-menu-note">
-                            {answeredCount === 0
-                              ? '还没有作答'
-                              : `已答 ${answeredCount} / ${total}`}
+                          <CheckIcon />
+                          <span className="pack-menu-copy">
+                            <span className="pack-menu-label">交卷看成绩</span>
+                            <span className="pack-menu-note">
+                              {answeredCount === 0
+                                ? '还没有作答'
+                                : `已答 ${answeredCount} / ${total}`}
+                            </span>
                           </span>
                         </button>
                         <button
@@ -383,8 +410,11 @@ export default function PlayerScreen() {
                           className="pack-menu-row"
                           onClick={() => navigate('/')}
                         >
-                          <span className="pack-menu-label">退出练习</span>
-                          <span className="pack-menu-note">进度已保存，随时可以回来</span>
+                          <ExitIcon />
+                          <span className="pack-menu-copy">
+                            <span className="pack-menu-label">退出练习</span>
+                            <span className="pack-menu-note">进度已保存，随时可以回来</span>
+                          </span>
                         </button>
                       </div>
                     </>
