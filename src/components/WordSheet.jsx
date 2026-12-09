@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
-import { addWord, removeWord, useVocab } from '../lib/vocab.js'
+import { addWord, removeWord, useVocab, wordKey } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
 
 function highlight(sentence, word) {
@@ -15,16 +15,15 @@ function highlight(sentence, word) {
   )
 }
 
-export default function WordSheet({ word, onClose }) {
+export default function WordSheet({ word, onClose, onSaved }) {
   const entries = word.entries || []
   const [pick, setPick] = useState(0)
   const [replays, setReplays] = useState({})
-  const [armRemove, setArmRemove] = useState(false)
   const vocab = useVocab()
 
   const entry = entries[pick] || null
   const saved = useMemo(
-    () => (entry ? vocab.some((v) => v.w === entry.w) : false),
+    () => (entry ? vocab.some((v) => wordKey(v) === wordKey(entry)) : false),
     [vocab, entry]
   )
 
@@ -43,13 +42,12 @@ export default function WordSheet({ word, onClose }) {
   // a different reading means different characters: start the drawings fresh
   useEffect(() => {
     setReplays({})
-    setArmRemove(false)
   }, [entry?.w])
 
   const save = () => {
     if (!entry) return
     if (saved) {
-      removeWord(entry.w)
+      removeWord(entry)
       return
     }
     addWord({
@@ -61,6 +59,7 @@ export default function WordSheet({ word, onClose }) {
       ctx: word.context || '',
       source: word.source || '',
     })
+    onSaved?.(entry)
   }
 
   const chars = Array.from(entry?.w || word.text || '')
@@ -158,15 +157,11 @@ export default function WordSheet({ word, onClose }) {
           </button>
           <button
             type="button"
-            className={`word-save ${saved ? 'is-saved' : ''} ${armRemove ? 'is-armed' : ''}`}
-            onClick={saved && !armRemove ? () => setArmRemove(true) : save}
+            className={`word-save ${saved ? 'is-saved' : ''}`}
+            onClick={save}
             disabled={!entry}
           >
-            {!saved
-              ? '加入生词本'
-              : armRemove
-                ? '再次点击确认移除'
-                : '已加入生词本 · 点击移除'}
+            {saved ? '已加入生词本 · 点击移除' : '加入生词本'}
           </button>
         </div>
       </div>

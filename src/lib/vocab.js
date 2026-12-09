@@ -6,6 +6,12 @@ import { useEffect, useState } from 'react'
 const KEY = 'gct.vocab.v1'
 const listeners = new Set()
 
+// the same characters can be two different words (干 gān / 干 gàn), or one
+// reading with two senses, so a word is identified by reading and meaning
+export function wordKey(entry) {
+  return `${entry.w}\u0001${entry.py || ''}\u0001${entry.gloss || ''}`
+}
+
 export function loadVocab() {
   try {
     const raw = localStorage.getItem(KEY)
@@ -31,13 +37,15 @@ export function subscribeVocab(fn) {
   return () => listeners.delete(fn)
 }
 
-export function isSaved(word) {
-  return loadVocab().some((v) => v.w === word)
+export function isSaved(entry) {
+  const key = wordKey(entry)
+  return loadVocab().some((v) => wordKey(v) === key)
 }
 
 export function addWord(entry) {
   const list = loadVocab()
-  const i = list.findIndex((v) => v.w === entry.w)
+  const key = wordKey(entry)
+  const i = list.findIndex((v) => wordKey(v) === key)
   if (i >= 0) {
     const next = list.slice()
     next[i] = { ...next[i], ...entry }
@@ -46,8 +54,9 @@ export function addWord(entry) {
   return persist([{ ...entry, at: Date.now() }, ...list])
 }
 
-export function removeWord(word) {
-  return persist(loadVocab().filter((v) => v.w !== word))
+export function removeWord(entry) {
+  const key = wordKey(entry)
+  return persist(loadVocab().filter((v) => wordKey(v) !== key))
 }
 
 export function useVocab() {
