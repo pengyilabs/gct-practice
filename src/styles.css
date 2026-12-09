@@ -560,9 +560,111 @@ input {
 .article-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   margin-bottom: 10px;
+}
+
+/* the pack name is the only way in or out of a test, so the pill carries a
+   chevron instead of a second button competing for the same corner */
+.pack-menu-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  max-width: min(100%, 420px);
+}
+
+.pack-menu-wrap.is-open {
+  z-index: 56;
+}
+
+.pack-menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.np-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  max-width: 100%;
+  transition: background 0.14s ease;
+}
+
+.np-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.np-btn.is-open {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.np-btn svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+  margin-right: 2px;
+  transition: transform 0.18s ease;
+}
+
+.np-btn.is-open svg {
+  transform: rotate(180deg);
+}
+
+.pack-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(78vw, 300px);
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  animation: pack-menu-in 0.16s ease;
+}
+
+@keyframes pack-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.pack-menu-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  text-align: left;
+}
+
+.pack-menu-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.pack-menu-row:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pack-menu-label {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.pack-menu-note {
+  font-size: calc(var(--fs-meta) - 1px);
+  color: var(--muted);
 }
 
 .cancel-btn {
@@ -1153,38 +1255,6 @@ input {
   width: 100%;
   padding: 16px 0;
   font-size: 16px;
-}
-
-/* ---- exit confirm dialog ---- */
-.confirm-overlay {
-  align-items: center;
-}
-
-.confirm-card {
-  width: min(92vw, 380px);
-  background: var(--surface);
-  border: 0;
-  border-radius: 20px;
-  padding: 24px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  animation: sheet-up 0.24s ease;
-}
-
-.confirm-title {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.confirm-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.confirm-actions > * {
-  flex: 1;
 }
 
 .ctrl-submit {
