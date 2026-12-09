@@ -22,8 +22,10 @@ function medianLength(points) {
   return Math.max(len, 1)
 }
 
-const STEP = 165
-const DRAW = 170
+// one stroke roughly every third of a second: fast enough to read the order,
+// slow enough to actually watch the hand move
+const STEP = 320
+const DRAW = 300
 
 export default function StrokeOrder({ char, size = 56, replay = 0 }) {
   const [data, setData] = useState(() => cache.get(char) || null)

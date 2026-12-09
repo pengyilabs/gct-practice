@@ -2634,6 +2634,17 @@ input {
   gap: 7px;
 }
 
+.stroke-btn {
+  display: inline-flex;
+  padding: 0;
+  border-radius: 12px;
+  transition: transform 0.12s ease;
+}
+
+.stroke-btn:active {
+  transform: scale(0.94);
+}
+
 .stroke-box {
   display: inline-flex;
   align-items: center;

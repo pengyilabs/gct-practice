@@ -18,7 +18,7 @@ function highlight(sentence, word) {
 export default function WordSheet({ word, onClose }) {
   const entries = word.entries || []
   const [pick, setPick] = useState(0)
-  const [replay, setReplay] = useState(0)
+  const [replays, setReplays] = useState({})
   const vocab = useVocab()
 
   const entry = entries[pick] || null
@@ -39,6 +39,11 @@ export default function WordSheet({ word, onClose }) {
     if (pick >= entries.length) setPick(0)
   }, [entries.length, pick])
 
+  // a different reading means different characters: start the drawings fresh
+  useEffect(() => {
+    setReplays({})
+  }, [entry?.w])
+
   const save = () => {
     if (!entry) return
     if (saved) {
@@ -57,6 +62,17 @@ export default function WordSheet({ word, onClose }) {
   }
 
   const chars = Array.from(entry?.w || word.text || '')
+
+  // each character replays on its own, so you can sit on the one that is hard
+  const bump = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }))
+  const replayAll = () =>
+    setReplays((r) => {
+      const next = {}
+      chars.forEach((_, i) => {
+        next[i] = (r[i] || 0) + 1
+      })
+      return next
+    })
 
   return (
     <div className="sheet-overlay" role="dialog" aria-label="词语释义" onClick={onClose}>
@@ -111,15 +127,19 @@ export default function WordSheet({ word, onClose }) {
           <div className="word-strokes">
             <div className="word-strokes-row">
               {chars.map((c, i) => (
-                <StrokeOrder key={c + i} char={c} size={56} replay={replay} />
+                <button
+                  key={c + i}
+                  type="button"
+                  className="stroke-btn"
+                  onClick={() => bump(i)}
+                  aria-label={`重看「${c}」的笔顺`}
+                >
+                  <StrokeOrder char={c} size={56} replay={replays[i] || 0} />
+                </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="word-replay"
-              onClick={() => setReplay((n) => n + 1)}
-            >
-              ↻ 再看一次笔顺
+            <button type="button" className="word-replay" onClick={replayAll}>
+              ↻ 全部重看
             </button>
           </div>
         )}
