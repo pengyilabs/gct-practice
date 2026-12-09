@@ -21,9 +21,14 @@ export default function PlayerScreen() {
   const [rate, setRate] = useState(1)
   const [focusN, setFocusN] = useState(1)
   const [confirmExit, setConfirmExit] = useState(false)
+  const [buffering, setBuffering] = useState(false)
+  const [audioError, setAudioError] = useState(null)
 
   const audioRef = useRef(null)
-  const resumeAfterSeek = useRef(false)
+  // true while a seek is in flight and playback should start as soon as it lands
+  const pendingPlay = useRef(false)
+  const fallbackTried = useRef(false)
+  const retryAt = useRef(0)
 
   // ---- load pack + saved progress -------------------------------------
   useEffect(() => {
@@ -36,6 +41,10 @@ export default function PlayerScreen() {
       .then((p) => {
         if (!alive) return
         setPack(p)
+        fallbackTried.current = false
+        pendingPlay.current = false
+        setAudioError(null)
+        setBuffering(false)
         const prog = loadProgress(p.id)
         if (prog) {
           setAnswers(prog.answers || {})
@@ -99,12 +108,68 @@ export default function PlayerScreen() {
     ? pack.questions.find((q) => q.n === focusN) || pack.questions[0]
     : null
 
-  const seek = useCallback((t) => {
+  // playback can reject while the new position is still loading. Keep the
+  // request pending and let onSeeked/onCanPlay start it instead of failing
+  // silently.
+  const attemptPlay = useCallback(() => {
     const a = audioRef.current
     if (!a) return
-    a.currentTime = Math.max(0, Math.min(t, a.duration || t))
-    setCurrentTime(a.currentTime)
+    setAudioError(null)
+    const p = a.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch((err) => {
+        if (err && err.name === 'AbortError') return
+        pendingPlay.current = true
+        setBuffering(false)
+        setAudioError('音频加载失败')
+      })
+    }
   }, [])
+
+  // a seek is committed once, on release. While it lands the control bar shows
+  // "缓冲中…"; if it was playing before, playback resumes from the new spot.
+  const seek = useCallback(
+    (t, playAfter = false) => {
+      const a = audioRef.current
+      if (!a) return
+      const target = Math.max(0, Math.min(t, a.duration || t))
+      const wasPlaying = !a.paused
+      if (wasPlaying || playAfter) pendingPlay.current = true
+      if (Math.abs(a.currentTime - target) < 0.05) {
+        setCurrentTime(target)
+        if (playAfter) attemptPlay()
+        else if (!wasPlaying) setBuffering(false)
+        return
+      }
+      if (wasPlaying) a.pause()
+      setBuffering(true)
+      a.currentTime = target
+      setCurrentTime(target)
+      // keep the play() call inside the user gesture for iOS; if the seek is
+      // still in flight the browser waits, and onSeeked retries if it rejected
+      if (playAfter) attemptPlay()
+    },
+    [attemptPlay]
+  )
+
+  const retryAudio = useCallback(() => {
+    const a = audioRef.current
+    if (!a) return
+    const target = currentTime
+    setAudioError(null)
+    setBuffering(true)
+    pendingPlay.current = true
+    a.load()
+    const onReady = () => {
+      a.removeEventListener('loadedmetadata', onReady)
+      try {
+        a.currentTime = Math.min(target, a.duration || target)
+      } catch {
+        /* the retry will surface its own error if it still fails */
+      }
+    }
+    a.addEventListener('loadedmetadata', onReady)
+  }, [currentTime])
 
   const inFocusSeg = useCallback(() => {
     const a = audioRef.current
@@ -117,19 +182,27 @@ export default function PlayerScreen() {
     const a = audioRef.current
     if (!a) return
     if (!a.paused) {
+      pendingPlay.current = false
       a.pause()
       return
     }
-    a.play().catch(() => {})
-  }, [])
+    pendingPlay.current = true
+    if (a.readyState < 3) setBuffering(true)
+    attemptPlay()
+  }, [attemptPlay])
 
   // jump to the current question's audio segment and play it
   const playQuestion = useCallback(() => {
     const a = audioRef.current
     if (!a || !focusQ || focusQ.audioStart == null) return
-    if (!inFocusSeg()) seek(focusQ.audioStart)
-    a.play().catch(() => {})
-  }, [focusQ, inFocusSeg, seek])
+    if (inFocusSeg() && !a.paused) return
+    if (inFocusSeg()) {
+      pendingPlay.current = true
+      attemptPlay()
+      return
+    }
+    seek(focusQ.audioStart, true)
+  }, [focusQ, inFocusSeg, seek, attemptPlay])
 
   // a jump this far has probably not been buffered yet, and mobile browsers keep
   // playing the old buffer until the seek lands, which sounds like the previous
@@ -139,12 +212,7 @@ export default function PlayerScreen() {
       const a = audioRef.current
       if (!a) return
       const target = Math.max(0, Math.min(t, a.duration || t))
-      if (a.paused || Math.abs(a.currentTime - target) < 0.5) {
-        seek(target)
-        return
-      }
-      resumeAfterSeek.current = true
-      a.pause()
+      if (!a.paused && Math.abs(a.currentTime - target) < 0.5) return
       seek(target)
     },
     [seek]
@@ -163,7 +231,7 @@ export default function PlayerScreen() {
         seekForQuestion(q.audioStart)
         return
       }
-      resumeAfterSeek.current = false
+      pendingPlay.current = false
       audioRef.current?.pause()
     },
     [pack, seekForQuestion]
@@ -316,8 +384,11 @@ export default function PlayerScreen() {
           currentTime={currentTime}
           duration={duration}
           playing={playing}
+          buffering={buffering}
+          audioError={audioError}
           rate={rate}
           onToggle={togglePlay}
+          onRetry={retryAudio}
           onPrev={() => goTo(focusN - 1)}
           onNext={() => goTo(focusN + 1)}
           onSeek={seek}
@@ -399,17 +470,66 @@ export default function PlayerScreen() {
       <audio
         ref={audioRef}
         src={base + pack.audio}
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
+        preload="auto"
+        onPlay={() => {
+          setPlaying(true)
+          setBuffering(false)
+          pendingPlay.current = false
+        }}
+        onPlaying={() => {
+          setPlaying(true)
+          setBuffering(false)
+          pendingPlay.current = false
+        }}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+        onEnded={() => {
+          setPlaying(false)
+          pendingPlay.current = false
+        }}
+        onWaiting={() => setBuffering(true)}
+        onStalled={() => setBuffering(true)}
+        onCanPlay={() => {
+          setBuffering(false)
+          const a = audioRef.current
+          if (a && pendingPlay.current && !a.seeking) {
+            pendingPlay.current = false
+            attemptPlay()
+          }
+        }}
+        onLoadedMetadata={(e) => {
+          const a = e.currentTarget
+          setDuration(a.duration || 0)
+          if (retryAt.current > 0) {
+            const target = retryAt.current
+            retryAt.current = 0
+            try {
+              a.currentTime = Math.min(target, a.duration || target)
+            } catch {
+              /* the element will report an error if it cannot seek */
+            }
+          }
+        }}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onSeeked={() => {
-          // the new question is buffered: carry on from there
-          if (!resumeAfterSeek.current) return
-          resumeAfterSeek.current = false
-          audioRef.current?.play().catch(() => {})
+          // the new position is buffered: start playback if one was requested
+          setBuffering(false)
+          if (pendingPlay.current) {
+            pendingPlay.current = false
+            attemptPlay()
+          }
+        }}
+        onError={() => {
+          const a = audioRef.current
+          if (a && pack.audioFallback && !fallbackTried.current) {
+            fallbackTried.current = true
+            retryAt.current = a.currentTime || currentTime
+            pendingPlay.current = pendingPlay.current || !a.paused
+            a.src = base + pack.audioFallback
+            a.load()
+            return
+          }
+          setBuffering(false)
+          setAudioError('音频加载失败')
         }}
       >
         <track kind="captions" />
