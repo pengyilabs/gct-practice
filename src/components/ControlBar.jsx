@@ -196,7 +196,7 @@ export default function ControlBar({
               }
               aria-busy={buffering}
             >
-              {audioError ? '↻' : buffering ? '…' : playing ? '❚❚' : '▶'}
+              {audioError ? '↻' : playing ? '❚❚' : '▶'}
             </button>
           )}
           {focusN >= total ? (
