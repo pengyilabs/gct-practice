@@ -34,8 +34,14 @@ export default function QuestionCard({
     if (!revealTick) return
     const el = reviewRef.current
     if (!el) return
-    const overflow = el.getBoundingClientRect().bottom - (window.innerHeight - barClearance())
-    if (overflow > 0) window.scrollBy({ top: overflow + 12, behavior: 'smooth' })
+    const scroller = el.closest('.q-focus')
+    const visibleBottom = scroller
+      ? scroller.getBoundingClientRect().bottom
+      : window.innerHeight - barClearance()
+    const overflow = el.getBoundingClientRect().bottom - visibleBottom
+    if (overflow <= 0) return
+    const target = scroller || window
+    target.scrollBy({ top: overflow + 12, behavior: 'smooth' })
   }, [revealTick])
 
   return (
