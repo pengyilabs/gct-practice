@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import QuestionCard from './QuestionCard.jsx'
 import ControlBar from './ControlBar.jsx'
 import ScoreSummary from './ScoreSummary.jsx'
+import SettingsSheet from './SettingsSheet.jsx'
 import { loadProgress, saveProgress } from '../lib/storage.js'
 
 export default function PlayerScreen() {
@@ -15,6 +16,7 @@ export default function PlayerScreen() {
   const [score, setScore] = useState(null)
   const [scoreOpen, setScoreOpen] = useState(false)
   const [gridOpen, setGridOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -348,6 +350,7 @@ export default function PlayerScreen() {
           onRate={changeRate}
           onGrid={() => setGridOpen(true)}
           onSubmit={submit}
+          onSettings={() => setSettingsOpen(true)}
         />
       </div>
 
@@ -525,6 +528,8 @@ export default function PlayerScreen() {
       >
         <track kind="captions" />
       </audio>
+
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
     </div>
   )
 }
