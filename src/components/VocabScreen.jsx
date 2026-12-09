@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { useVocab, removeWord } from '../lib/vocab.js'
 import { useWordLookup } from './WordLookup.jsx'
 
@@ -15,15 +16,31 @@ function exportAll(list) {
 export default function VocabScreen() {
   const list = useVocab()
   const open = useWordLookup()
+  const navigate = useNavigate()
+
+  // removing a word asks first: the list is the only copy of it
+  const [pending, setPending] = useState(null)
+
+  const confirmRemove = (word) => {
+    removeWord(word)
+    setPending(null)
+  }
 
   return (
     <div className="screen vocab-screen">
       <header className="vocab-head">
-        <Link className="vocab-back" to="/">
-          ‹ 返回
-        </Link>
-        <h1 className="vocab-title">生词本</h1>
-        <span className="vocab-count">{list.length}</span>
+        <div className="vocab-head-copy">
+          <h1 className="vocab-title">生词本</h1>
+          <p className="vocab-count">{list.length} 个词</p>
+        </div>
+        <button
+          type="button"
+          className="vocab-close"
+          onClick={() => navigate('/')}
+          aria-label="关闭生词本，返回首页"
+        >
+          ×
+        </button>
       </header>
 
       {list.length === 0 ? (
@@ -40,35 +57,58 @@ export default function VocabScreen() {
       ) : (
         <>
           <div className="vocab-list">
-            {list.map((v) => (
-              <div className="vocab-row" key={v.w}>
-                <button
-                  type="button"
-                  className="vocab-main"
-                  onClick={() =>
-                    open(
-                      v.w,
-                      [{ w: v.w, py: v.py, pos: v.pos, gloss: v.gloss, lvl: v.lvl }],
-                      v.ctx,
-                      v.source
-                    )
-                  }
-                >
-                  <span className="vocab-word">{v.w}</span>
-                  <span className="vocab-py">{v.py}</span>
-                  <span className="vocab-gloss">{v.gloss}</span>
-                  {v.source && <span className="vocab-source">{v.source}</span>}
-                </button>
-                <button
-                  type="button"
-                  className="vocab-del"
-                  onClick={() => removeWord(v.w)}
-                  aria-label={`从生词本移除 ${v.w}`}
-                >
-                  ×
-                </button>
-              </div>
-            ))}
+            {list.map((v) => {
+              const asking = pending === v.w
+              return (
+                <div className={`vocab-row ${asking ? 'is-confirming' : ''}`} key={v.w}>
+                  <button
+                    type="button"
+                    className="vocab-main"
+                    onClick={() =>
+                      open(
+                        v.w,
+                        [{ w: v.w, py: v.py, pos: v.pos, gloss: v.gloss, lvl: v.lvl }],
+                        v.ctx,
+                        v.source
+                      )
+                    }
+                  >
+                    <span className="vocab-word">{v.w}</span>
+                    <span className="vocab-py">{v.py}</span>
+                    <span className="vocab-gloss">{v.gloss}</span>
+                    {v.source && <span className="vocab-source">{v.source}</span>}
+                  </button>
+
+                  {asking ? (
+                    <span className="vocab-confirm" role="group" aria-label={`删除 ${v.w}`}>
+                      <button
+                        type="button"
+                        className="vocab-keep"
+                        onClick={() => setPending(null)}
+                      >
+                        取消
+                      </button>
+                      <button
+                        type="button"
+                        className="vocab-drop"
+                        onClick={() => confirmRemove(v.w)}
+                      >
+                        删除
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="vocab-del"
+                      onClick={() => setPending(v.w)}
+                      aria-label={`删除 ${v.w}`}
+                    >
+                      删除
+                    </button>
+                  )}
+                </div>
+              )
+            })}
           </div>
           <button type="button" className="vocab-export" onClick={() => exportAll(list)}>
             导出为 JSON
