@@ -262,7 +262,7 @@ export default function SpeakingScreen() {
           </Link>
           <div className="article-utils">
             <div className="np">
-              <PackCover level={pack.level} />
+              <PackCover level={pack.level} seed={pack.id} />
               <span className="np-pack">{pack.title}</span>
             </div>
             <button

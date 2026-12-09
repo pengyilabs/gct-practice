@@ -308,7 +308,7 @@ export default function PlayerScreen() {
                   × 退出练习
                 </button>
                 <div className="np">
-                  <PackCover level={pack.level} />
+                  <PackCover level={pack.level} seed={pack.id} />
                   <span className="np-pack">{pack.title}</span>
                 </div>
               </div>
