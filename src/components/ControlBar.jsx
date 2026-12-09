@@ -213,7 +213,7 @@ export default function ControlBar({
         <button
           className="ctrl-chip ctrl-grid"
           onClick={onGrid}
-          aria-label={`答题卡，第 ${focusN} / ${total} 题`}
+          aria-label={`题目导航，第 ${focusN} / ${total} 题`}
         >
           <span aria-hidden="true">▤</span>
           <span>
