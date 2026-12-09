@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import QuestionCard from './QuestionCard.jsx'
 import ControlBar from './ControlBar.jsx'
 import ScoreSummary from './ScoreSummary.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
 import PackCover from './PackCover.jsx'
+import { ChevronIcon } from './Icons.jsx'
 import { loadProgress, saveProgress } from '../lib/storage.js'
 import { loadDict } from '../lib/dict.js'
 
 export default function PlayerScreen() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [pack, setPack] = useState(null)
   const [error, setError] = useState(null)
 
@@ -24,7 +26,7 @@ export default function PlayerScreen() {
   const [duration, setDuration] = useState(0)
   const [rate, setRate] = useState(1)
   const [focusN, setFocusN] = useState(1)
-  const [confirmExit, setConfirmExit] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [buffering, setBuffering] = useState(false)
   const [audioError, setAudioError] = useState(null)
 
@@ -67,6 +69,15 @@ export default function PlayerScreen() {
   useEffect(() => {
     loadDict()
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   // ---- warm the image cache so picture questions switch instantly -------
   useEffect(() => {
@@ -311,12 +322,73 @@ export default function PlayerScreen() {
           {focusSection && (
             <header className="article-head">
               <div className="article-nav">
-                <button className="cancel-btn" onClick={() => setConfirmExit(true)}>
-                  × 退出练习
-                </button>
-                <div className="np">
-                  <PackCover level={pack.level} seed={pack.id} />
-                  <span className="np-pack">{pack.title}</span>
+                <div className={`pack-menu-wrap ${menuOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className={`np np-btn ${menuOpen ? 'is-open' : ''}`}
+                    onClick={() => {
+                      if (!menuOpen) {
+                        // opening the menu is a pause: nothing should play while
+                        // the reader is deciding whether to leave
+                        pendingPlay.current = false
+                        audioRef.current?.pause()
+                      }
+                      setMenuOpen((v) => !v)
+                    }}
+                    aria-haspopup="menu"
+                    aria-expanded={menuOpen}
+                    aria-label={`${pack.title}，打开练习菜单`}
+                  >
+                    <PackCover level={pack.level} seed={pack.id} />
+                    <span className="np-pack">{pack.title}</span>
+                    <ChevronIcon size={13} />
+                  </button>
+
+                  {menuOpen && (
+                    <>
+                      <div
+                        className="pack-menu-scrim"
+                        onClick={() => setMenuOpen(false)}
+                      />
+                      <div className="pack-menu" role="menu">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="pack-menu-row"
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          <span className="pack-menu-label">继续答题</span>
+                          <span className="pack-menu-note">回到第 {focusN} 题</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="pack-menu-row"
+                          disabled={answeredCount === 0}
+                          onClick={() => {
+                            setMenuOpen(false)
+                            submit()
+                          }}
+                        >
+                          <span className="pack-menu-label">交卷看成绩</span>
+                          <span className="pack-menu-note">
+                            {answeredCount === 0
+                              ? '还没有作答'
+                              : `已答 ${answeredCount} / ${total}`}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="pack-menu-row"
+                          onClick={() => navigate('/')}
+                        >
+                          <span className="pack-menu-label">退出练习</span>
+                          <span className="pack-menu-note">进度已保存，随时可以回来</span>
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
               <h2 className="article-title">
@@ -365,28 +437,6 @@ export default function PlayerScreen() {
           onSettings={() => setSettingsOpen(true)}
         />
       </div>
-
-      {confirmExit && (
-        <div
-          className="sheet-overlay confirm-overlay"
-          role="dialog"
-          aria-label="退出练习"
-          onClick={() => setConfirmExit(false)}
-        >
-          <div className="confirm-card" onClick={(e) => e.stopPropagation()}>
-            <h2 className="confirm-title">退出练习？</h2>
-            <p className="hint">进度已保存，你可以随时回来继续答题。</p>
-            <div className="confirm-actions">
-              <button className="btn-ghost" onClick={() => setConfirmExit(false)}>
-                继续答题
-              </button>
-              <Link className="btn-primary" to="/">
-                退出练习
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {gridOpen && (
         <div

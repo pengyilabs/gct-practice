@@ -17,6 +17,24 @@ export function GearIcon({ size = 16 }) {
   )
 }
 
+export function ChevronIcon({ size = 13 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6.5 9.5 12 15l5.5-5.5" />
+    </svg>
+  )
+}
+
 export function GridIcon({ size = 15 }) {
   return (
     <svg
