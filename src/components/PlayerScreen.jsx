@@ -481,24 +481,30 @@ export default function PlayerScreen() {
           setBuffering(false)
           pendingPlay.current = false
         }}
-        onPause={() => setPlaying(false)}
+        onPause={() => {
+          setPlaying(false)
+          if (!audioRef.current?.seeking) setBuffering(false)
+        }}
         onEnded={() => {
           setPlaying(false)
           pendingPlay.current = false
-        }}
-        onWaiting={() => setBuffering(true)}
-        onStalled={() => setBuffering(true)}
-        onCanPlay={() => {
           setBuffering(false)
-          const a = audioRef.current
-          if (a && pendingPlay.current && !a.seeking) {
-            pendingPlay.current = false
-            attemptPlay()
-          }
         }}
+        onWaiting={() => {
+          const a = audioRef.current
+          // preload can emit waiting while paused; that is not an active buffer
+          if (a && (!a.paused || a.seeking)) setBuffering(true)
+        }}
+        onStalled={() => {
+          const a = audioRef.current
+          if (a && !a.paused) setBuffering(true)
+        }}
+        onCanPlay={() => setBuffering(false)}
+        onCanPlayThrough={() => setBuffering(false)}
         onLoadedMetadata={(e) => {
           const a = e.currentTarget
           setDuration(a.duration || 0)
+          setBuffering(false)
           if (retryAt.current > 0) {
             const target = retryAt.current
             retryAt.current = 0
