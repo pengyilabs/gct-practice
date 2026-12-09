@@ -1764,10 +1764,16 @@ input {
   position: relative;
 }
 
-.home-settings {
+.home-actions {
   position: absolute;
   top: clamp(20px, 3vw, 34px);
   right: clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.home-settings {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1778,6 +1784,7 @@ input {
   border: 0;
   border-radius: 999px;
   padding: 7px 10px;
+  text-decoration: none;
 }
 
 .home-settings:hover {
@@ -2109,6 +2116,10 @@ input {
   margin: 0 0 2px;
   font-size: var(--fs-body);
   line-height: 1.7;
+}
+
+.review-turn {
+  color: var(--muted);
 }
 
 .review-pinyin + .review-line {
@@ -2490,4 +2501,383 @@ input {
   .sp-actions .btn-danger {
     flex: 1 1 auto;
   }
+}
+
+/* ============ word lookup ============ */
+/* tappable words carry no decoration until they are pressed: the page should
+   still read as plain text */
+.tap-word {
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.tap-word:active {
+  background: rgba(232, 226, 214, 0.16);
+}
+
+@media (hover: hover) {
+  .tap-word:hover {
+    background: rgba(232, 226, 214, 0.07);
+  }
+}
+
+.review-hint {
+  margin: 12px 0 0;
+  font-size: calc(var(--fs-meta) - 1px);
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.word-sheet {
+  width: min(100%, 520px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border-radius: 26px 26px 0 0;
+  padding: 12px 22px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.5);
+  animation: sheet-up 0.28s ease;
+}
+
+.word-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.word-glyph {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.word-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.word-pinyin {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--fs-meta) + 1px);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.word-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.word-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.word-badge-lvl {
+  color: var(--accent-2);
+}
+
+.word-readings {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.word-reading {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.word-reading.is-active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.word-gloss {
+  margin: 18px 0 0;
+  font-size: calc(var(--fs-body) + 1px);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.word-strokes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.word-strokes-row {
+  display: flex;
+  gap: 7px;
+}
+
+.stroke-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+}
+
+.stroke-fallback {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  opacity: 0.45;
+}
+
+.stroke-trace {
+  animation-name: stroke-draw;
+  animation-timing-function: cubic-bezier(0.34, 0.06, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.word-replay {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.word-replay:hover {
+  color: var(--text);
+}
+
+.word-ctx {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.word-ctx mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.word-source {
+  margin: 12px 0 0;
+  font-size: calc(var(--fs-meta) - 1px);
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.word-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.word-save {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 800;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.word-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.word-save.is-saved {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .word-sheet {
+    border-radius: 22px;
+    padding-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .word-sheet .sheet-handle {
+    display: none;
+  }
+}
+
+/* ============ vocabulary shelf ============ */
+.vocab-screen {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px) 120px;
+}
+
+.vocab-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 40px) 0 18px;
+}
+
+.vocab-back {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.vocab-title {
+  margin: 0;
+  font-size: calc(var(--fs-body) + 8px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.vocab-count {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vocab-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vocab-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  grid-template-areas:
+    'word gloss'
+    'py source';
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 15px 0;
+  text-align: left;
+}
+
+.vocab-word {
+  grid-area: word;
+  font-family: var(--font-display);
+  font-size: calc(var(--fs-body) + 3px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.vocab-py {
+  grid-area: py;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.vocab-gloss {
+  grid-area: gloss;
+  justify-self: start;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.vocab-source {
+  grid-area: source;
+  justify-self: start;
+  font-size: calc(var(--fs-meta) - 1.5px);
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.vocab-del {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.vocab-del:hover {
+  color: var(--red);
+}
+
+.vocab-export {
+  margin-top: 24px;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vocab-note {
+  margin: 12px 0 0;
+  font-size: calc(var(--fs-meta) - 1px);
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.vocab-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(48px, 12vh, 96px) 0;
+  text-align: center;
+}
+
+.vocab-empty-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.vocab-empty-note {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-meta);
+  line-height: 1.75;
+  color: var(--muted);
 }
