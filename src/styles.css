@@ -2607,6 +2607,19 @@ input {
   background: rgba(232, 226, 214, 0.16);
 }
 
+/* A word you already have. The padding is cancelled by an equal negative
+   margin, so the glyphs sit exactly where they did and no line reflows —
+   vertical padding never affects the line box, and the radius keeps it soft
+   rather than looking like a text selection. */
+.tap-word.is-saved {
+  background: rgba(232, 226, 214, 0.13);
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 @media (hover: hover) {
   .tap-word:hover {
     background: rgba(232, 226, 214, 0.07);
@@ -2932,6 +2945,12 @@ input {
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
+  /* the same tint a saved word wears in a transcript, so the mark means the
+     same thing in both places */
+  justify-self: start;
+  background: rgba(232, 226, 214, 0.13);
+  border-radius: 5px;
+  padding: 1px 6px;
 }
 
 .vocab-py {
