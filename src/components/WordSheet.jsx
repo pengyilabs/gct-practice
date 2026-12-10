@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
+import StrokePractice from './StrokePractice.jsx'
+import { PenIcon } from './Icons.jsx'
 import { addWord, removeWord, useVocab, wordKey } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
 
@@ -19,6 +21,7 @@ export default function WordSheet({ word, onClose, onSaved }) {
   const entries = word.entries || []
   const [pick, setPick] = useState(0)
   const [replays, setReplays] = useState({})
+  const [practice, setPractice] = useState(false)
   const vocab = useVocab()
 
   const entry = entries[pick] || null
@@ -29,11 +32,13 @@ export default function WordSheet({ word, onClose, onSaved }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      // the practice pad owns Escape while it is open
+      if (practice) return
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, practice])
 
   useEffect(() => {
     if (pick >= entries.length) setPick(0)
@@ -107,9 +112,19 @@ export default function WordSheet({ word, onClose, onSaved }) {
                 </button>
               ))}
             </div>
-            <button type="button" className="word-replay" onClick={replayAll}>
-              ↻ 全部重看
-            </button>
+            <div className="word-tools">
+              <button type="button" className="word-replay" onClick={replayAll}>
+                ↻ 全部重看
+              </button>
+              <button
+                type="button"
+                className="word-practice"
+                onClick={() => setPractice(true)}
+              >
+                <PenIcon size={13} />
+                练习书写
+              </button>
+            </div>
           </div>
         )}
 
@@ -177,6 +192,15 @@ export default function WordSheet({ word, onClose, onSaved }) {
           </button>
         </div>
       </div>
+
+      {practice && (
+        <StrokePractice
+          chars={chars}
+          word={entry?.w || word.text || ''}
+          pinyin={entry?.py || ''}
+          onClose={() => setPractice(false)}
+        />
+      )}
     </div>
   )
 }

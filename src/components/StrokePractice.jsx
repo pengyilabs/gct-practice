@@ -1,0 +1,311 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import StrokeOrder from './StrokeOrder.jsx'
+import { isRightStroke, loadChar, medianPath, STROKE_DRAW, STROKE_STEP } from '../lib/hanzi.js'
+
+// the steps from the glyph box (1024 units) to the box on screen
+const BOX = 1024
+const BASELINE = 900 // the dataset puts y=900 at the bottom of the box
+
+export default function StrokePractice({ chars, word, pinyin, onClose }) {
+  const [index, setIndex] = useState(0)
+  const [data, setData] = useState(null)
+  const [failed, setFailed] = useState(false)
+  const [done, setDone] = useState(0)
+  const [live, setLive] = useState(null)
+  const [flash, setFlash] = useState(0)
+  const [miss, setMiss] = useState(0)
+  const [tries, setTries] = useState(0)
+  const [run, setRun] = useState(0)
+  const [hintOn, setHintOn] = useState(true)
+  const svgRef = useRef(null)
+  const stageRef = useRef(null)
+  const strokeRef = useRef(null)
+  const flashTimer = useRef(0)
+
+  const char = chars[index] || ''
+  const total = data ? data.strokes.length : 0
+  const finished = total > 0 && done >= total
+
+  useEffect(() => {
+    let alive = true
+    setData(null)
+    setFailed(false)
+    loadChar(char).then((d) => {
+      if (!alive) return
+      if (d) setData(d)
+      else setFailed(true)
+    })
+    return () => {
+      alive = false
+    }
+  }, [char])
+
+  useEffect(() => {
+    setDone(0)
+    setLive(null)
+    setFlash(0)
+    setTries(0)
+    setHintOn(true)
+    strokeRef.current = null
+  }, [char])
+
+  // the order plays once when the character opens, then steps back so it can
+  // be written from memory; 看笔顺 brings it back
+  useEffect(() => {
+    if (!data) return undefined
+    setHintOn(true)
+    const ms = data.strokes.length * STROKE_STEP + STROKE_DRAW + 420
+    const t = setTimeout(() => setHintOn(false), ms)
+    return () => clearTimeout(t)
+  }, [data, run])
+
+  useEffect(() => () => clearTimeout(flashTimer.current), [])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  // client pixels to glyph units: the svg is square, so a straight proportion
+  // is exact, and the glyph group flips y around the baseline
+  const pointOf = (e) => {
+    const r = svgRef.current.getBoundingClientRect()
+    return [
+      ((e.clientX - r.left) / r.width) * BOX,
+      BASELINE - ((e.clientY - r.top) / r.height) * BOX,
+    ]
+  }
+
+  const startStroke = (e) => {
+    if (!data || finished || strokeRef.current) return
+    e.preventDefault()
+    setHintOn(false)
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // captured pointers are a nicety, not a requirement
+    }
+    const p = pointOf(e)
+    strokeRef.current = { id: e.pointerId, pts: [p] }
+    setLive([p])
+  }
+
+  const moveStroke = (e) => {
+    const cur = strokeRef.current
+    if (!cur || cur.id !== e.pointerId) return
+    const raw = e.nativeEvent
+    const events = typeof raw.getCoalescedEvents === 'function' ? raw.getCoalescedEvents() : [raw]
+    let added = false
+    for (const ev of events) {
+      const p = pointOf(ev)
+      const last = cur.pts[cur.pts.length - 1]
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 6) continue
+      cur.pts.push(p)
+      added = true
+    }
+    if (added) setLive(cur.pts.slice())
+  }
+
+  const reject = () => {
+    setFlash(done + 1)
+    setMiss((m) => m + 1)
+    clearTimeout(flashTimer.current)
+    flashTimer.current = setTimeout(() => setFlash(0), 900)
+    stageRef.current?.animate?.(
+      [
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-7px)' },
+        { transform: 'translateX(7px)' },
+        { transform: 'translateX(0)' },
+      ],
+      { duration: 260, easing: 'ease-out' }
+    )
+  }
+
+  const endStroke = (e) => {
+    const cur = strokeRef.current
+    if (!cur || cur.id !== e.pointerId) return
+    strokeRef.current = null
+    setLive(null)
+    if (!data || finished) return
+    if (isRightStroke(cur.pts, data.medians[done])) {
+      setDone(done + 1)
+      setTries(0)
+      setFlash(0)
+      return
+    }
+    // three misses in a row on the same stroke means the drawing is close
+    // enough in spirit, or the checker is being unreasonable: show the stroke
+    // and move on rather than trap the writer
+    reject()
+    if (tries >= 2) {
+      setTries(0)
+      setDone(done + 1)
+      return
+    }
+    setTries(tries + 1)
+  }
+
+  const dropStroke = (e) => {
+    if (strokeRef.current?.id !== e.pointerId) return
+    strokeRef.current = null
+    setLive(null)
+  }
+
+  const replayHint = () => {
+    setHintOn(true)
+    setRun((r) => r + 1)
+  }
+
+  const reset = () => {
+    setDone(0)
+    setFlash(0)
+    setTries(0)
+    setLive(null)
+    setHintOn(true)
+    setRun((r) => r + 1)
+  }
+
+  const livePath = useMemo(
+    () => (live && live.length > 1 ? medianPath(live) : null),
+    [live]
+  )
+
+  return (
+    <div
+      className="practice-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`练习书写 ${word}`}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="practice">
+        <header className="practice-top">
+          <div>
+            <p className="practice-word">{word}</p>
+            <p className="practice-meta">
+              {pinyin}
+              {chars.length > 1 ? ` · 第 ${index + 1} 个字` : ''}
+            </p>
+          </div>
+          <button className="settings-close" onClick={onClose} aria-label="关闭">
+            ×
+          </button>
+        </header>
+
+        {chars.length > 1 && (
+          <div className="practice-chars">
+            {chars.map((c, i) => (
+              <button
+                key={c + i}
+                type="button"
+                className={`practice-char ${i === index ? 'is-active' : ''}`}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="practice-stage" ref={stageRef}>
+          <svg
+            ref={svgRef}
+            className="practice-canvas"
+            viewBox={`0 0 ${BOX} ${BOX}`}
+            role="application"
+            aria-label={`在方格里按笔顺写「${char}」`}
+            onPointerDown={startStroke}
+            onPointerMove={moveStroke}
+            onPointerUp={endStroke}
+            onPointerCancel={dropStroke}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <g className="practice-grid" aria-hidden="true">
+              <line x1={BOX / 2} y1="0" x2={BOX / 2} y2={BOX} />
+              <line x1="0" y1={BOX / 2} x2={BOX} y2={BOX / 2} />
+            </g>
+
+            {data && (
+              <g transform="scale(1, -1) translate(0, -900)">
+                <g className="practice-ghost" aria-hidden="true">
+                  {data.strokes.map((d, i) => (
+                    <path key={i} d={d} fill="currentColor" />
+                  ))}
+                </g>
+                {data.strokes.slice(0, done).map((d, i) => (
+                  <path
+                    key={i}
+                    d={d}
+                    fill="currentColor"
+                    className={`practice-ink ${i === done - 1 ? 'is-new' : ''}`}
+                  />
+                ))}
+                {flash > 0 && data.strokes[flash - 1] && (
+                  <path
+                    key={miss}
+                    d={data.strokes[flash - 1]}
+                    fill="currentColor"
+                    className="practice-flash"
+                    aria-hidden="true"
+                  />
+                )}
+                {livePath && (
+                  <path d={livePath} className="practice-live" aria-hidden="true" />
+                )}
+              </g>
+            )}
+          </svg>
+
+          {data && (
+            <div className={`practice-preview ${hintOn ? 'is-on' : 'is-out'}`} aria-hidden="true">
+              <StrokeOrder key={`${char}-${run}`} char={char} replay={run} bare />
+            </div>
+          )}
+        </div>
+
+        <p className="practice-status" aria-live="polite">
+          {failed
+            ? '笔顺数据没能载入'
+            : !data
+              ? '正在载入…'
+              : finished
+                ? '写完了'
+                : `第 ${done + 1} 笔，共 ${total} 笔`}
+        </p>
+
+        <div className="practice-actions">
+          <button className="practice-btn" type="button" onClick={replayHint} disabled={!data}>
+            看笔顺
+          </button>
+          <button
+            className="practice-btn"
+            type="button"
+            onClick={reset}
+            disabled={!data}
+          >
+            重写
+          </button>
+          {finished && index < chars.length - 1 && (
+            <button
+              className="practice-btn is-primary"
+              type="button"
+              onClick={() => setIndex(index + 1)}
+            >
+              下一个字
+            </button>
+          )}
+          {finished && index === chars.length - 1 && (
+            <button className="practice-btn is-primary" type="button" onClick={onClose}>
+              完成
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
