@@ -3581,11 +3581,12 @@ input {
   background: rgba(217, 119, 87, 0.1);
 }
 
-@media (min-width: 760px) {
+/* an iPad mini is 744 wide, so the panes have to meet before that */
+@media (min-width: 700px) {
   .vocab-panes {
     display: grid;
-    grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
-    gap: 34px;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 30px;
     align-items: start;
   }
 
@@ -3605,7 +3606,7 @@ input {
 }
 
 /* on a phone the two panes take turns */
-@media (max-width: 759px) {
+@media (max-width: 699px) {
   .vocab-panes.has-selection .vocab-list-pane {
     display: none;
   }
