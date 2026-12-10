@@ -3,7 +3,7 @@
  "title": "HSK1 · 官方样卷（H10901）",
  "level": "HSK1",
  "language": "zh",
- "description": "HSK（一级）官方样卷 H10901。听力 20 题，每题听两遍；阅读 20 题，共 40 题。",
+ "description": "Official HSK 1 sample paper (H10901). 20 listening items, each recording played twice, and 20 reading items — 40 questions in 40 minutes.",
  "audio": "audio.m4a",
  "audioDuration": 873.98,
  "timeLimitMin": 40,
@@ -12,7 +12,7 @@
    "id": "l1",
    "part": "听力",
    "title": "第一部分 · 判断对错",
-   "instruction": "每题听两遍。看图，判断录音内容与图片是否一致。",
+   "instruction": "Each recording is played twice. Look at the picture and decide whether the recording matches it.",
    "from": 1,
    "to": 5
   },
@@ -20,7 +20,7 @@
    "id": "l2",
    "part": "听力",
    "title": "第二部分 · 选择图片",
-   "instruction": "每题听两遍。选出与录音内容一致的图片。",
+   "instruction": "Each recording is played twice. Choose the picture that matches what you hear.",
    "from": 6,
    "to": 10
   },
@@ -28,7 +28,7 @@
    "id": "l3",
    "part": "听力",
    "title": "第三部分 · 对话选图",
-   "instruction": "每题听两遍。选出与对话内容一致的图片。",
+   "instruction": "Each recording is played twice. Choose the picture that matches the conversation.",
    "from": 11,
    "to": 15
   },
@@ -36,7 +36,7 @@
    "id": "l4",
    "part": "听力",
    "title": "第四部分 · 对话问答",
-   "instruction": "每题听两遍。根据对话和问题，选出正确答案。",
+   "instruction": "Each recording is played twice. Choose the best answer to the question.",
    "from": 16,
    "to": 20
   },
@@ -44,7 +44,7 @@
    "id": "r1",
    "part": "阅读",
    "title": "第一部分 · 图文判断",
-   "instruction": "判断图片与词语是否一致。",
+   "instruction": "Decide whether the picture matches the word.",
    "from": 21,
    "to": 25
   },
@@ -52,7 +52,7 @@
    "id": "r2",
    "part": "阅读",
    "title": "第二部分 · 句子选图",
-   "instruction": "选出与句子内容一致的图片。",
+   "instruction": "Choose the picture that matches the sentence.",
    "from": 26,
    "to": 30
   },
@@ -60,7 +60,7 @@
    "id": "r3",
    "part": "阅读",
    "title": "第三部分 · 问答匹配",
-   "instruction": "为每个问题选择最合适的回答。",
+   "instruction": "Choose the best answer to each question.",
    "from": 31,
    "to": 35
   },
@@ -68,7 +68,7 @@
    "id": "r4",
    "part": "阅读",
    "title": "第四部分 · 选词填空",
-   "instruction": "为句中的空白选择最合适的词语。",
+   "instruction": "Choose the word that best fills the blank.",
    "from": 36,
    "to": 40
   }
@@ -94,7 +94,7 @@
    "transcript": [
     "打电话"
    ],
-   "explanation": "录音是「打电话」，图中男士正在打电话，所以选 √。",
+   "explanation": "The recording says 打电话 (to make a phone call), and the man is on the phone, so √.",
    "audioStart": 115.0,
    "audioEnd": 135.2
   },
@@ -118,7 +118,7 @@
    "transcript": [
     "我和儿子"
    ],
-   "explanation": "录音是「我和儿子」，图中是一位妈妈和女儿，所以选 ×。",
+   "explanation": "The recording says 我和儿子 (my son and I), but the picture shows a mother and daughter, so ×.",
    "audioStart": 135.2,
    "audioEnd": 152.9
   },
@@ -142,7 +142,7 @@
    "transcript": [
     "开车"
    ],
-   "explanation": "录音是「开车」，图中的人在骑自行车，所以选 ×。",
+   "explanation": "The recording says 开车 (to drive), but the person is riding a bicycle, so ×.",
    "audioStart": 152.9,
    "audioEnd": 169.5
   },
@@ -166,7 +166,7 @@
    "transcript": [
     "吃米饭"
    ],
-   "explanation": "录音是「吃米饭」，图中的人在喝水，所以选 ×。",
+   "explanation": "The recording says 吃米饭 (to eat rice), but the person is drinking, so ×.",
    "audioStart": 169.5,
    "audioEnd": 185.7
   },
@@ -190,7 +190,7 @@
    "transcript": [
     "下雨了"
    ],
-   "explanation": "录音是「下雨了」，图中有雨伞，所以选 √。",
+   "explanation": "The recording says 下雨了 (it is raining), and there is an umbrella, so √.",
    "audioStart": 185.7,
    "audioEnd": 200.9
   },
@@ -218,7 +218,7 @@
    "transcript": [
     "今天天气很冷。"
    ],
-   "explanation": "录音说「今天天气很冷」，A 图穿着厚棉衣，选 A。",
+   "explanation": "The recording says 今天天气很冷 (it is very cold today). The person in A is wearing a thick padded coat, so A.",
    "audioStart": 242.4,
    "audioEnd": 267.5
   },
@@ -246,7 +246,7 @@
    "transcript": [
     "现在是十点十分。"
    ],
-   "explanation": "录音说「现在是十点十分」，A 图的时针指向 10、分针指向 2，选 A。",
+   "explanation": "The recording says 现在是十点十分 (it is ten past ten). In A the hour hand points at 10 and the minute hand at 2, so A.",
    "audioStart": 267.5,
    "audioEnd": 293.5
   },
@@ -274,7 +274,7 @@
    "transcript": [
     "她后面有几个人。"
    ],
-   "explanation": "录音说「她后面有几个人」，C 图她身后坐着几个人，选 C。",
+   "explanation": "The recording says 她后面有几个人 (there are several people behind her). C shows people sitting behind her, so C.",
    "audioStart": 293.5,
    "audioEnd": 319.5
   },
@@ -302,7 +302,7 @@
    "transcript": [
     "我今年 12 岁了。"
    ],
-   "explanation": "录音说「我今年 12 岁了」，A 图是小学生，选 A。",
+   "explanation": "The recording says 我今年 12 岁了 (I am 12 this year). A shows a primary school child, so A.",
    "audioStart": 319.5,
    "audioEnd": 343.0
   },
@@ -330,7 +330,7 @@
    "transcript": [
     "他下个月去中国。"
    ],
-   "explanation": "录音说「他下个月去中国」，C 图是中国的长城，选 C。",
+   "explanation": "The recording says 他下个月去中国 (he is going to China next month). C shows the Great Wall, so C.",
    "audioStart": 343.0,
    "audioEnd": 368.7
   },
@@ -371,7 +371,7 @@
     "男：你看见我的小猫了吗？",
     "女：在那儿，在椅子上。"
    ],
-   "explanation": "对话在找小猫，D 图小猫在椅子上，选 D。",
+   "explanation": "They are looking for the cat. 在那儿，在椅子上 (over there, on the chair) matches D, so D.",
    "audioStart": 409.5,
    "audioEnd": 435.4
   },
@@ -412,7 +412,7 @@
     "女：我们中午去买，好吗？",
     "男：你看，我没钱了。"
    ],
-   "explanation": "男士说自己没钱了，B 图是钱，选 B。",
+   "explanation": "The man says 我没钱了 (I have no money). B shows money, so B.",
    "audioStart": 452.5,
    "audioEnd": 489.8
   },
@@ -453,7 +453,7 @@
     "男：你住在哪儿？",
     "女：我和妈妈都住在一零二。"
    ],
-   "explanation": "女士说住在 102，A 图门牌是 102，选 A。",
+   "explanation": "The woman says 我和妈妈都住在一零二 (my mother and I both live in 102). A shows the number 102, so A.",
    "audioStart": 489.8,
    "audioEnd": 526.0
   },
@@ -494,7 +494,7 @@
     "女：这个汉字怎么读？",
     "男：对不起，我不会。"
    ],
-   "explanation": "两人在说汉字怎么读，E 图两人在看一本书，选 E。",
+   "explanation": "They are asking 这个汉字怎么读 (how do you read this character). E shows two people with a book, so E.",
    "audioStart": 526.0,
    "audioEnd": 560.4
   },
@@ -535,7 +535,7 @@
     "男：谢谢你们！",
     "女：不客气。再见。"
    ],
-   "explanation": "这是在道别，F 图孩子们在车里挥手告别，选 F。",
+   "explanation": "They are saying 再见 (goodbye). F shows children waving from a car, so F.",
    "audioStart": 560.4,
    "audioEnd": 585.0
   },
@@ -565,7 +565,7 @@
     "我的电脑在他的桌子上。",
     "问：那是谁的电脑？"
    ],
-   "explanation": "电脑在他的桌子上，所以是他的，选 B。"
+   "explanation": "The computer is on his desk, so it is 他的 (his). B."
   },
   {
    "n": 17,
@@ -593,7 +593,7 @@
     "今天星期四，我们明天去看电影。",
     "问：我们什么时候去看电影？"
    ],
-   "explanation": "今天是星期四，明天就是星期五，选 B。"
+   "explanation": "Today is 星期四 (Thursday), so tomorrow, when they go to the cinema, is 星期五 (Friday). B."
   },
   {
    "n": 18,
@@ -621,7 +621,7 @@
     "他是老师，他有 50 个学生。",
     "问：他有多少个学生？"
    ],
-   "explanation": "录音说他有 50 个学生，选 C。"
+   "explanation": "He says he has 50 students. C."
   },
   {
    "n": 19,
@@ -649,7 +649,7 @@
     "小姐，你好，你这儿有杯子吗？",
     "问：他想买什么？"
    ],
-   "explanation": "他问「有杯子吗」，想买的是杯子，选 C。"
+   "explanation": "He asks 有杯子吗 (do you have cups), so what he wants to buy is 杯子 (a cup). C."
   },
   {
    "n": 20,
@@ -677,7 +677,7 @@
     "这是你的朋友吗？很漂亮。",
     "问：朋友怎么样？"
    ],
-   "explanation": "说话人说朋友「很漂亮」，选 B。"
+   "explanation": "The speaker says the friend is 很漂亮 (very pretty). B."
   },
   {
    "n": 21,
@@ -697,7 +697,7 @@
    ],
    "answer": "√",
    "transcript": [],
-   "explanation": "图中小男孩在写字，所以选 √。"
+   "explanation": "The boy in the picture is 写 (writing), so √."
   },
   {
    "n": 22,
@@ -717,7 +717,7 @@
    ],
    "answer": "√",
    "transcript": [],
-   "explanation": "图中女士戴着耳机在听，所以选 √。"
+   "explanation": "The woman is wearing headphones and 听 (listening), so √."
   },
   {
    "n": 23,
@@ -737,7 +737,7 @@
    ],
    "answer": "×",
    "transcript": [],
-   "explanation": "图中是一碗汤，不是「菜」，所以选 ×。"
+   "explanation": "The picture shows a bowl of soup, not 菜 (a dish), so ×."
   },
   {
    "n": 24,
@@ -757,7 +757,7 @@
    ],
    "answer": "×",
    "transcript": [],
-   "explanation": "图中是一位女士，不是「他」，所以选 ×。"
+   "explanation": "The picture shows a woman, not 他 (he), so ×."
   },
   {
    "n": 25,
@@ -777,7 +777,7 @@
    ],
    "answer": "√",
    "transcript": [],
-   "explanation": "图中是一只狗，所以选 √。"
+   "explanation": "The picture shows 狗 (a dog), so √."
   },
   {
    "n": 26,
@@ -813,7 +813,7 @@
    ],
    "answer": "D",
    "transcript": [],
-   "explanation": "「能吃一块儿吗」是请对方一起吃，D 图在分享食物，选 D。"
+   "explanation": "能吃一块儿吗 means “may I have a piece?”. D shows food being shared, so D."
   },
   {
    "n": 27,
@@ -849,7 +849,7 @@
    ],
    "answer": "F",
    "transcript": [],
-   "explanation": "「在买衣服」对应 F 图在挑衣服，选 F。"
+   "explanation": "她们在买衣服呢 means “they are buying clothes”. F shows two people choosing clothes, so F."
   },
   {
    "n": 28,
@@ -885,7 +885,7 @@
    ],
    "answer": "C",
    "transcript": [],
-   "explanation": "「多吃些水果」对应 C 图的水果，选 C。"
+   "explanation": "多吃些水果 means “eat more fruit”. C shows fruit, so C."
   },
   {
    "n": 29,
@@ -921,7 +921,7 @@
    ],
    "answer": "A",
    "transcript": [],
-   "explanation": "「看看里面是什么东西」对应 A 图的礼物盒，选 A。"
+   "explanation": "看看里面是什么东西 means “let us see what is inside”. A shows a gift box, so A."
   },
   {
    "n": 30,
@@ -957,7 +957,7 @@
    ],
    "answer": "B",
    "transcript": [],
-   "explanation": "「你睡觉了吗」对应 B 图躺在床上，选 B。"
+   "explanation": "你睡觉了吗 means “are you asleep?”. B shows someone lying in bed, so B."
   },
   {
    "n": 31,
@@ -991,7 +991,7 @@
     }
    ],
    "answer": "C",
-   "explanation": "问「那个人是谁」，回答「我不认识她」最合适，选 C。"
+   "explanation": "那个人是谁 asks who that person is. 我不认识她 (I do not know her) is the only reply that answers the question. C."
   },
   {
    "n": 32,
@@ -1025,7 +1025,7 @@
     }
    ],
    "answer": "D",
-   "explanation": "问年龄，回答「7 岁」，选 D。"
+   "explanation": "The question asks how old his daughter is, so 7 岁 (7 years old) is the answer. D."
   },
   {
    "n": 33,
@@ -1059,7 +1059,7 @@
     }
    ],
    "answer": "A",
-   "explanation": "问工作地点，「医院」是地点，选 A。"
+   "explanation": "The question asks where the classmate works. 医院 (a hospital) is a workplace. A."
   },
   {
    "n": 34,
@@ -1093,7 +1093,7 @@
     }
    ],
    "answer": "B",
-   "explanation": "问天气，回答「下雨了」，选 B。"
+   "explanation": "The question asks about the weather. 下雨了 (it rained) answers it. B."
   },
   {
    "n": 35,
@@ -1127,7 +1127,7 @@
     }
    ],
    "answer": "E",
-   "explanation": "问时间，回答「下个月」，选 E。"
+   "explanation": "The question asks when the father is coming to Beijing. 下个月 (next month) answers it. E."
   },
   {
    "n": 36,
@@ -1161,7 +1161,7 @@
     }
    ],
    "answer": "F",
-   "explanation": "一年中的月份用「月」：8 月 19 日，选 F。"
+   "explanation": "Months are written with 月: 8 月 19 日 (19 August). F."
   },
   {
    "n": 37,
@@ -1195,7 +1195,7 @@
     }
    ],
    "answer": "B",
-   "explanation": "表示位置用「前面」：在火车站前面，选 B。"
+   "explanation": "Position takes 前面: 在火车站前面 (in front of the railway station). B."
   },
   {
    "n": 38,
@@ -1229,7 +1229,7 @@
     }
    ],
    "answer": "E",
-   "explanation": "「说」的宾语是语言，「汉语」最合适，选 E。"
+   "explanation": "说 (to speak) takes a language as its object: 汉语 (Chinese). E."
   },
   {
    "n": 39,
@@ -1263,7 +1263,7 @@
     }
    ],
    "answer": "A",
-   "explanation": "请客人坐下说「请坐」，选 A。"
+   "explanation": "You invite a guest to sit down with 请坐, so 坐 (sit) fills the blank. A."
   },
   {
    "n": 40,
@@ -1297,7 +1297,7 @@
     }
    ],
    "answer": "C",
-   "explanation": "对方道歉时回答「没关系」，选 C。"
+   "explanation": "When someone apologises, the reply is 没关系 (it does not matter). C."
   }
  ],
  "audioFallback": "audio.mp3"
