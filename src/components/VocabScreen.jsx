@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
+import { useWordLookup } from './WordLookup.jsx'
 import VocabList from './VocabList.jsx'
 import VocabDetail from './VocabDetail.jsx'
 
@@ -16,13 +17,25 @@ function exportAll(list) {
 export default function VocabScreen() {
   const list = useVocab()
   const navigate = useNavigate()
+  const openWord = useWordLookup()
   const [params, setParams] = useSearchParams()
 
   const key = params.get('w') || ''
   const selected = list.find((v) => wordKey(v) === key) || null
   const active = selected || (list.length ? list[0] : null)
 
-  const select = (item) => setParams({ w: wordKey(item) }, { replace: true })
+  // the sheet still opens here: it is the only place that shows every reading
+  // of the word. The pane behind it keeps the same word, so closing the sheet
+  // lands on its detail rather than on a stale one.
+  const select = (item) => {
+    setParams({ w: wordKey(item) }, { replace: true })
+    openWord(
+      item.w,
+      [{ w: item.w, py: item.py, pos: item.pos, gloss: item.gloss, lvl: item.lvl }],
+      item.ctx,
+      item.source
+    )
+  }
   const clear = () => setParams({}, { replace: true })
 
   return (
