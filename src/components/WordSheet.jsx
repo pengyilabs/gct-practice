@@ -64,6 +64,10 @@ export default function WordSheet({ word, onClose, onSaved }) {
 
   const chars = Array.from(entry?.w || word.text || '')
 
+  // the stroke grids are the biggest thing on the sheet, so they get the room
+  const showStrokes = chars.length > 0 && chars.length <= 4
+  const boxSize = chars.length <= 2 ? 96 : chars.length === 3 ? 78 : 68
+
   // each character replays on its own, so you can sit on the one that is hard
   const bump = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }))
   const replayAll = () =>
@@ -80,8 +84,40 @@ export default function WordSheet({ word, onClose, onSaved }) {
       <div className="word-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-handle" aria-hidden="true" />
 
+        <button
+          className="settings-close word-close"
+          onClick={onClose}
+          aria-label="关闭"
+        >
+          ×
+        </button>
+
+        {showStrokes && (
+          <div className="word-strokes">
+            <div className="word-strokes-row">
+              {chars.map((c, i) => (
+                <button
+                  key={c + i}
+                  type="button"
+                  className="stroke-btn"
+                  onClick={() => bump(i)}
+                  aria-label={`重看「${c}」的笔顺`}
+                >
+                  <StrokeOrder char={c} size={boxSize} replay={replays[i] || 0} />
+                </button>
+              ))}
+            </div>
+            <button type="button" className="word-replay" onClick={replayAll}>
+              ↻ 全部重看
+            </button>
+          </div>
+        )}
+
         <div className="word-head">
-          <div className="word-glyph" aria-hidden="true">
+          <div
+            className={`word-glyph ${showStrokes ? 'is-compact' : ''}`}
+            aria-hidden="true"
+          >
             {entry?.w || word.text}
           </div>
           <div className="word-head-copy">
@@ -101,9 +137,6 @@ export default function WordSheet({ word, onClose, onSaved }) {
               <p className="word-pinyin">词典里没有收录这个词</p>
             )}
           </div>
-          <button className="settings-close" onClick={onClose} aria-label="关闭">
-            ×
-          </button>
         </div>
 
         {entries.length > 1 && (
@@ -123,27 +156,6 @@ export default function WordSheet({ word, onClose, onSaved }) {
         )}
 
         {entry && <p className="word-gloss">{entry.gloss}</p>}
-
-        {chars.length > 0 && chars.length <= 4 && (
-          <div className="word-strokes">
-            <div className="word-strokes-row">
-              {chars.map((c, i) => (
-                <button
-                  key={c + i}
-                  type="button"
-                  className="stroke-btn"
-                  onClick={() => bump(i)}
-                  aria-label={`重看「${c}」的笔顺`}
-                >
-                  <StrokeOrder char={c} size={56} replay={replays[i] || 0} />
-                </button>
-              ))}
-            </div>
-            <button type="button" className="word-replay" onClick={replayAll}>
-              ↻ 全部重看
-            </button>
-          </div>
-        )}
 
         {word.context && (
           <p className="word-ctx">{highlight(word.context, entry?.w || word.text)}</p>

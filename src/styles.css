@@ -2635,6 +2635,7 @@ input {
 }
 
 .word-sheet {
+  position: relative;
   width: min(100%, 520px);
   max-height: 88dvh;
   overflow-y: auto;
@@ -2650,6 +2651,8 @@ input {
   display: flex;
   align-items: center;
   gap: 16px;
+  /* room for the close button, which no longer sits in this row */
+  padding-right: 40px;
 }
 
 .word-glyph {
@@ -2659,6 +2662,20 @@ input {
   line-height: 1;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+
+/* when the stroke grids are above, they are the display type: the word only
+   needs to be readable, not loud */
+.word-glyph.is-compact {
+  font-size: 24px;
+}
+
+/* the sheet scrolls under the close button, so it stays put in the corner */
+.word-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
 }
 
 .word-head-copy {
@@ -2728,14 +2745,15 @@ input {
 
 .word-strokes {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-top: 18px;
+  gap: 4px;
+  margin: 12px 0 16px;
 }
 
 .word-strokes-row {
   display: flex;
-  gap: 7px;
+  gap: 10px;
 }
 
 .stroke-btn {
@@ -2781,7 +2799,8 @@ input {
 .word-replay {
   font-size: var(--fs-meta);
   color: var(--muted);
-  padding: 6px 0;
+  padding: 6px 12px;
+  border-radius: 999px;
 }
 
 .word-replay:hover {
