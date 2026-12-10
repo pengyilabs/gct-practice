@@ -70,6 +70,25 @@ export function CheckIcon({ size = 16 }) {
   )
 }
 
+export function PenIcon({ size = 15 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 19.5h3l10.6-10.6a2.1 2.1 0 0 0-3-3L4.5 16.5v3z" />
+      <path d="M13.6 7.4l3 3" />
+    </svg>
+  )
+}
+
 export function BookIcon({ size = 16 }) {
   return (
     <svg
