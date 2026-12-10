@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { useVocab } from '../lib/vocab.js'
+import { useNavigate } from 'react-router-dom'
+import { useVocab, wordKey } from '../lib/vocab.js'
 import VocabList from './VocabList.jsx'
 
 // The same shelf as the 生词本 screen, but it slides in over a test so the
 // question stays where it was. Swipe it back the way it came to dismiss.
-export default function VocabDrawer({ onClose }) {
+export default function VocabDrawer({ onClose, onPractice, practiceOpen }) {
   const list = useVocab()
+  const navigate = useNavigate()
   const [shown, setShown] = useState(false)
   const [drag, setDrag] = useState(0)
   const start = useRef(null)
@@ -17,11 +19,13 @@ export default function VocabDrawer({ onClose }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      // the pad is on top of the drawer and owns Escape while it is open
+      if (practiceOpen) return
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, practiceOpen])
 
   const onTouchStart = (e) => {
     const t = e.touches[0]
@@ -79,7 +83,19 @@ export default function VocabDrawer({ onClose }) {
               还没有生词。轻点题目里的词，就能收进来。
             </p>
           ) : (
-            <VocabList items={list} compact />
+            <VocabList
+              items={list}
+              compact
+              onSelect={(v) => {
+                // the drawer is a shelf, not a reader: the word opens on the
+                // 生词本 page, where the meaning and the pad have room
+                onClose()
+                navigate(`/vocab?w=${encodeURIComponent(wordKey(v))}`)
+              }}
+              onPractice={(v) =>
+                onPractice?.({ chars: Array.from(v.w), word: v.w, pinyin: v.py })
+              }
+            />
           )}
         </div>
       </aside>

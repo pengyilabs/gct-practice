@@ -1,6 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { useVocab } from '../lib/vocab.js'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useVocab, wordKey } from '../lib/vocab.js'
 import VocabList from './VocabList.jsx'
+import VocabDetail from './VocabDetail.jsx'
 
 function exportAll(list) {
   const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' })
@@ -15,6 +16,14 @@ function exportAll(list) {
 export default function VocabScreen() {
   const list = useVocab()
   const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+
+  const key = params.get('w') || ''
+  const selected = list.find((v) => wordKey(v) === key) || null
+  const active = selected || (list.length ? list[0] : null)
+
+  const select = (item) => setParams({ w: wordKey(item) }, { replace: true })
+  const clear = () => setParams({}, { replace: true })
 
   return (
     <div className="screen vocab-screen">
@@ -46,10 +55,33 @@ export default function VocabScreen() {
         </div>
       ) : (
         <>
-          <VocabList items={list} />
-          <button type="button" className="vocab-export" onClick={() => exportAll(list)}>
-            导出为 JSON
-          </button>
+          <div className={`vocab-panes ${key ? 'has-selection' : ''}`}>
+            <div className="vocab-list-pane">
+              <VocabList
+                items={list}
+                activeKey={active ? wordKey(active) : ''}
+                onSelect={select}
+              />
+              <button
+                type="button"
+                className="vocab-export"
+                onClick={() => exportAll(list)}
+              >
+                导出为 JSON
+              </button>
+            </div>
+
+            <div className="vocab-detail-pane">
+              {active && (
+                <VocabDetail
+                  key={wordKey(active)}
+                  item={active}
+                  onBack={clear}
+                />
+              )}
+            </div>
+          </div>
+
           <p className="vocab-note">生词保存在本机浏览器，换设备不会同步。</p>
         </>
       )}
