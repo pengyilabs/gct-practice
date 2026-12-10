@@ -145,7 +145,7 @@ function QContent({ q, base, selected, onSelect, revealed, source, essayValue, o
       <>
         {q.image && (
           <img
-            className="q-image"
+            className="q-image q-image-figure"
             src={base + q.image}
             alt={`第 ${q.n} 题看图选项 A B C`}
             loading="eager"
@@ -166,10 +166,21 @@ function QContent({ q, base, selected, onSelect, revealed, source, essayValue, o
   if (q.type === 'truefalse') {
     return (
       <>
-        <p className="q-statement">
-          <span className="star">★</span>
-          <TappableText text={q.prompt} source={source} />
-        </p>
+        {q.image && (
+          <img
+            className="q-image q-image-figure"
+            src={base + q.image}
+            alt={`第 ${q.n} 题图片`}
+            loading="eager"
+            decoding="async"
+          />
+        )}
+        {q.prompt && (
+          <p className="q-statement">
+            <span className="star">★</span>
+            <TappableText text={q.prompt} source={source} />
+          </p>
+        )}
         <ChoiceRow
           q={q}
           selected={selected}

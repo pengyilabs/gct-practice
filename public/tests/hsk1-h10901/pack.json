@@ -1,0 +1,1303 @@
+{
+ "id": "hsk1-h10901",
+ "title": "HSK1 · 官方样卷（H10901）",
+ "level": "HSK1",
+ "language": "zh",
+ "description": "HSK（一级）官方样卷 H10901。听力 20 题，每题听两遍；阅读 20 题，共 40 题。",
+ "audio": "audio.mp3",
+ "audioDuration": 874.0,
+ "timeLimitMin": 40,
+ "sections": [
+  {
+   "id": "l1",
+   "part": "听力",
+   "title": "第一部分 · 判断对错",
+   "instruction": "每题听两遍。看图，判断录音内容与图片是否一致。",
+   "from": 1,
+   "to": 5
+  },
+  {
+   "id": "l2",
+   "part": "听力",
+   "title": "第二部分 · 选择图片",
+   "instruction": "每题听两遍。选出与录音内容一致的图片。",
+   "from": 6,
+   "to": 10
+  },
+  {
+   "id": "l3",
+   "part": "听力",
+   "title": "第三部分 · 对话选图",
+   "instruction": "每题听两遍。选出与对话内容一致的图片。",
+   "from": 11,
+   "to": 15
+  },
+  {
+   "id": "l4",
+   "part": "听力",
+   "title": "第四部分 · 对话问答",
+   "instruction": "每题听两遍。根据对话和问题，选出正确答案。",
+   "from": 16,
+   "to": 20
+  },
+  {
+   "id": "r1",
+   "part": "阅读",
+   "title": "第一部分 · 图文判断",
+   "instruction": "判断图片与词语是否一致。",
+   "from": 21,
+   "to": 25
+  },
+  {
+   "id": "r2",
+   "part": "阅读",
+   "title": "第二部分 · 句子选图",
+   "instruction": "选出与句子内容一致的图片。",
+   "from": 26,
+   "to": 30
+  },
+  {
+   "id": "r3",
+   "part": "阅读",
+   "title": "第三部分 · 问答匹配",
+   "instruction": "为每个问题选择最合适的回答。",
+   "from": 31,
+   "to": 35
+  },
+  {
+   "id": "r4",
+   "part": "阅读",
+   "title": "第四部分 · 选词填空",
+   "instruction": "为句中的空白选择最合适的词语。",
+   "from": 36,
+   "to": 40
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "section": "l1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q1.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "√",
+   "transcript": [
+    "打电话"
+   ],
+   "explanation": "录音是「打电话」，图中男士正在打电话，所以选 √。",
+   "audioStart": 115.0,
+   "audioEnd": 135.2
+  },
+  {
+   "n": 2,
+   "section": "l1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q2.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "×",
+   "transcript": [
+    "我和儿子"
+   ],
+   "explanation": "录音是「我和儿子」，图中是一位妈妈和女儿，所以选 ×。",
+   "audioStart": 135.2,
+   "audioEnd": 152.9
+  },
+  {
+   "n": 3,
+   "section": "l1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q3.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "×",
+   "transcript": [
+    "开车"
+   ],
+   "explanation": "录音是「开车」，图中的人在骑自行车，所以选 ×。",
+   "audioStart": 152.9,
+   "audioEnd": 169.5
+  },
+  {
+   "n": 4,
+   "section": "l1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q4.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "×",
+   "transcript": [
+    "吃米饭"
+   ],
+   "explanation": "录音是「吃米饭」，图中的人在喝水，所以选 ×。",
+   "audioStart": 169.5,
+   "audioEnd": 185.7
+  },
+  {
+   "n": 5,
+   "section": "l1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q5.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "√",
+   "transcript": [
+    "下雨了"
+   ],
+   "explanation": "录音是「下雨了」，图中有雨伞，所以选 √。",
+   "audioStart": 185.7,
+   "audioEnd": 200.9
+  },
+  {
+   "n": 6,
+   "section": "l2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l2-q6.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    }
+   ],
+   "answer": "A",
+   "transcript": [
+    "今天天气很冷。"
+   ],
+   "explanation": "录音说「今天天气很冷」，A 图穿着厚棉衣，选 A。",
+   "audioStart": 242.4,
+   "audioEnd": 267.5
+  },
+  {
+   "n": 7,
+   "section": "l2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l2-q7.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    }
+   ],
+   "answer": "A",
+   "transcript": [
+    "现在是十点十分。"
+   ],
+   "explanation": "录音说「现在是十点十分」，A 图的时针指向 10、分针指向 2，选 A。",
+   "audioStart": 267.5,
+   "audioEnd": 293.5
+  },
+  {
+   "n": 8,
+   "section": "l2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l2-q8.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    }
+   ],
+   "answer": "C",
+   "transcript": [
+    "她后面有几个人。"
+   ],
+   "explanation": "录音说「她后面有几个人」，C 图她身后坐着几个人，选 C。",
+   "audioStart": 293.5,
+   "audioEnd": 319.5
+  },
+  {
+   "n": 9,
+   "section": "l2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l2-q9.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    }
+   ],
+   "answer": "A",
+   "transcript": [
+    "我今年 12 岁了。"
+   ],
+   "explanation": "录音说「我今年 12 岁了」，A 图是小学生，选 A。",
+   "audioStart": 319.5,
+   "audioEnd": 343.0
+  },
+  {
+   "n": 10,
+   "section": "l2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l2-q10.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    }
+   ],
+   "answer": "C",
+   "transcript": [
+    "他下个月去中国。"
+   ],
+   "explanation": "录音说「他下个月去中国」，C 图是中国的长城，选 C。",
+   "audioStart": 343.0,
+   "audioEnd": 368.7
+  },
+  {
+   "n": 11,
+   "section": "l3",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l3-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "D",
+   "transcript": [
+    "男：你看见我的小猫了吗？",
+    "女：在那儿，在椅子上。"
+   ],
+   "explanation": "对话在找小猫，D 图小猫在椅子上，选 D。",
+   "audioStart": 409.5,
+   "audioEnd": 435.4
+  },
+  {
+   "n": 12,
+   "section": "l3",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l3-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "B",
+   "transcript": [
+    "女：我们中午去买，好吗？",
+    "男：你看，我没钱了。"
+   ],
+   "explanation": "男士说自己没钱了，B 图是钱，选 B。",
+   "audioStart": 452.5,
+   "audioEnd": 489.8
+  },
+  {
+   "n": 13,
+   "section": "l3",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l3-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "A",
+   "transcript": [
+    "男：你住在哪儿？",
+    "女：我和妈妈都住在一零二。"
+   ],
+   "explanation": "女士说住在 102，A 图门牌是 102，选 A。",
+   "audioStart": 489.8,
+   "audioEnd": 526.0
+  },
+  {
+   "n": 14,
+   "section": "l3",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l3-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "E",
+   "transcript": [
+    "女：这个汉字怎么读？",
+    "男：对不起，我不会。"
+   ],
+   "explanation": "两人在说汉字怎么读，E 图两人在看一本书，选 E。",
+   "audioStart": 526.0,
+   "audioEnd": 560.4
+  },
+  {
+   "n": 15,
+   "section": "l3",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/l3-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "F",
+   "transcript": [
+    "男：谢谢你们！",
+    "女：不客气。再见。"
+   ],
+   "explanation": "这是在道别，F 图孩子们在车里挥手告别，选 F。",
+   "audioStart": 560.4,
+   "audioEnd": 585.0
+  },
+  {
+   "n": 16,
+   "section": "l4",
+   "type": "mcq",
+   "prompt": "",
+   "choices": [
+    {
+     "key": "A",
+     "text": "他的"
+    },
+    {
+     "key": "B",
+     "text": "我的"
+    },
+    {
+     "key": "C",
+     "text": "同学的"
+    }
+   ],
+   "answer": "B",
+   "audioStart": 640.0,
+   "audioEnd": 686.5,
+   "transcript": [
+    "我的电脑在他的桌子上。",
+    "问：那是谁的电脑？"
+   ],
+   "explanation": "电脑在他的桌子上，所以是他的，选 B。"
+  },
+  {
+   "n": 17,
+   "section": "l4",
+   "type": "mcq",
+   "prompt": "",
+   "choices": [
+    {
+     "key": "A",
+     "text": "星期三"
+    },
+    {
+     "key": "B",
+     "text": "星期五"
+    },
+    {
+     "key": "C",
+     "text": "星期六"
+    }
+   ],
+   "answer": "B",
+   "audioStart": 686.5,
+   "audioEnd": 729.0,
+   "transcript": [
+    "今天星期四，我们明天去看电影。",
+    "问：我们什么时候去看电影？"
+   ],
+   "explanation": "今天是星期四，明天就是星期五，选 B。"
+  },
+  {
+   "n": 18,
+   "section": "l4",
+   "type": "mcq",
+   "prompt": "",
+   "choices": [
+    {
+     "key": "A",
+     "text": "5"
+    },
+    {
+     "key": "B",
+     "text": "15"
+    },
+    {
+     "key": "C",
+     "text": "50"
+    }
+   ],
+   "answer": "C",
+   "audioStart": 729.0,
+   "audioEnd": 770.5,
+   "transcript": [
+    "他是老师，他有 50 个学生。",
+    "问：他有多少个学生？"
+   ],
+   "explanation": "录音说他有 50 个学生，选 C。"
+  },
+  {
+   "n": 19,
+   "section": "l4",
+   "type": "mcq",
+   "prompt": "",
+   "choices": [
+    {
+     "key": "A",
+     "text": "茶"
+    },
+    {
+     "key": "B",
+     "text": "苹果"
+    },
+    {
+     "key": "C",
+     "text": "杯子"
+    }
+   ],
+   "answer": "C",
+   "audioStart": 770.5,
+   "audioEnd": 812.0,
+   "transcript": [
+    "小姐，你好，你这儿有杯子吗？",
+    "问：他想买什么？"
+   ],
+   "explanation": "他问「有杯子吗」，想买的是杯子，选 C。"
+  },
+  {
+   "n": 20,
+   "section": "l4",
+   "type": "mcq",
+   "prompt": "",
+   "choices": [
+    {
+     "key": "A",
+     "text": "爱学习"
+    },
+    {
+     "key": "B",
+     "text": "很漂亮"
+    },
+    {
+     "key": "C",
+     "text": "想回家"
+    }
+   ],
+   "answer": "B",
+   "audioStart": 812.0,
+   "audioEnd": 840.0,
+   "transcript": [
+    "这是你的朋友吗？很漂亮。",
+    "问：朋友怎么样？"
+   ],
+   "explanation": "说话人说朋友「很漂亮」，选 B。"
+  },
+  {
+   "n": 21,
+   "section": "r1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q21.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "√",
+   "transcript": [],
+   "explanation": "图中小男孩在写字，所以选 √。"
+  },
+  {
+   "n": 22,
+   "section": "r1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q22.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "√",
+   "transcript": [],
+   "explanation": "图中女士戴着耳机在听，所以选 √。"
+  },
+  {
+   "n": 23,
+   "section": "r1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q23.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "×",
+   "transcript": [],
+   "explanation": "图中是一碗汤，不是「菜」，所以选 ×。"
+  },
+  {
+   "n": 24,
+   "section": "r1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q24.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "×",
+   "transcript": [],
+   "explanation": "图中是一位女士，不是「他」，所以选 ×。"
+  },
+  {
+   "n": 25,
+   "section": "r1",
+   "type": "truefalse",
+   "prompt": "",
+   "image": "img/q25.jpg",
+   "choices": [
+    {
+     "key": "√",
+     "text": "对"
+    },
+    {
+     "key": "×",
+     "text": "错"
+    }
+   ],
+   "answer": "√",
+   "transcript": [],
+   "explanation": "图中是一只狗，所以选 √。"
+  },
+  {
+   "n": 26,
+   "section": "r2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/r2-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "D",
+   "transcript": [],
+   "explanation": "「能吃一块儿吗」是请对方一起吃，D 图在分享食物，选 D。"
+  },
+  {
+   "n": 27,
+   "section": "r2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/r2-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "F",
+   "transcript": [],
+   "explanation": "「在买衣服」对应 F 图在挑衣服，选 F。"
+  },
+  {
+   "n": 28,
+   "section": "r2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/r2-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "C",
+   "transcript": [],
+   "explanation": "「多吃些水果」对应 C 图的水果，选 C。"
+  },
+  {
+   "n": 29,
+   "section": "r2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/r2-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "A",
+   "transcript": [],
+   "explanation": "「看看里面是什么东西」对应 A 图的礼物盒，选 A。"
+  },
+  {
+   "n": 30,
+   "section": "r2",
+   "type": "picture",
+   "prompt": "",
+   "image": "img/r2-options.jpg",
+   "choices": [
+    {
+     "key": "A",
+     "text": ""
+    },
+    {
+     "key": "B",
+     "text": ""
+    },
+    {
+     "key": "C",
+     "text": ""
+    },
+    {
+     "key": "D",
+     "text": ""
+    },
+    {
+     "key": "E",
+     "text": ""
+    },
+    {
+     "key": "F",
+     "text": ""
+    }
+   ],
+   "answer": "B",
+   "transcript": [],
+   "explanation": "「你睡觉了吗」对应 B 图躺在床上，选 B。"
+  },
+  {
+   "n": 31,
+   "section": "r3",
+   "type": "mcq",
+   "prompt": "那个人是谁？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "医院。"
+    },
+    {
+     "key": "B",
+     "text": "下雨了。"
+    },
+    {
+     "key": "C",
+     "text": "我不认识她。"
+    },
+    {
+     "key": "D",
+     "text": "7 岁。"
+    },
+    {
+     "key": "E",
+     "text": "下个月。"
+    },
+    {
+     "key": "F",
+     "text": "好的，谢谢！"
+    }
+   ],
+   "answer": "C",
+   "explanation": "问「那个人是谁」，回答「我不认识她」最合适，选 C。"
+  },
+  {
+   "n": 32,
+   "section": "r3",
+   "type": "mcq",
+   "prompt": "他女儿多大了？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "医院。"
+    },
+    {
+     "key": "B",
+     "text": "下雨了。"
+    },
+    {
+     "key": "C",
+     "text": "我不认识她。"
+    },
+    {
+     "key": "D",
+     "text": "7 岁。"
+    },
+    {
+     "key": "E",
+     "text": "下个月。"
+    },
+    {
+     "key": "F",
+     "text": "好的，谢谢！"
+    }
+   ],
+   "answer": "D",
+   "explanation": "问年龄，回答「7 岁」，选 D。"
+  },
+  {
+   "n": 33,
+   "section": "r3",
+   "type": "mcq",
+   "prompt": "你的同学在哪儿工作？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "医院。"
+    },
+    {
+     "key": "B",
+     "text": "下雨了。"
+    },
+    {
+     "key": "C",
+     "text": "我不认识她。"
+    },
+    {
+     "key": "D",
+     "text": "7 岁。"
+    },
+    {
+     "key": "E",
+     "text": "下个月。"
+    },
+    {
+     "key": "F",
+     "text": "好的，谢谢！"
+    }
+   ],
+   "answer": "A",
+   "explanation": "问工作地点，「医院」是地点，选 A。"
+  },
+  {
+   "n": 34,
+   "section": "r3",
+   "type": "mcq",
+   "prompt": "昨天上午天气怎么样？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "医院。"
+    },
+    {
+     "key": "B",
+     "text": "下雨了。"
+    },
+    {
+     "key": "C",
+     "text": "我不认识她。"
+    },
+    {
+     "key": "D",
+     "text": "7 岁。"
+    },
+    {
+     "key": "E",
+     "text": "下个月。"
+    },
+    {
+     "key": "F",
+     "text": "好的，谢谢！"
+    }
+   ],
+   "answer": "B",
+   "explanation": "问天气，回答「下雨了」，选 B。"
+  },
+  {
+   "n": 35,
+   "section": "r3",
+   "type": "mcq",
+   "prompt": "爸爸什么时候来北京呢？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "医院。"
+    },
+    {
+     "key": "B",
+     "text": "下雨了。"
+    },
+    {
+     "key": "C",
+     "text": "我不认识她。"
+    },
+    {
+     "key": "D",
+     "text": "7 岁。"
+    },
+    {
+     "key": "E",
+     "text": "下个月。"
+    },
+    {
+     "key": "F",
+     "text": "好的，谢谢！"
+    }
+   ],
+   "answer": "E",
+   "explanation": "问时间，回答「下个月」，选 E。"
+  },
+  {
+   "n": 36,
+   "section": "r4",
+   "type": "mcq",
+   "prompt": "昨天是 8（　）19 日。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "坐"
+    },
+    {
+     "key": "B",
+     "text": "前面"
+    },
+    {
+     "key": "C",
+     "text": "没关系"
+    },
+    {
+     "key": "D",
+     "text": "名字"
+    },
+    {
+     "key": "E",
+     "text": "汉语"
+    },
+    {
+     "key": "F",
+     "text": "月"
+    }
+   ],
+   "answer": "F",
+   "explanation": "一年中的月份用「月」：8 月 19 日，选 F。"
+  },
+  {
+   "n": 37,
+   "section": "r4",
+   "type": "mcq",
+   "prompt": "那个饭馆儿在火车站（　）。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "坐"
+    },
+    {
+     "key": "B",
+     "text": "前面"
+    },
+    {
+     "key": "C",
+     "text": "没关系"
+    },
+    {
+     "key": "D",
+     "text": "名字"
+    },
+    {
+     "key": "E",
+     "text": "汉语"
+    },
+    {
+     "key": "F",
+     "text": "月"
+    }
+   ],
+   "answer": "B",
+   "explanation": "表示位置用「前面」：在火车站前面，选 B。"
+  },
+  {
+   "n": 38,
+   "section": "r4",
+   "type": "mcq",
+   "prompt": "你会说（　）吗？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "坐"
+    },
+    {
+     "key": "B",
+     "text": "前面"
+    },
+    {
+     "key": "C",
+     "text": "没关系"
+    },
+    {
+     "key": "D",
+     "text": "名字"
+    },
+    {
+     "key": "E",
+     "text": "汉语"
+    },
+    {
+     "key": "F",
+     "text": "月"
+    }
+   ],
+   "answer": "E",
+   "explanation": "「说」的宾语是语言，「汉语」最合适，选 E。"
+  },
+  {
+   "n": 39,
+   "section": "r4",
+   "type": "mcq",
+   "prompt": "男：你好！王先生在吗？　女：在，请（　），我去叫他。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "坐"
+    },
+    {
+     "key": "B",
+     "text": "前面"
+    },
+    {
+     "key": "C",
+     "text": "没关系"
+    },
+    {
+     "key": "D",
+     "text": "名字"
+    },
+    {
+     "key": "E",
+     "text": "汉语"
+    },
+    {
+     "key": "F",
+     "text": "月"
+    }
+   ],
+   "answer": "A",
+   "explanation": "请客人坐下说「请坐」，选 A。"
+  },
+  {
+   "n": 40,
+   "section": "r4",
+   "type": "mcq",
+   "prompt": "女：对不起，我不会做饭。　男：（　），我会。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "坐"
+    },
+    {
+     "key": "B",
+     "text": "前面"
+    },
+    {
+     "key": "C",
+     "text": "没关系"
+    },
+    {
+     "key": "D",
+     "text": "名字"
+    },
+    {
+     "key": "E",
+     "text": "汉语"
+    },
+    {
+     "key": "F",
+     "text": "月"
+    }
+   ],
+   "answer": "C",
+   "explanation": "对方道歉时回答「没关系」，选 C。"
+  }
+ ]
+}
