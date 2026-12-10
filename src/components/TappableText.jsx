@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getDict, loadDict, segment } from '../lib/dict.js'
+import { useVocab } from '../lib/vocab.js'
 import { useWordLookup } from './WordLookup.jsx'
 
 // Text that knows its words. Renders the same characters it was given, but the
@@ -7,6 +8,11 @@ import { useWordLookup } from './WordLookup.jsx'
 export default function TappableText({ text, context, source }) {
   const open = useWordLookup()
   const [dict, setDict] = useState(getDict)
+  const vocab = useVocab()
+
+  // a word in a sentence cannot say which sense of it you saved, so the tinted
+  // word means "this written form is in 生词本", nothing finer than that
+  const saved = useMemo(() => new Set(vocab.map((v) => v.w)), [vocab])
 
   useEffect(() => {
     if (dict || !text) return undefined
@@ -33,7 +39,7 @@ export default function TappableText({ text, context, source }) {
     return (
       <span
         key={i}
-        className="tap-word"
+        className={saved.has(t.text) ? 'tap-word is-saved' : 'tap-word'}
         role="button"
         tabIndex={-1}
         onClick={() => open(t.text, t.entries, line, source)}
