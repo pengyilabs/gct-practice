@@ -106,6 +106,16 @@ function prepare(raw) {
 const STEP = 320
 const DRAW = 300
 
+// A stroke is revealed by growing a dash along its median, from nothing to the
+// whole path. The dash has to stay strictly shorter than the gap, and the
+// resting offset has to sit inside the gap: with dash == gap and offset ==
+// length the dash boundary lands exactly on the path start, and the renderer
+// paints a round cap there even though the dash has zero length. That zero
+// length cap is the loose dot that used to sit in every box before the first
+// stroke ran. A gap of two path lengths keeps the next dash in the pattern
+// past the end of the path, so the resting frame is genuinely empty.
+const GAP = 12
+
 export default function StrokeOrder({ char, size = 56, replay = 0 }) {
   const [data, setData] = useState(() => cache.get(char) || null)
   const rawId = useId()
@@ -172,8 +182,8 @@ export default function StrokeOrder({ char, size = 56, replay = 0 }) {
                     strokeWidth={width}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeDasharray={len}
-                    strokeDashoffset={len}
+                    strokeDasharray={`${len} ${len * 2 + GAP}`}
+                    strokeDashoffset={len + GAP}
                     className="stroke-trace"
                     style={{
                       animationDelay: `${i * STEP}ms`,
