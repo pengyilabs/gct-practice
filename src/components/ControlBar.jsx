@@ -192,7 +192,6 @@ export default function ControlBar({
             <button
               className="ctrl-play"
               onClick={audioError ? onRetry : onToggle}
-              disabled={duration <= 0 && !audioError}
               aria-label={
                 audioError ? '重试加载音频' : playing ? '暂停' : '播放'
               }

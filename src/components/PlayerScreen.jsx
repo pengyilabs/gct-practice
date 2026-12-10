@@ -117,15 +117,39 @@ export default function PlayerScreen() {
     [persist, score, essays]
   )
 
+  // typing an essay used to write the whole record to localStorage on every
+  // keystroke, which is what makes an iPad feel sticky while writing. Coalesce
+  // the writes, and flush the last one when the player goes away.
+  const essayTimer = useRef(null)
+  const pendingEssay = useRef(null)
+
+  const flushEssay = useCallback(() => {
+    if (essayTimer.current) {
+      clearTimeout(essayTimer.current)
+      essayTimer.current = null
+    }
+    if (!pendingEssay.current) return
+    saveProgress(id, pendingEssay.current)
+    pendingEssay.current = null
+  }, [id])
+
+  useEffect(() => flushEssay, [flushEssay])
+
   const changeEssay = useCallback(
     (n, text) => {
       setEssays((prev) => {
         const next = { ...prev, [n]: text }
-        persist(answers, score, next)
+        pendingEssay.current = { answers, score, essays: next }
+        if (!essayTimer.current) {
+          essayTimer.current = setTimeout(() => {
+            essayTimer.current = null
+            flushEssay()
+          }, 500)
+        }
         return next
       })
     },
-    [persist, answers, score]
+    [answers, score, flushEssay]
   )
 
   // ---- question = track helpers ---------------------------------------
@@ -270,6 +294,8 @@ export default function PlayerScreen() {
   // ---- scoring ---------------------------------------------------------
   const submit = useCallback(() => {
     if (!pack) return
+    // writing may still be queued; land it before the score replaces the record
+    flushEssay()
     const bySection = {}
     let total = 0
     let scored = 0
@@ -292,7 +318,7 @@ export default function PlayerScreen() {
     setScore(s)
     persist(answers, s, essays)
     setScoreOpen(true)
-  }, [pack, answers, essays, persist])
+  }, [pack, answers, essays, persist, flushEssay])
 
   if (error) {
     return (
