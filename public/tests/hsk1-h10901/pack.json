@@ -4,8 +4,8 @@
  "level": "HSK1",
  "language": "zh",
  "description": "HSK（一级）官方样卷 H10901。听力 20 题，每题听两遍；阅读 20 题，共 40 题。",
- "audio": "audio.mp3",
- "audioDuration": 874.0,
+ "audio": "audio.m4a",
+ "audioDuration": 873.98,
  "timeLimitMin": 40,
  "sections": [
   {
@@ -79,7 +79,7 @@
    "section": "l1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q1.jpg",
+   "image": "img/q1.webp",
    "choices": [
     {
      "key": "√",
@@ -103,7 +103,7 @@
    "section": "l1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q2.jpg",
+   "image": "img/q2.webp",
    "choices": [
     {
      "key": "√",
@@ -127,7 +127,7 @@
    "section": "l1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q3.jpg",
+   "image": "img/q3.webp",
    "choices": [
     {
      "key": "√",
@@ -151,7 +151,7 @@
    "section": "l1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q4.jpg",
+   "image": "img/q4.webp",
    "choices": [
     {
      "key": "√",
@@ -175,7 +175,7 @@
    "section": "l1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q5.jpg",
+   "image": "img/q5.webp",
    "choices": [
     {
      "key": "√",
@@ -199,7 +199,7 @@
    "section": "l2",
    "type": "picture",
    "prompt": "",
-   "image": "img/l2-q6.jpg",
+   "image": "img/l2-q6.webp",
    "choices": [
     {
      "key": "A",
@@ -227,7 +227,7 @@
    "section": "l2",
    "type": "picture",
    "prompt": "",
-   "image": "img/l2-q7.jpg",
+   "image": "img/l2-q7.webp",
    "choices": [
     {
      "key": "A",
@@ -255,7 +255,7 @@
    "section": "l2",
    "type": "picture",
    "prompt": "",
-   "image": "img/l2-q8.jpg",
+   "image": "img/l2-q8.webp",
    "choices": [
     {
      "key": "A",
@@ -283,7 +283,7 @@
    "section": "l2",
    "type": "picture",
    "prompt": "",
-   "image": "img/l2-q9.jpg",
+   "image": "img/l2-q9.webp",
    "choices": [
     {
      "key": "A",
@@ -311,7 +311,7 @@
    "section": "l2",
    "type": "picture",
    "prompt": "",
-   "image": "img/l2-q10.jpg",
+   "image": "img/l2-q10.webp",
    "choices": [
     {
      "key": "A",
@@ -339,7 +339,7 @@
    "section": "l3",
    "type": "picture",
    "prompt": "",
-   "image": "img/l3-options.jpg",
+   "image": "img/l3-options.webp",
    "choices": [
     {
      "key": "A",
@@ -380,7 +380,7 @@
    "section": "l3",
    "type": "picture",
    "prompt": "",
-   "image": "img/l3-options.jpg",
+   "image": "img/l3-options.webp",
    "choices": [
     {
      "key": "A",
@@ -421,7 +421,7 @@
    "section": "l3",
    "type": "picture",
    "prompt": "",
-   "image": "img/l3-options.jpg",
+   "image": "img/l3-options.webp",
    "choices": [
     {
      "key": "A",
@@ -462,7 +462,7 @@
    "section": "l3",
    "type": "picture",
    "prompt": "",
-   "image": "img/l3-options.jpg",
+   "image": "img/l3-options.webp",
    "choices": [
     {
      "key": "A",
@@ -503,7 +503,7 @@
    "section": "l3",
    "type": "picture",
    "prompt": "",
-   "image": "img/l3-options.jpg",
+   "image": "img/l3-options.webp",
    "choices": [
     {
      "key": "A",
@@ -684,7 +684,7 @@
    "section": "r1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q21.jpg",
+   "image": "img/q21.webp",
    "choices": [
     {
      "key": "√",
@@ -704,7 +704,7 @@
    "section": "r1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q22.jpg",
+   "image": "img/q22.webp",
    "choices": [
     {
      "key": "√",
@@ -724,7 +724,7 @@
    "section": "r1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q23.jpg",
+   "image": "img/q23.webp",
    "choices": [
     {
      "key": "√",
@@ -744,7 +744,7 @@
    "section": "r1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q24.jpg",
+   "image": "img/q24.webp",
    "choices": [
     {
      "key": "√",
@@ -764,7 +764,7 @@
    "section": "r1",
    "type": "truefalse",
    "prompt": "",
-   "image": "img/q25.jpg",
+   "image": "img/q25.webp",
    "choices": [
     {
      "key": "√",
@@ -784,7 +784,7 @@
    "section": "r2",
    "type": "picture",
    "prompt": "",
-   "image": "img/r2-options.jpg",
+   "image": "img/r2-options.webp",
    "choices": [
     {
      "key": "A",
@@ -820,7 +820,7 @@
    "section": "r2",
    "type": "picture",
    "prompt": "",
-   "image": "img/r2-options.jpg",
+   "image": "img/r2-options.webp",
    "choices": [
     {
      "key": "A",
@@ -856,7 +856,7 @@
    "section": "r2",
    "type": "picture",
    "prompt": "",
-   "image": "img/r2-options.jpg",
+   "image": "img/r2-options.webp",
    "choices": [
     {
      "key": "A",
@@ -892,7 +892,7 @@
    "section": "r2",
    "type": "picture",
    "prompt": "",
-   "image": "img/r2-options.jpg",
+   "image": "img/r2-options.webp",
    "choices": [
     {
      "key": "A",
@@ -928,7 +928,7 @@
    "section": "r2",
    "type": "picture",
    "prompt": "",
-   "image": "img/r2-options.jpg",
+   "image": "img/r2-options.webp",
    "choices": [
     {
      "key": "A",
@@ -1299,5 +1299,6 @@
    "answer": "C",
    "explanation": "对方道歉时回答「没关系」，选 C。"
   }
- ]
+ ],
+ "audioFallback": "audio.mp3"
 }
