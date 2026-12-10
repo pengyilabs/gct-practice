@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import { removeWord, wordKey } from '../lib/vocab.js'
-import { useWordLookup } from './WordLookup.jsx'
+import { PenIcon } from './Icons.jsx'
 
 // one list, two containers: the 生词本 screen and the drawer inside a test
-export default function VocabList({ items, compact = false }) {
-  const open = useWordLookup()
+export default function VocabList({
+  items,
+  compact = false,
+  onSelect,
+  onPractice,
+  activeKey = '',
+}) {
   const [pending, setPending] = useState(null)
 
   const confirmRemove = (item) => {
@@ -21,26 +26,26 @@ export default function VocabList({ items, compact = false }) {
           <div
             className={`vocab-row ${compact ? 'is-compact' : ''} ${
               asking ? 'is-confirming' : ''
-            }`}
+            } ${key === activeKey ? 'is-current' : ''}`}
             key={key}
           >
-            <button
-              type="button"
-              className="vocab-main"
-              onClick={() =>
-                open(
-                  v.w,
-                  [{ w: v.w, py: v.py, pos: v.pos, gloss: v.gloss, lvl: v.lvl }],
-                  v.ctx,
-                  v.source
-                )
-              }
-            >
+            <button type="button" className="vocab-main" onClick={() => onSelect?.(v)}>
               <span className="vocab-word">{v.w}</span>
               <span className="vocab-py">{v.py}</span>
               <span className="vocab-gloss">{v.gloss}</span>
               {v.source && <span className="vocab-source">{v.source}</span>}
             </button>
+
+            {onPractice && (
+              <button
+                type="button"
+                className="vocab-pen"
+                onClick={() => onPractice(v)}
+                aria-label={`练习写「${v.w}」`}
+              >
+                <PenIcon size={14} />
+              </button>
+            )}
 
             {asking ? (
               <span className="vocab-confirm" role="group" aria-label={`删除 ${v.w}`}>
