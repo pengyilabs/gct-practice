@@ -204,7 +204,9 @@ export default function PlayerScreen() {
   const retryAudio = useCallback(() => {
     const a = audioRef.current
     if (!a) return
-    const target = currentTime
+    // read the position from the element, not from state: this callback has to
+    // stay stable so the stall watchdog below is not reset on every tick
+    const target = a.currentTime || 0
     setAudioError(null)
     setBuffering(true)
     pendingPlay.current = true
@@ -218,7 +220,31 @@ export default function PlayerScreen() {
       }
     }
     a.addEventListener('loadedmetadata', onReady)
-  }, [currentTime])
+  }, [])
+
+  // A mobile stream that stalls can stay stalled: the element keeps reporting
+  // "waiting" and never re-issues the request, so the reader is left looking at
+  // 缓冲中 forever. Reload and seek back on our own, at most twice, before
+  // leaving the manual 重试 link as the last resort.
+  const [stallTick, setStallTick] = useState(0)
+  const stallGuard = useRef({ pos: -1, tries: 0 })
+
+  useEffect(() => {
+    if (!buffering) return undefined
+    const timer = setTimeout(() => {
+      const a = audioRef.current
+      if (!a) return
+      const moved = Math.abs(a.currentTime - stallGuard.current.pos) > 5
+      if (!moved && stallGuard.current.tries >= 2) return
+      stallGuard.current = {
+        pos: a.currentTime,
+        tries: moved ? 1 : stallGuard.current.tries + 1,
+      }
+      retryAudio()
+      setStallTick((t) => t + 1)
+    }, 10000)
+    return () => clearTimeout(timer)
+  }, [buffering, stallTick, retryAudio])
 
   const inFocusSeg = useCallback(() => {
     const a = audioRef.current
@@ -632,7 +658,12 @@ export default function PlayerScreen() {
         }}
         onError={() => {
           const a = audioRef.current
-          if (a && pack.audioFallback && !fallbackTried.current) {
+          if (!a) return
+          // only a format the browser cannot decode justifies switching files.
+          // a dropped connection used to fall through to the heavier fallback,
+          // which then buffered even more slowly on the same bad link
+          const unsupported = a.error?.code === 4
+          if (unsupported && pack.audioFallback && !fallbackTried.current) {
             fallbackTried.current = true
             retryAt.current = a.currentTime || currentTime
             pendingPlay.current = pendingPlay.current || !a.paused
