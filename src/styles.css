@@ -860,6 +860,16 @@ input {
   background: #fff;
 }
 
+/* picture questions carry one photo or a strip; a portrait photo must not
+   push the choices off the screen */
+.q-image-figure {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(42vh, 360px);
+  margin: 0 auto 10px;
+}
+
 .q-passage {
   margin: 0 0 16px;
   padding: 16px 18px;
