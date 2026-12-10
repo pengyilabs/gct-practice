@@ -22,6 +22,85 @@ function medianLength(points) {
   return Math.max(len, 1)
 }
 
+// The stroke is revealed by sweeping a thick line along its median, so that
+// line has to be at least as wide as the stroke itself. A flat 124 was not:
+// measured over every character in the papers, 8.5% of strokes flare wider
+// than 62 units from their median — a 捺 tail, the tip of a 锋 — and those
+// corners sit outside the sweep, popping in as detached specks. So the width
+// is measured per stroke instead of guessed once.
+function samplesOf(d, per = 10) {
+  const t = d.match(/[MLQCZ]|-?\d*\.?\d+/g) || []
+  const pts = []
+  let i = 0
+  let cmd = null
+  let cur = [0, 0]
+  const num = () => Number(t[i++])
+  while (i < t.length) {
+    if (/[MLQCZ]/.test(t[i])) cmd = t[i++]
+    if (cmd === 'M' || cmd === 'L') {
+      cur = [num(), num()]
+      pts.push(cur)
+      if (cmd === 'M') cmd = 'L'
+    } else if (cmd === 'Q' || cmd === 'C') {
+      const a = [num(), num()]
+      const b = cmd === 'C' ? [num(), num()] : null
+      const p = [num(), num()]
+      for (let s = 1; s <= per; s += 1) {
+        const u = s / per
+        const v = 1 - u
+        if (b) {
+          pts.push([
+            v ** 3 * cur[0] + 3 * v ** 2 * u * a[0] + 3 * v * u ** 2 * b[0] + u ** 3 * p[0],
+            v ** 3 * cur[1] + 3 * v ** 2 * u * a[1] + 3 * v * u ** 2 * b[1] + u ** 3 * p[1],
+          ])
+        } else {
+          pts.push([
+            v ** 2 * cur[0] + 2 * v * u * a[0] + u ** 2 * p[0],
+            v ** 2 * cur[1] + 2 * v * u * a[1] + u ** 2 * p[1],
+          ])
+        }
+      }
+      cur = p
+    } else if (cmd === 'Z') {
+      cmd = null
+    }
+  }
+  return pts
+}
+
+function distanceToLine(p, line) {
+  let best = Infinity
+  for (let i = 1; i < line.length; i += 1) {
+    const a = line[i - 1]
+    const b = line[i]
+    const dx = b[0] - a[0]
+    const dy = b[1] - a[1]
+    const l2 = dx * dx + dy * dy
+    let u = l2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2 : 0
+    u = Math.max(0, Math.min(1, u))
+    best = Math.min(best, Math.hypot(p[0] - (a[0] + u * dx), p[1] - (a[1] + u * dy)))
+  }
+  return best
+}
+
+// the widest the stroke ever gets from its own median, plus a little slack so
+// sampling never clips a corner
+function sweepWidth(stroke, median) {
+  let reach = 0
+  for (const p of samplesOf(stroke)) {
+    reach = Math.max(reach, distanceToLine(p, median))
+  }
+  return Math.min(320, Math.max(110, 2 * (reach + 8)))
+}
+
+function prepare(raw) {
+  const widths = raw.strokes.map((s, i) => {
+    const median = raw.medians[i]
+    return median && median.length > 1 ? sweepWidth(s, median) : 0
+  })
+  return { ...raw, widths }
+}
+
 // one stroke roughly every third of a second: fast enough to read the order,
 // slow enough to actually watch the hand move
 const STEP = 320
@@ -42,8 +121,9 @@ export default function StrokeOrder({ char, size = 56, replay = 0 }) {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive || !d || !d.strokes) return
-        cache.set(char, d)
-        setData(d)
+        const ready = prepare(d)
+        cache.set(char, ready)
+        setData(ready)
       })
       .catch(() => {})
     return () => {
@@ -67,6 +147,13 @@ export default function StrokeOrder({ char, size = 56, replay = 0 }) {
           {data.strokes.map((d, i) => {
             const maskId = `sk-${uid}-${i}`
             const points = data.medians[i]
+            const width = data.widths[i]
+
+            // no usable median: nothing to sweep, so show the stroke whole
+            if (!width || !points || points.length < 2) {
+              return <path key={i} d={d} fill="currentColor" />
+            }
+
             const len = medianLength(points)
             return (
               <g key={i}>
@@ -82,7 +169,7 @@ export default function StrokeOrder({ char, size = 56, replay = 0 }) {
                     d={medianPath(points)}
                     fill="none"
                     stroke="#fff"
-                    strokeWidth="124"
+                    strokeWidth={width}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeDasharray={len}
