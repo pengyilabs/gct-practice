@@ -127,15 +127,16 @@ export async function loadChar(char) {
   }
 }
 
-// Is the line the finger drew the stroke we asked for? Three things have to
-// line up: both ends land near the ends of the real stroke, the line follows
-// the median instead of cutting a corner, and the hand travels the right way
-// round — a 一 drawn right to left is a different stroke to write. All
-// distances are in the 1024-unit glyph box, where a finger's wobble is large
-// enough that the tolerances have to be generous.
-export function isRightStroke(drawn, median) {
-  if (!drawn || !drawn.length) return false
-  if (!median || median.length < 2) return true
+// What is wrong with the line the finger drew, if anything? Null means the
+// stroke is right. Three things have to line up: both ends land near the ends
+// of the real stroke, the line follows the median instead of cutting a corner,
+// and the hand travels the right way round. The returned word is what the pad
+// tells the writer, because "wrong" on its own teaches nothing. All distances
+// are in the 1024-unit glyph box, where a finger's wobble is large enough that
+// the tolerances have to be generous.
+export function strokeProblem(drawn, median) {
+  if (!drawn || !drawn.length) return 'short'
+  if (!median || median.length < 2) return null
 
   const [sx, sy] = drawn[0]
   const [ex, ey] = drawn[drawn.length - 1]
@@ -143,11 +144,13 @@ export function isRightStroke(drawn, median) {
   const end = median[median.length - 1]
   const startDist = Math.hypot(sx - start[0], sy - start[1])
   const endDist = Math.hypot(ex - end[0], ey - end[1])
+  const target = medianLength(median)
 
   // a single point can only be judged by where it landed: a tap is how short
   // strokes like 丶 get written, and how a mis-touch gets caught
   if (drawn.length < 2) {
-    return medianLength(median) < 320 && Math.min(startDist, endDist) < 240
+    if (target >= 320) return 'short'
+    return Math.min(startDist, endDist) < 240 ? null : 'start'
   }
 
   let drawnLen = 0
@@ -163,7 +166,6 @@ export function isRightStroke(drawn, median) {
     worst = Math.max(worst, d)
   }
   const mean = sum / drawn.length
-  const target = medianLength(median)
 
   const mx = end[0] - start[0]
   const my = end[1] - start[1]
@@ -171,14 +173,13 @@ export function isRightStroke(drawn, median) {
     ((ex - sx) * mx + (ey - sy) * my) /
     (Math.hypot(ex - sx, ey - sy) * Math.hypot(mx, my) || 1)
 
-  return (
-    startDist < 240 &&
-    endDist < 280 &&
-    mean < 125 &&
-    worst < 340 &&
-    // below ~80 units the stroke is shorter than a fingertip, so the direction
-    // of the drawn line is mostly noise
-    (target < 80 || cos > 0.1) &&
-    Math.abs(drawnLen - target) < Math.max(200, target * 0.95)
-  )
+  // direction first: a 一 written right to left is a different stroke, and its
+  // start and end are swapped rather than merely misplaced
+  // (below ~80 units the stroke is shorter than a fingertip, so it is noise)
+  if (target >= 80 && cos <= 0.1) return 'direction'
+  if (startDist >= 240) return 'start'
+  if (endDist >= 280) return 'end'
+  if (mean >= 125 || worst >= 340) return 'shape'
+  if (Math.abs(drawnLen - target) >= Math.max(200, target * 0.95)) return 'short'
+  return null
 }

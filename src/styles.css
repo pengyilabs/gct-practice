@@ -2712,28 +2712,44 @@ input {
   color: var(--accent-2);
 }
 
-.word-readings {
+/* one grammar for "pick one": the home filters, the readings, the vocab panes */
+.seg-tabs {
   display: flex;
-  gap: 6px;
+  gap: 18px;
   margin-top: 16px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.word-reading {
-  flex: 0 0 auto;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: var(--fs-meta);
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.05);
+.seg-tabs::-webkit-scrollbar {
+  display: none;
 }
 
-.word-reading.is-active {
-  color: var(--accent-ink);
-  background: var(--accent);
-  font-weight: 700;
+.seg-tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.seg-tab.is-active {
+  color: var(--text);
+}
+
+.seg-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  left: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
 }
 
 .word-gloss {
@@ -3069,6 +3085,11 @@ input {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+  min-height: 18px;
+}
+
+.practice-status.is-hint {
+  color: var(--accent-2);
 }
 
 .practice-actions {
@@ -3381,7 +3402,10 @@ input {
 
 .vocab-del {
   flex: 0 0 auto;
-  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: var(--fs-meta);
   color: var(--muted);
@@ -3400,7 +3424,10 @@ input {
 }
 
 .vocab-keep {
-  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: var(--fs-meta);
   color: var(--muted);
@@ -3412,7 +3439,10 @@ input {
 }
 
 .vocab-drop {
-  padding: 8px 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
   border-radius: 999px;
   font-size: var(--fs-meta);
   font-weight: 700;
@@ -3453,8 +3483,8 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   color: var(--muted);
 }
@@ -3468,8 +3498,9 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin: 0 0 14px -10px;
-  padding: 6px 10px;
+  min-height: 44px;
+  margin: 0 0 10px -10px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: var(--fs-meta);
   color: var(--muted);
@@ -3500,36 +3531,6 @@ input {
   font-size: calc(var(--fs-meta) + 1px);
   letter-spacing: 0.03em;
   color: var(--muted);
-}
-
-.vocab-tabs {
-  display: flex;
-  gap: 18px;
-  margin-top: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.vocab-tab {
-  position: relative;
-  padding: 0 1px 9px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.vocab-tab.is-active {
-  color: var(--text);
-}
-
-.vocab-tab.is-active::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--text);
 }
 
 .vocab-pane {
@@ -3637,4 +3638,35 @@ input {
   font-size: var(--fs-meta);
   line-height: 1.75;
   color: var(--muted);
+}
+
+/* ---- on a tablet the word sheet becomes a side panel, so the passage it was
+   opened from stays readable instead of being covered ---- */
+@media (min-width: 700px) {
+  .sheet-overlay {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0;
+    background: rgba(4, 3, 2, 0.38);
+  }
+
+  .word-sheet {
+    width: min(420px, 44vw);
+    max-width: none;
+    max-height: none;
+    height: 100%;
+    border-radius: 20px 0 0 20px;
+    animation: sheet-side 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .sheet-handle {
+    display: none;
+  }
+}
+
+@keyframes sheet-side {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
 }

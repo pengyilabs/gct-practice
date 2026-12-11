@@ -60,12 +60,12 @@ export default function VocabDetail({ item, onBack }) {
         </div>
       </div>
 
-      <div className="vocab-tabs" role="tablist" aria-label="查看">
+      <div className="seg-tabs" role="tablist" aria-label="查看">
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'meaning'}
-          className={`vocab-tab ${tab === 'meaning' ? 'is-active' : ''}`}
+          className={`seg-tab ${tab === 'meaning' ? 'is-active' : ''}`}
           onClick={() => setTab('meaning')}
         >
           意思
@@ -75,7 +75,7 @@ export default function VocabDetail({ item, onBack }) {
             type="button"
             role="tab"
             aria-selected={tab === 'write'}
-            className={`vocab-tab ${tab === 'write' ? 'is-active' : ''}`}
+            className={`seg-tab ${tab === 'write' ? 'is-active' : ''}`}
             onClick={() => setTab('write')}
           >
             笔顺
