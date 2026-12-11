@@ -1,10 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
-import { isRightStroke, loadChar, medianPath, STROKE_DRAW, STROKE_STEP } from '../lib/hanzi.js'
+import { loadChar, medianPath, strokeProblem, STROKE_DRAW, STROKE_STEP } from '../lib/hanzi.js'
 
 // the steps from the glyph box (1024 units) to the box on screen
 const BOX = 1024
 const BASELINE = 900 // the dataset puts y=900 at the bottom of the box
+
+// what the pad says after a miss: naming the mistake is the teaching
+const PROBLEM = {
+  start: '起笔的位置不对',
+  end: '收笔的位置不对',
+  shape: '离笔画太远',
+  direction: '方向反了，要从起笔处开始',
+  short: '这一笔的长短不对',
+}
+
+// a resting hand is not a finger: while the pencil is in use, touches are
+// ignored, and they come back a moment after the pencil leaves the glass
+const PALM_GRACE = 2500
 
 export default function StrokePractice({ chars, word, pinyin, onClose }) {
   const [index, setIndex] = useState(0)
@@ -15,12 +28,15 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
   const [flash, setFlash] = useState(0)
   const [miss, setMiss] = useState(0)
   const [tries, setTries] = useState(0)
+  const [hint, setHint] = useState('')
   const [run, setRun] = useState(0)
   const [hintOn, setHintOn] = useState(true)
   const svgRef = useRef(null)
   const stageRef = useRef(null)
   const strokeRef = useRef(null)
   const flashTimer = useRef(0)
+  const hintTimer = useRef(0)
+  const lastPen = useRef(0)
 
   const char = chars[index] || ''
   const total = data ? data.strokes.length : 0
@@ -59,7 +75,13 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     return () => clearTimeout(t)
   }, [data, run])
 
-  useEffect(() => () => clearTimeout(flashTimer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(flashTimer.current)
+      clearTimeout(hintTimer.current)
+    },
+    []
+  )
 
   useEffect(() => {
     const onKey = (e) => {
@@ -81,8 +103,16 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
 
   const startStroke = (e) => {
     if (!data || finished || strokeRef.current) return
+    if (!e.isPrimary) return
+    if (e.pointerType === 'pen') {
+      lastPen.current = performance.now()
+    } else if (performance.now() - lastPen.current < PALM_GRACE) {
+      return // a palm resting on the glass while the pencil writes
+    }
     e.preventDefault()
     setHintOn(false)
+    setHint('')
+    clearTimeout(hintTimer.current)
     try {
       e.currentTarget.setPointerCapture(e.pointerId)
     } catch {
@@ -114,15 +144,20 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     setMiss((m) => m + 1)
     clearTimeout(flashTimer.current)
     flashTimer.current = setTimeout(() => setFlash(0), 900)
-    stageRef.current?.animate?.(
-      [
-        { transform: 'translateX(0)' },
-        { transform: 'translateX(-7px)' },
-        { transform: 'translateX(7px)' },
-        { transform: 'translateX(0)' },
-      ],
-      { duration: 260, easing: 'ease-out' }
-    )
+    const still =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    if (!still) {
+      stageRef.current?.animate?.(
+        [
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-7px)' },
+          { transform: 'translateX(7px)' },
+          { transform: 'translateX(0)' },
+        ],
+        { duration: 260, easing: 'ease-out' }
+      )
+    }
   }
 
   const endStroke = (e) => {
@@ -131,12 +166,18 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     strokeRef.current = null
     setLive(null)
     if (!data || finished) return
-    if (isRightStroke(cur.pts, data.medians[done])) {
+    const problem = strokeProblem(cur.pts, data.medians[done])
+    if (!problem) {
       setDone(done + 1)
       setTries(0)
       setFlash(0)
+      setHint('')
       return
     }
+    // say what was wrong; "wrong" alone teaches nothing
+    setHint(problem)
+    clearTimeout(hintTimer.current)
+    hintTimer.current = setTimeout(() => setHint(''), 2400)
     // three misses in a row on the same stroke means the drawing is close
     // enough in spirit, or the checker is being unreasonable: show the stroke
     // and move on rather than trap the writer
@@ -268,14 +309,16 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
           )}
         </div>
 
-        <p className="practice-status" aria-live="polite">
+        <p className={`practice-status ${hint ? 'is-hint' : ''}`} aria-live="polite">
           {failed
             ? '笔顺数据没能载入'
             : !data
               ? '正在载入…'
-              : finished
-                ? '写完了'
-                : `第 ${done + 1} 笔，共 ${total} 笔`}
+              : hint
+                ? PROBLEM[hint]
+                : finished
+                  ? '写完了'
+                  : `第 ${done + 1} 笔，共 ${total} 笔`}
         </p>
 
         <div className="practice-actions">

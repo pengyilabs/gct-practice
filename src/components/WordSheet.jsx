@@ -159,13 +159,13 @@ export default function WordSheet({ word, onClose, onSaved, onPractice, practice
         </div>
 
         {entries.length > 1 && (
-          <div className="word-readings" role="tablist" aria-label="读音">
+          <div className="seg-tabs" role="tablist" aria-label="读音">
             {entries.map((e, i) => (
               <button
                 key={e.py + i}
                 role="tab"
                 aria-selected={i === pick}
-                className={`word-reading ${i === pick ? 'is-active' : ''}`}
+                className={`seg-tab ${i === pick ? 'is-active' : ''}`}
                 onClick={() => setPick(i)}
               >
                 {e.py}
