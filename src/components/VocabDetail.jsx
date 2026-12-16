@@ -116,11 +116,14 @@ export function WordBody({
               <svg viewBox="0 0 40 40" fill="none">
                 <rect className="wp-frame" x="1.5" y="1.5" width="37" height="37" rx="9" />
                 <path className="wp-grid" d="M20 5v30M5 20h30" />
+                <g className="wp-brush" transform="rotate(45 20 20)">
+                  <rect x="17.4" y="5" width="5.2" height="16" rx="1.6" />
+                  <path d="M17.4 21h5.2L20 26z" />
+                </g>
                 <path
                   className="wp-stroke"
-                  d="M11 27 19 16 29 24"
+                  d="M7 32c6-4 9 1 14-2s7-1 11 1"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
                 />
               </svg>
             </span>
