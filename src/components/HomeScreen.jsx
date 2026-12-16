@@ -63,6 +63,16 @@ export default function HomeScreen({ manifest, speaking, error }) {
   }, [all, query, level])
 
   const showFeatured = featured && !query.trim() && level === '全部'
+
+  // the featured paper is already on screen as the wide card, so it does not
+  // also need a tile: six papers have to fit above the fold on a tablet
+  const grid = useMemo(
+    () =>
+      showFeatured
+        ? tests.filter((t) => t.id !== featured.t.id)
+        : tests,
+    [tests, showFeatured, featured]
+  )
   const featuredTotal = featured
     ? featured.t.kind === 'speaking'
       ? featured.t.taskCount
@@ -154,7 +164,7 @@ export default function HomeScreen({ manifest, speaking, error }) {
       )}
 
       <div className="library">
-        {tests.map((t) => {
+        {grid.map((t) => {
           const prog = loadProgress(t.id)
           const speakingDone =
             t.kind === 'speaking' && prog?.done ? Object.keys(prog.done).length : 0

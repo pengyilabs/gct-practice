@@ -3723,3 +3723,49 @@ input {
 .vocab-detail.is-inline .vocab-detail-glyph {
   font-size: 40px;
 }
+
+/* ---- the featured paper is a shortcut, not a poster. At 430px tall it pushed
+   every other paper below the fold on an iPad mini ---- */
+.featured {
+  min-height: clamp(118px, 16vh, 150px);
+  margin: 2px clamp(20px, 5vw, 72px) 20px;
+  align-items: center;
+}
+
+.featured .cover-glyph {
+  font-size: clamp(96px, 11vw, 140px);
+}
+
+.featured-body {
+  padding: 16px clamp(20px, 3vw, 34px);
+  gap: 4px;
+}
+
+.featured-title {
+  font-size: clamp(20px, 2.3vw, 26px);
+}
+
+.featured-cta {
+  margin: 0 18px 0 0;
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+/* four across is what lets five papers sit in two rows on a 744px tablet */
+@media (min-width: 700px) and (max-width: 899px) {
+  .library {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .tile-title {
+    font-size: 14.5px;
+  }
+
+  .tile-meta {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
