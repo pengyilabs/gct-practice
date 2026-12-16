@@ -78,24 +78,18 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
         </div>
       )}
 
-      <div className="vocab-detail-head">
-        <span className="vocab-detail-glyph" aria-hidden="true">
-          {item.w}
-        </span>
-        <div className="vocab-detail-meta">
-          <p className="vocab-detail-py">{item.py}</p>
-          <div className="word-badges">
-            {posLabel(item.pos) && <span className="word-badge">{posLabel(item.pos)}</span>}
-            {item.lvl > 0 && (
-              <span className="word-badge word-badge-lvl">{levelLabel(item.lvl)}</span>
-            )}
-          </div>
-        </div>
-      </div>
+      {(item.lvl > 0 || posLabel(item.pos)) && (
+        <p className="word-topline">
+          {item.lvl > 0 ? levelLabel(item.lvl) : ''}
+          {item.lvl > 0 && posLabel(item.pos) ? ' · ' : ''}
+          {posLabel(item.pos)}
+        </p>
+      )}
+
+      <p className="vocab-detail-py">{item.py}</p>
 
       <p className="vocab-detail-gloss">{item.gloss}</p>
       {item.ctx && <p className="word-ctx">{highlight(item.ctx, item.w)}</p>}
-      {item.source && <p className="word-source">{item.source}</p>}
 
       <div className="vocab-detail-foot">
         {ask ? (
