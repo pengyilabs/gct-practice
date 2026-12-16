@@ -65,11 +65,13 @@ export default function StrokePractice({
   const [index, setIndex] = useState(0)
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
-  const [done, setDone] = useState(0)
+  // what is written is kept per character, so leaving one card and coming back
+  // finds it as you left it rather than blank
+  const [steps, setSteps] = useState({})
+  const [tries, setTries] = useState({})
   const [live, setLive] = useState(null)
   const [flash, setFlash] = useState(0)
   const [miss, setMiss] = useState(0)
-  const [tries, setTries] = useState(0)
   const [hint, setHint] = useState('')
   const [run, setRun] = useState(0)
   const [hintOn, setHintOn] = useState(true)
@@ -87,6 +89,8 @@ export default function StrokePractice({
 
   const char = chars[index] || ''
   const total = data ? data.strokes.length : 0
+  const done = steps[index] || 0
+  const misses = tries[index] || 0
   const finished = total > 0 && done >= total
 
   // the reading belongs to the word, so it is only split per character when it
@@ -174,13 +178,17 @@ export default function StrokePractice({
   }, [char])
 
   useEffect(() => {
-    setDone(0)
     setLive(null)
     setFlash(0)
-    setTries(0)
     setHintOn(true)
     strokeRef.current = null
   }, [char])
+
+  // another word means other characters, so nothing carries over
+  useEffect(() => {
+    setSteps({})
+    setTries({})
+  }, [word])
 
   // the order plays once when the character opens, then steps back so it can
   // be written from memory; 看笔顺 brings it back
@@ -288,8 +296,8 @@ export default function StrokePractice({
     if (!data || finished) return
     const problem = strokeProblem(cur.pts, data.medians[done])
     if (!problem) {
-      setDone(done + 1)
-      setTries(0)
+      setSteps((s) => ({ ...s, [index]: done + 1 }))
+      setTries((t) => ({ ...t, [index]: 0 }))
       setFlash(0)
       setHint('')
       return
@@ -302,12 +310,12 @@ export default function StrokePractice({
     // enough in spirit, or the checker is being unreasonable: show the stroke
     // and move on rather than trap the writer
     reject()
-    if (tries >= 2) {
-      setTries(0)
-      setDone(done + 1)
+    if (misses >= 2) {
+      setTries((t) => ({ ...t, [index]: 0 }))
+      setSteps((s) => ({ ...s, [index]: done + 1 }))
       return
     }
-    setTries(tries + 1)
+    setTries((t) => ({ ...t, [index]: misses + 1 }))
   }
 
   const dropStroke = (e) => {
@@ -321,10 +329,12 @@ export default function StrokePractice({
     setRun((r) => r + 1)
   }
 
+  // clear this character only: the one you have just written is the one you may
+  // want to write again, and the others stay as you left them
   const reset = () => {
-    setDone(0)
+    setSteps((s) => ({ ...s, [index]: 0 }))
+    setTries((t) => ({ ...t, [index]: 0 }))
     setFlash(0)
-    setTries(0)
     setLive(null)
     setHintOn(true)
     setRun((r) => r + 1)
@@ -389,6 +399,25 @@ export default function StrokePractice({
           <StrokeOrder key={`${char}-${run}`} char={char} replay={run} bare />
         </div>
       )}
+
+      {/* the character is done, so the square has nothing left to ask of you:
+          the two things worth doing next appear where you are looking */}
+      {finished && (
+        <div className="practice-done">
+          <button type="button" className="practice-again" onClick={reset}>
+            <span aria-hidden="true">↻</span> 再写一次
+          </button>
+          {index < chars.length - 1 && (
+            <button
+              type="button"
+              className="practice-again is-next"
+              onClick={() => setIndex(index + 1)}
+            >
+              下一个字 <span aria-hidden="true">›</span>
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 
@@ -404,15 +433,6 @@ export default function StrokePractice({
             the two it needs sit in the corner and leave the square the height */}
         {embedded && (
           <div className="practice-tools">
-            {finished && index < chars.length - 1 && (
-              <button
-                className="practice-tool is-next"
-                type="button"
-                onClick={() => setIndex(index + 1)}
-              >
-                下一个字
-              </button>
-            )}
             <button
               className="practice-tool"
               type="button"
@@ -521,15 +541,6 @@ export default function StrokePractice({
           <button className="practice-btn" type="button" onClick={reset} disabled={!data}>
             重写
           </button>
-          {finished && index < chars.length - 1 && (
-            <button
-              className="practice-btn is-primary"
-              type="button"
-              onClick={() => setIndex(index + 1)}
-            >
-              下一个字
-            </button>
-          )}
           {/* the way out belongs with the other things you do to the pad. It is
               the only exit, so it is not repeated as 完成 once the last character
               is written */}
