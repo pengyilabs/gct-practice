@@ -35,7 +35,8 @@ export default function VocabScreen() {
   const navigate = useNavigate()
   const openPractice = usePractice()
   const [params, setParams] = useSearchParams()
-  const [tab, setTab] = useState('detail')
+  // the pad opens first: a word you saved is a word you want to write
+  const [tab, setTab] = useState('practice')
 
   const key = params.get('w') || ''
   const selected = list.find((v) => wordKey(v) === key) || null
