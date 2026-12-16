@@ -3911,3 +3911,30 @@ input {
     transform: scale(1.15);
   }
 }
+
+/* the strokes lead the detail, so the glyph repeats them only as a caption */
+.vocab-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vocab-detail > .vocab-back {
+  align-self: flex-start;
+}
+
+.vocab-strokes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.vocab-detail.has-strokes .vocab-detail-glyph {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.vocab-detail.has-strokes .vocab-detail-head {
+  gap: 10px;
+}
