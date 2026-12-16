@@ -30,6 +30,16 @@ export function saveSettings(patch) {
   return next
 }
 
+// a different account signing in on this browser starts from the defaults
+export function clearSettingsLocal() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* nothing to do */
+  }
+  applyFontSize('large')
+}
+
 // a copy that came down from the cloud: store and apply, don't echo
 export function setSettingsLocal(value) {
   try {

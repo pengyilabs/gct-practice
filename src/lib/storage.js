@@ -32,6 +32,20 @@ export function setProgressLocal(packId, data) {
   }
 }
 
+// signing in as a different account must not carry this browser's rows over
+export function clearProgressLocal() {
+  try {
+    const keys = []
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i)
+      if (key && key.startsWith(PREFIX)) keys.push(key)
+    }
+    keys.forEach((key) => localStorage.removeItem(key))
+  } catch {
+    /* nothing to do */
+  }
+}
+
 export function localPackIds() {
   const ids = []
   try {

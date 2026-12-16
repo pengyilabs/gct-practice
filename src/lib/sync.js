@@ -1,19 +1,51 @@
-import { loadProgress, setProgressLocal, localPackIds } from './storage.js'
-import { loadVocab, setVocabLocal } from './vocab.js'
-import { loadSettings, setSettingsLocal } from './settings.js'
+import {
+  loadProgress,
+  setProgressLocal,
+  localPackIds,
+  clearProgressLocal,
+} from './storage.js'
+import { loadVocab, setVocabLocal, clearVocabLocal } from './vocab.js'
+import { loadSettings, setSettingsLocal, clearSettingsLocal } from './settings.js'
 import { fetchCloud, pushProgress, pushVocab, pushSettings } from './cloud.js'
 import { wordKey } from './wordkey.js'
 
-// Runs once per sign in. Every row carries the time it was written, so the
-// newer copy wins per paper, per word and for the settings — no prompts, no
-// conflicts to resolve by hand, and nothing is thrown away on either side.
-export async function syncOnSignIn() {
+const OWNER_KEY = 'gct.owner'
+
+// A browser's cache belongs to whoever filled it. If another account used this
+// device, its rows must not be uploaded into the account signing in now — that
+// is how one person's vocabulary would otherwise appear in someone else's.
+function claimBrowser(uid) {
+  let owner = null
+  try {
+    owner = localStorage.getItem(OWNER_KEY)
+  } catch {
+    /* nothing to do */
+  }
+  if (owner && uid && owner !== uid) {
+    clearProgressLocal()
+    clearVocabLocal()
+    clearSettingsLocal()
+  }
+  try {
+    if (uid) localStorage.setItem(OWNER_KEY, uid)
+  } catch {
+    /* nothing to do */
+  }
+}
+
+// Runs once per sign in. The account is the shared copy: a paper it already
+// holds replaces whatever this device had, and a paper it has never seen is
+// uploaded. Words merge by identity, so nothing is lost on either side.
+export async function syncOnSignIn(uid) {
+  claimBrowser(uid)
   const cloud = await fetchCloud()
   if (!cloud) return
 
   const cloudPacks = new Map(cloud.progress.map((r) => [r.pack_id, r.data]))
   for (const [packId, data] of cloudPacks) {
     const local = loadProgress(packId)
+    // rows saved before this build carried no time of their own; fetchCloud
+    // gives the cloud copy the server's, so an untimed local row loses there
     if (!local || (data?.at || 0) > (local.at || 0)) {
       setProgressLocal(packId, data || {})
     } else if ((local.at || 0) > (data?.at || 0)) {
@@ -48,10 +80,10 @@ export async function syncOnSignIn() {
   setVocabLocal(list)
   pushVocab(list)
 
-  const local = loadSettings()
-  if (cloud.settings && (cloud.settings.at || 0) > (local.at || 0)) {
+  const settings = loadSettings()
+  if (cloud.settings && (cloud.settings.at || 0) > (settings.at || 0)) {
     setSettingsLocal({ ...cloud.settings })
   } else {
-    pushSettings(local)
+    pushSettings(settings)
   }
 }

@@ -69,14 +69,23 @@ export async function fetchCloud() {
   const c = await ready()
   if (!c) return null
   const [p, v, s] = await Promise.all([
-    c.from('progress').select('pack_id,data'),
+    c.from('progress').select('pack_id,data,updated_at'),
     c.from('vocab').select('*'),
-    c.from('settings').select('data'),
+    c.from('settings').select('data,updated_at'),
   ])
+  // rows written before the timestamp existed carry none of their own, so the
+  // server's own clock stands in — otherwise they could never be compared
+  const at = (data, updated) => Number(data?.at) || Date.parse(updated) || 0
+  const settingsRow = s.data && s.data[0]
   return {
-    progress: p.data || [],
+    progress: (p.data || []).map((r) => ({
+      pack_id: r.pack_id,
+      data: { ...(r.data || {}), at: at(r.data, r.updated_at) },
+    })),
     vocab: v.data || [],
-    settings: s.data && s.data[0] ? s.data[0].data : null,
+    settings: settingsRow
+      ? { ...(settingsRow.data || {}), at: at(settingsRow.data, settingsRow.updated_at) }
+      : null,
   }
 }
 

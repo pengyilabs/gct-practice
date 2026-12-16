@@ -19,11 +19,11 @@ export default function AuthGate({ children }) {
       if (!alive) return
       setSession(data.session || null)
       setChecked(true)
-      if (data.session) syncOnSignIn()
+      if (data.session) syncOnSignIn(data.session.user.id)
     })
     const { data: sub } = client.auth.onAuthStateChange((event, next) => {
       setSession(next)
-      if (event === 'SIGNED_IN' && next) syncOnSignIn()
+      if (event === 'SIGNED_IN' && next) syncOnSignIn(next.user.id)
     })
     return () => {
       alive = false
