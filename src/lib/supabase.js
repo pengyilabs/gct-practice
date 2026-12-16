@@ -5,8 +5,8 @@ import { createClient } from '@supabase/supabase-js'
 // two strings here rather than in Netlify env means a deploy needs no setup.
 // Empty strings mean "no account yet": every caller falls back to localStorage
 // and the app behaves exactly as it did before.
-const URL = ''
-const ANON_KEY = ''
+const URL = 'https://owdtcmdulqmadyiibddo.supabase.co'
+const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93ZHRjbWR1bHFtYWR5aWliZGRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MzU5NzMsImV4cCI6MjExMzAxMTk3M30.E4s8fl5xNoDDXZsKRGg5x2hC6bRh7p-SYAFf8N_yyds'
 
 let client = null
 
