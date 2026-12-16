@@ -4359,8 +4359,10 @@ input {
   color: var(--muted);
 }
 
+/* the header already says the word and its reading, so under the pad the
+   current card would only repeat them; the space stays so the pad keeps still */
 .practice-card.is-active .practice-card-label {
-  color: var(--text);
+  visibility: hidden;
 }
 
 .practice-card-char {
@@ -4397,11 +4399,14 @@ input {
   min-width: 0;
 }
 
+/* the meaning is the reason to look up a word, so it is read at body size
+   rather than tucked away at label size */
 .practice-gloss {
-  margin: 5px 0 0;
-  font-size: var(--fs-meta);
-  color: var(--muted);
-  line-height: 1.45;
+  margin: 7px 0 0;
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  color: var(--text);
+  line-height: 1.4;
 }
 
 .practice-close {
