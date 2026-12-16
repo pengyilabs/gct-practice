@@ -19,6 +19,41 @@ const PROBLEM = {
 // ignored, and they come back a moment after the pencil leaves the glass
 const PALM_GRACE = 2500
 
+// the cards either side of the one you are writing look like empty pads: same
+// grid, same faint glyph, so swiping shows the next character rather than a
+// blank box that only fills in once it becomes current
+function GhostChar({ char }) {
+  const [data, setData] = useState(null)
+
+  useEffect(() => {
+    let alive = true
+    loadChar(char).then((d) => {
+      if (alive) setData(d)
+    })
+    return () => {
+      alive = false
+    }
+  }, [char])
+
+  return (
+    <span className="practice-stage is-idle" aria-hidden="true">
+      <svg className="practice-canvas" viewBox={`0 0 ${BOX} ${BOX}`}>
+        <g className="practice-grid">
+          <line x1={BOX / 2} y1="0" x2={BOX / 2} y2={BOX} />
+          <line x1="0" y1={BOX / 2} x2={BOX} y2={BOX / 2} />
+        </g>
+        {data && (
+          <g transform="scale(1, -1) translate(0, -900)" className="practice-ghost">
+            {data.strokes.map((d, i) => (
+              <path key={i} d={d} fill="currentColor" />
+            ))}
+          </g>
+        )}
+      </svg>
+    </span>
+  )
+}
+
 export default function StrokePractice({ chars, word, pinyin, onClose }) {
   const [index, setIndex] = useState(0)
   const [data, setData] = useState(null)
@@ -37,30 +72,53 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
   const flashTimer = useRef(0)
   const hintTimer = useRef(0)
   const lastPen = useRef(0)
-  const swipe = useRef(null)
+  const trackRef = useRef(null)
+  const cardsRef = useRef([])
+  const settleTimer = useRef(0)
 
   const char = chars[index] || ''
   const total = data ? data.strokes.length : 0
   const finished = total > 0 && done >= total
 
+  // the reading belongs to the word, so it is only split per character when it
+  // divides evenly: 应用 → yìng / yòng, but 花儿 stays on one line
+  const sylls = (() => {
+    const parts = (pinyin || '').trim().split(/\s+/).filter(Boolean)
+    return parts.length === chars.length ? parts : null
+  })()
+
   const go = (i) => setIndex(Math.max(0, Math.min(i, chars.length - 1)))
 
-  // the pad owns every pointer that starts on it, because that is a stroke.
-  // Everything around it is free, so a horizontal drag there pages the word
-  const onPanelDown = (e) => {
-    if (e.target.closest?.('.practice-stage')) return
-    if (e.target.closest?.('button')) return
-    swipe.current = { x: e.clientX, y: e.clientY }
-  }
+  // the track follows the index however you moved it: swipe, ghost card, 下一个字
+  useEffect(() => {
+    const track = trackRef.current
+    const card = cardsRef.current[index]
+    if (!track || !card) return
+    track.scrollTo({
+      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+      behavior: 'smooth',
+    })
+  }, [index])
 
-  const onPanelUp = (e) => {
-    const start = swipe.current
-    swipe.current = null
-    if (!start) return
-    const dx = e.clientX - start.x
-    const dy = e.clientY - start.y
-    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.3) return
-    go(dx < 0 ? index + 1 : index - 1)
+  // a swipe can stop between two cards: settle on the nearer one
+  const onTrackScroll = () => {
+    clearTimeout(settleTimer.current)
+    settleTimer.current = setTimeout(() => {
+      const track = trackRef.current
+      if (!track) return
+      const mid = track.scrollLeft + track.clientWidth / 2
+      let pick = index
+      let best = Infinity
+      cardsRef.current.forEach((c, i) => {
+        if (!c) return
+        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
+        if (d < best) {
+          best = d
+          pick = i
+        }
+      })
+      if (pick !== index) setIndex(pick)
+    }, 110)
   }
 
   useEffect(() => {
@@ -100,6 +158,7 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     () => () => {
       clearTimeout(flashTimer.current)
       clearTimeout(hintTimer.current)
+      clearTimeout(settleTimer.current)
     },
     []
   )
@@ -236,6 +295,63 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     [live]
   )
 
+  // the one drawing surface; it lives in whichever card is current
+  const stage = (
+    <div className="practice-stage" ref={stageRef}>
+      <svg
+        ref={svgRef}
+        className="practice-canvas"
+        viewBox={`0 0 ${BOX} ${BOX}`}
+        role="application"
+        aria-label={`在方格里按笔顺写「${char}」`}
+        onPointerDown={startStroke}
+        onPointerMove={moveStroke}
+        onPointerUp={endStroke}
+        onPointerCancel={dropStroke}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        <g className="practice-grid" aria-hidden="true">
+          <line x1={BOX / 2} y1="0" x2={BOX / 2} y2={BOX} />
+          <line x1="0" y1={BOX / 2} x2={BOX} y2={BOX / 2} />
+        </g>
+
+        {data && (
+          <g transform="scale(1, -1) translate(0, -900)">
+            <g className="practice-ghost" aria-hidden="true">
+              {data.strokes.map((d, i) => (
+                <path key={i} d={d} fill="currentColor" />
+              ))}
+            </g>
+            {data.strokes.slice(0, done).map((d, i) => (
+              <path
+                key={i}
+                d={d}
+                fill="currentColor"
+                className={`practice-ink ${i === done - 1 ? 'is-new' : ''}`}
+              />
+            ))}
+            {flash > 0 && data.strokes[flash - 1] && (
+              <path
+                key={miss}
+                d={data.strokes[flash - 1]}
+                fill="currentColor"
+                className="practice-flash"
+                aria-hidden="true"
+              />
+            )}
+            {livePath && <path d={livePath} className="practice-live" aria-hidden="true" />}
+          </g>
+        )}
+      </svg>
+
+      {data && (
+        <div className={`practice-preview ${hintOn ? 'is-on' : 'is-out'}`} aria-hidden="true">
+          <StrokeOrder key={`${char}-${run}`} char={char} replay={run} bare />
+        </div>
+      )}
+    </div>
+  )
+
   return (
     <div
       className="practice-overlay"
@@ -258,80 +374,39 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
           </button>
         </header>
 
-        {chars.length > 1 && (
-          <div className="practice-chars" role="tablist" aria-label="选择要写的字">
-            {chars.map((c, i) => (
-              <button
-                key={c + i}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                className={`practice-char ${i === index ? 'is-active' : ''} ${
-                  i < index ? 'is-done' : ''
-                }`}
-                onClick={() => go(i)}
-                aria-label={`写第 ${i + 1} 个字「${c}」`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="practice-stage" ref={stageRef}>
-          <svg
-            ref={svgRef}
-            className="practice-canvas"
-            viewBox={`0 0 ${BOX} ${BOX}`}
-            role="application"
-            aria-label={`在方格里按笔顺写「${char}」`}
-            onPointerDown={startStroke}
-            onPointerMove={moveStroke}
-            onPointerUp={endStroke}
-            onPointerCancel={dropStroke}
-            onContextMenu={(e) => e.preventDefault()}
-          >
-            <g className="practice-grid" aria-hidden="true">
-              <line x1={BOX / 2} y1="0" x2={BOX / 2} y2={BOX} />
-              <line x1="0" y1={BOX / 2} x2={BOX} y2={BOX / 2} />
-            </g>
-
-            {data && (
-              <g transform="scale(1, -1) translate(0, -900)">
-                <g className="practice-ghost" aria-hidden="true">
-                  {data.strokes.map((d, i) => (
-                    <path key={i} d={d} fill="currentColor" />
-                  ))}
-                </g>
-                {data.strokes.slice(0, done).map((d, i) => (
-                  <path
-                    key={i}
-                    d={d}
-                    fill="currentColor"
-                    className={`practice-ink ${i === done - 1 ? 'is-new' : ''}`}
-                  />
-                ))}
-                {flash > 0 && data.strokes[flash - 1] && (
-                  <path
-                    key={miss}
-                    d={data.strokes[flash - 1]}
-                    fill="currentColor"
-                    className="practice-flash"
-                    aria-hidden="true"
-                  />
-                )}
-                {livePath && (
-                  <path d={livePath} className="practice-live" aria-hidden="true" />
-                )}
-              </g>
-            )}
-          </svg>
-
-          {data && (
-            <div className={`practice-preview ${hintOn ? 'is-on' : 'is-out'}`} aria-hidden="true">
-              <StrokeOrder key={`${char}-${run}`} char={char} replay={run} bare />
+        <div
+          className="practice-track"
+          ref={trackRef}
+          onScroll={onTrackScroll}
+          role="group"
+          aria-label="选择要写的字"
+        >
+          {chars.map((c, i) => (
+            <div
+              key={c + i}
+              ref={(el) => {
+                cardsRef.current[i] = el
+              }}
+              className={`practice-card ${i === index ? 'is-active' : ''}`}
+            >
+              {i === index ? (
+                stage
+              ) : (
+                <button
+                  type="button"
+                  className="practice-card-ghost"
+                  onClick={() => go(i)}
+                  aria-label={`写第 ${i + 1} 个字「${c}」`}
+                >
+                  <GhostChar char={c} />
+                </button>
+              )}
+              <p className="practice-card-label">
+                <span className="practice-card-char">{c}</span>
+                {sylls && <span className="practice-card-py">{sylls[i]}</span>}
+              </p>
             </div>
-          )}
+          ))}
         </div>
 
         <p className={`practice-status ${hint ? 'is-hint' : ''}`} aria-live="polite">
