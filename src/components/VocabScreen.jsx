@@ -16,6 +16,20 @@ function exportAll(list) {
   URL.revokeObjectURL(url)
 }
 
+// The shelf names itself inside its own column. The page used to carry a bar
+// across the top with the title, a count and a close button, which cost height
+// on every visit to say something the list already said.
+function ShelfHead({ onHome }) {
+  return (
+    <header className="vocab-shelf-head">
+      <h1 className="vocab-title">生词本</h1>
+      <button type="button" className="vocab-home" onClick={onHome}>
+        <span aria-hidden="true">‹</span> 返回
+      </button>
+    </header>
+  )
+}
+
 export default function VocabScreen() {
   const list = useVocab()
   const navigate = useNavigate()
@@ -30,6 +44,7 @@ export default function VocabScreen() {
   // covers the list. The sheet belongs to a passage, where there is no column.
   const select = (item) => setParams({ w: wordKey(item) }, { replace: true })
   const clear = () => setParams({}, { replace: true })
+  const home = () => navigate('/')
 
   useEffect(() => {
     const onKey = (e) => {
@@ -43,69 +58,55 @@ export default function VocabScreen() {
     <div className="screen vocab-screen">
       <div className="sheet-handle" aria-hidden="true" />
 
-      <header className="vocab-head">
-        <div className="vocab-head-copy">
-          <h1 className="vocab-title">生词本</h1>
-          <p className="vocab-count">{list.length} 个词</p>
-        </div>
-        <button
-          type="button"
-          className="vocab-close"
-          onClick={() => navigate('/')}
-          aria-label="关闭生词本，返回首页"
-        >
-          <span>关闭</span>
-          <span aria-hidden="true">×</span>
-        </button>
-      </header>
-
       {list.length === 0 ? (
-        <div className="vocab-empty">
-          <p className="vocab-empty-title">还没有生词</p>
-          <p className="vocab-empty-note">
-            做听力题时，答完后会显示原文。轻点不认识的词，就能查看释义和笔顺，
-            一键收进来。
-          </p>
-          <Link className="btn-primary" to="/">
-            去练习
-          </Link>
+        <div className="vocab-empty-wrap">
+          <ShelfHead onHome={home} />
+          <div className="vocab-empty">
+            <p className="vocab-empty-title">还没有生词</p>
+            <p className="vocab-empty-note">
+              做听力题时，答完后会显示原文。轻点不认识的词，就能查看释义和笔顺，
+              一键收进来。
+            </p>
+            <Link className="btn-primary" to="/">
+              去练习
+            </Link>
+          </div>
         </div>
       ) : (
-        <>
-          <div className={`vocab-panes ${key ? 'has-selection' : ''}`}>
-            <div className="vocab-list-pane">
-              <VocabList
-                items={list}
-                activeKey={active ? wordKey(active) : ''}
-                onSelect={select}
-              />
-              <button
-                type="button"
-                className="vocab-export"
-                onClick={() => exportAll(list)}
-              >
-                导出为 JSON
-              </button>
-              <p className="vocab-note">
-                {cloudConfigured()
-                  ? '生词同步到你的账号，换设备也能看到。'
-                  : '生词保存在本机浏览器，换设备不会同步。'}
-              </p>
-            </div>
-
-            <div className="vocab-detail-pane">
-              {active && (
-                <VocabDetail
-                  key={wordKey(active)}
-                  item={active}
-                  onPractice={openPractice}
-                  onBack={clear}
-                  tabs
-                />
-              )}
-            </div>
+        <div className={`vocab-panes ${key ? 'has-selection' : ''}`}>
+          <div className="vocab-list-pane">
+            <ShelfHead onHome={home} />
+            <VocabList
+              items={list}
+              activeKey={active ? wordKey(active) : ''}
+              onSelect={select}
+            />
+            <button
+              type="button"
+              className="vocab-export"
+              onClick={() => exportAll(list)}
+            >
+              导出为 JSON
+            </button>
+            <p className="vocab-note">
+              {cloudConfigured()
+                ? '生词同步到你的账号，换设备也能看到。'
+                : '生词保存在本机浏览器，换设备不会同步。'}
+            </p>
           </div>
-        </>
+
+          <div className="vocab-detail-pane">
+            {active && (
+              <VocabDetail
+                key={wordKey(active)}
+                item={active}
+                onPractice={openPractice}
+                onBack={clear}
+                tabs
+              />
+            )}
+          </div>
+        </div>
       )}
     </div>
   )
