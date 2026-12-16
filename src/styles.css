@@ -2953,6 +2953,17 @@ input {
   gap: 10px;
 }
 
+/* in the column the action row is a caption-level control under the pad, not a
+   footer across the screen */
+.practice.is-embedded .practice-actions {
+  gap: 6px;
+}
+
+.practice.is-embedded .practice-btn {
+  padding: 8px 14px;
+  font-size: var(--fs-meta);
+}
+
 @media (min-width: 700px) {
   /* a pad inside the column belongs to the column: the pane gives the detail
      exactly the height it has, so the pad can claim the whole of it, and the
@@ -4512,38 +4523,6 @@ input {
   font-size: 17px;
   line-height: 1;
   opacity: 0.8;
-}
-
-/* the same two actions, shrunk to the corner of the header */
-.practice-tools {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.practice-tool {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: var(--fs-meta);
-  font-weight: 700;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-}
-
-.practice-tool:disabled {
-  opacity: 0.35;
-}
-
-.practice-tool.is-next {
-  color: var(--accent-ink);
-  background: var(--accent);
 }
 
 /* the line only speaks when it has something to say, but keeps its space so
