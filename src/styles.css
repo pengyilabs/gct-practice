@@ -3055,6 +3055,54 @@ input {
   touch-action: none;
 }
 
+/* the square, finished: the two things left to do arrive in the middle of it,
+   where the eye already is, and the writing stays visible behind them */
+.practice-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  animation: practice-done-in 0.26s ease-out both;
+}
+
+.practice-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: #f6f1e7;
+  background: rgba(28, 24, 20, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.24);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.practice-again.is-next {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: none;
+}
+
+@keyframes practice-done-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .practice-grid line {
   stroke: rgba(255, 255, 255, 0.08);
   stroke-width: 2;
