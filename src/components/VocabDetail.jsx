@@ -44,17 +44,17 @@ export function WordBody({
   }, [w])
 
   const bump = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }))
-  const replayAll = () =>
-    setReplays((r) => {
-      const next = {}
-      chars.forEach((_, i) => {
-        next[i] = (r[i] || 0) + 1
-      })
-      return next
-    })
 
   const posText = posLabel(pos)
   const levelText = lvl > 0 ? levelLabel(lvl) : ''
+
+  // one syllable per character when the reading divides evenly, which is the
+  // usual case; when it does not (huār) the reading stays under the row
+  const sylls = useMemo(
+    () => (py ? String(py).trim().split(/\s+/).filter(Boolean) : []),
+    [py]
+  )
+  const perBox = showStrokes && chars.length > 0 && sylls.length === chars.length
 
   return (
     <div className="word-body">
@@ -78,28 +78,14 @@ export function WordBody({
                 aria-label={`重看「${c}」的笔顺`}
               >
                 <StrokeOrder char={c} size={boxSize} replay={replays[i] || 0} />
+                {perBox && <span className="stroke-py">{sylls[i]}</span>}
               </button>
             ))}
-          </div>
-          <div className="word-stroke-tools">
-            <button type="button" className="word-replay" onClick={replayAll}>
-              ↻ 全部重看
-            </button>
-            {onPractice && (
-              <button
-                type="button"
-                className="vocab-write"
-                onClick={() => onPractice({ chars, word: w, pinyin: py })}
-              >
-                <PenIcon size={14} />
-                练习书写
-              </button>
-            )}
           </div>
         </div>
       )}
 
-      <p className="word-pinyin">{py}</p>
+      {!perBox && <p className="word-pinyin">{py}</p>}
 
       {entries.length > 1 && (
         <div className="word-readings" role="tablist" aria-label="读音">
@@ -119,6 +105,19 @@ export function WordBody({
 
       {gloss && <p className="word-gloss">{gloss}</p>}
       {ctx && <p className="word-ctx">{highlight(ctx, w)}</p>}
+
+      {onPractice && showStrokes && (
+        <div className="word-tools">
+          <button
+            type="button"
+            className="word-practice"
+            onClick={() => onPractice({ chars, word: w, pinyin: py })}
+          >
+            <PenIcon size={13} />
+            练习书写
+          </button>
+        </div>
+      )}
 
       {children}
     </div>
