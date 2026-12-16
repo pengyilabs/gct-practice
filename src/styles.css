@@ -4134,3 +4134,104 @@ input {
     box-shadow: 0 0 0 5px rgba(232, 226, 214, 0.18);
   }
 }
+
+/* the word body centres as one column; only the close button keeps a corner */
+.word-body {
+  align-items: center;
+  text-align: center;
+}
+
+.word-body .word-strokes-row,
+.word-body .word-readings,
+.word-tools {
+  justify-content: center;
+}
+
+.word-tools {
+  display: flex;
+  width: 100%;
+}
+
+/* the action reads as "draw here": a small frame with a stroke being written */
+.word-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.word-practice:hover {
+  border-color: rgba(232, 226, 214, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.word-practice-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.wp-frame {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.wp-grid {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.wp-stroke {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: wp-draw 2.8s ease-in-out infinite;
+}
+
+@keyframes wp-draw {
+  0% {
+    stroke-dashoffset: 26;
+  }
+  45%,
+  72% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-stroke {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+.word-practice-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.word-practice-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* actions keep the full width even though the column centres its content */
+.word-body > .word-actions,
+.word-body > .vocab-detail-foot {
+  width: 100%;
+}
