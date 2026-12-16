@@ -4114,3 +4114,23 @@ input {
   color: var(--text);
   border-color: rgba(255, 255, 255, 0.16);
 }
+
+/* the replay sits first and speaks up after a rejected stroke */
+.practice-btn.is-replay {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.practice-btn.is-nudge {
+  animation: replay-nudge 0.9s ease;
+}
+
+@keyframes replay-nudge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 226, 214, 0);
+  }
+  40% {
+    box-shadow: 0 0 0 5px rgba(232, 226, 214, 0.18);
+  }
+}

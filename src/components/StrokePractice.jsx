@@ -322,8 +322,16 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
         </p>
 
         <div className="practice-actions">
-          <button className="practice-btn" type="button" onClick={replayHint} disabled={!data}>
-            看笔顺
+          {/* one tap replays the whole character. It also nudges itself after a
+              rejected stroke, which is the moment you most want to look again */}
+          <button
+            key={`replay-${miss}`}
+            className={`practice-btn is-replay ${miss ? 'is-nudge' : ''}`}
+            type="button"
+            onClick={replayHint}
+            disabled={!data}
+          >
+            <span aria-hidden="true">↻</span> 重看笔顺
           </button>
           <button
             className="practice-btn"
