@@ -368,9 +368,6 @@ export default function StrokePractice({ chars, word, pinyin, gloss = '', onClos
             {pinyin && <p className="practice-meta">{pinyin}</p>}
             {gloss && <p className="practice-gloss">{gloss}</p>}
           </div>
-          <button type="button" className="practice-close" onClick={onClose}>
-            关闭 <span aria-hidden="true">×</span>
-          </button>
         </header>
 
         <div className="practice-track-wrap">
@@ -473,11 +470,12 @@ export default function StrokePractice({ chars, word, pinyin, gloss = '', onClos
               下一个字
             </button>
           )}
-          {finished && index === chars.length - 1 && (
-            <button className="practice-btn is-primary" type="button" onClick={onClose}>
-              完成
-            </button>
-          )}
+          {/* the way out belongs with the other things you do to the pad: in the
+              header it sat in no particular place. It is the only exit, so it is
+              not repeated as 完成 once the last character is written */}
+          <button className="practice-btn is-close" type="button" onClick={onClose}>
+            关闭
+          </button>
         </div>
       </div>
     </div>
