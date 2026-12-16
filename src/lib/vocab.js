@@ -1,16 +1,15 @@
-// Saved words live in localStorage next to the practice progress, so the
-// whole app stays usable with no account and no network.
+// Saved words live in localStorage first, so the app stays usable with no
+// account and no network. When an account is configured every change is also
+// mirrored up, and the merge on sign in decides which copy of a word is newer.
 
 import { useEffect, useState } from 'react'
+import { wordKey } from './wordkey.js'
+import { mirrorVocab } from './cloud.js'
+
+export { wordKey }
 
 const KEY = 'gct.vocab.v1'
 const listeners = new Set()
-
-// the same characters can be two different words (干 gān / 干 gàn), or one
-// reading with two senses, so a word is identified by reading and meaning
-export function wordKey(entry) {
-  return `${entry.w}\u0001${entry.py || ''}\u0001${entry.gloss || ''}`
-}
 
 export function loadVocab() {
   try {
@@ -22,13 +21,29 @@ export function loadVocab() {
   }
 }
 
+function announce() {
+  listeners.forEach((fn) => fn())
+}
+
 function persist(list) {
   try {
     localStorage.setItem(KEY, JSON.stringify(list))
   } catch {
     // storage full or private mode: the list still works for this session
   }
-  listeners.forEach((fn) => fn())
+  announce()
+  mirrorVocab(list)
+  return list
+}
+
+// a list that just came down from the cloud: store and announce, don't echo
+export function setVocabLocal(list) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list))
+  } catch {
+    /* nothing to do */
+  }
+  announce()
   return list
 }
 
@@ -48,7 +63,7 @@ export function addWord(entry) {
   const i = list.findIndex((v) => wordKey(v) === key)
   if (i >= 0) {
     const next = list.slice()
-    next[i] = { ...next[i], ...entry }
+    next[i] = { ...next[i], ...entry, at: Date.now() }
     return persist(next)
   }
   return persist([{ ...entry, at: Date.now() }, ...list])
