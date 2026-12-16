@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
 import { PenIcon } from './Icons.jsx'
-import { usePractice } from './WordLookup.jsx'
 import { removeWord } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
 
@@ -17,10 +16,10 @@ function highlight(sentence, word) {
   )
 }
 
-// One saved word, with room for what the drawer cannot show: the sentence it
-// came from, the stroke order, and the pad.
-export default function VocabDetail({ item, onBack }) {
-  const openPractice = usePractice()
+// One saved word, with room for what a row cannot show: the sentence it came
+// from, the stroke order, and the pad. It reads the same in the 生词本 page and
+// inside the drawer, where `inline` keeps the back link visible.
+export default function VocabDetail({ item, onBack, onPractice, inline = false }) {
   const [tab, setTab] = useState('meaning')
   const [replays, setReplays] = useState({})
   const [ask, setAsk] = useState(false)
@@ -40,7 +39,7 @@ export default function VocabDetail({ item, onBack }) {
     })
 
   return (
-    <div className="vocab-detail">
+    <div className={`vocab-detail ${inline ? 'is-inline' : ''}`}>
       <button type="button" className="vocab-back" onClick={onBack}>
         ‹ 全部生词
       </button>
@@ -111,7 +110,7 @@ export default function VocabDetail({ item, onBack }) {
             <button
               type="button"
               className="vocab-write"
-              onClick={() => openPractice({ chars, word: item.w, pinyin: item.py })}
+              onClick={() => onPractice?.({ chars, word: item.w, pinyin: item.py })}
             >
               <PenIcon size={14} />
               练习书写

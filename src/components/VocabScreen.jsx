@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
-import { useWordLookup } from './WordLookup.jsx'
+import { usePractice, useWordLookup } from './WordLookup.jsx'
 import VocabList from './VocabList.jsx'
 import VocabDetail from './VocabDetail.jsx'
 
@@ -18,6 +18,7 @@ export default function VocabScreen() {
   const list = useVocab()
   const navigate = useNavigate()
   const openWord = useWordLookup()
+  const openPractice = usePractice()
   const [params, setParams] = useSearchParams()
 
   const key = params.get('w') || ''
@@ -89,6 +90,7 @@ export default function VocabScreen() {
                 <VocabDetail
                   key={wordKey(active)}
                   item={active}
+                  onPractice={openPractice}
                   onBack={clear}
                 />
               )}
