@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
 import { usePractice } from './WordLookup.jsx'
@@ -30,8 +31,18 @@ export default function VocabScreen() {
   const select = (item) => setParams({ w: wordKey(item) }, { replace: true })
   const clear = () => setParams({}, { replace: true })
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') navigate('/')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate])
+
   return (
     <div className="screen vocab-screen">
+      <div className="sheet-handle" aria-hidden="true" />
+
       <header className="vocab-head">
         <div className="vocab-head-copy">
           <h1 className="vocab-title">生词本</h1>
@@ -43,7 +54,8 @@ export default function VocabScreen() {
           onClick={() => navigate('/')}
           aria-label="关闭生词本，返回首页"
         >
-          ×
+          <span>关闭</span>
+          <span aria-hidden="true">×</span>
         </button>
       </header>
 
@@ -74,6 +86,11 @@ export default function VocabScreen() {
               >
                 导出为 JSON
               </button>
+              <p className="vocab-note">
+                {cloudConfigured()
+                  ? '生词同步到你的账号，换设备也能看到。'
+                  : '生词保存在本机浏览器，换设备不会同步。'}
+              </p>
             </div>
 
             <div className="vocab-detail-pane">
@@ -87,12 +104,6 @@ export default function VocabScreen() {
               )}
             </div>
           </div>
-
-          <p className="vocab-note">
-            {cloudConfigured()
-              ? '生词同步到你的账号，换设备也能看到。'
-              : '生词保存在本机浏览器，换设备不会同步。'}
-          </p>
         </>
       )}
     </div>
