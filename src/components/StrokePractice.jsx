@@ -69,6 +69,7 @@ export default function StrokePractice({
   // finds it as you left it rather than blank
   const [steps, setSteps] = useState({})
   const [tries, setTries] = useState({})
+  const [complete, setComplete] = useState({})
   const [live, setLive] = useState(null)
   const [flash, setFlash] = useState(0)
   const [miss, setMiss] = useState(0)
@@ -92,6 +93,7 @@ export default function StrokePractice({
   const done = steps[index] || 0
   const misses = tries[index] || 0
   const finished = total > 0 && done >= total
+  const allDone = chars.length > 0 && chars.every((_, i) => complete[i])
 
   // the reading belongs to the word, so it is only split per character when it
   // divides evenly: 应用 → yìng / yòng, but 花儿 stays on one line
@@ -188,6 +190,7 @@ export default function StrokePractice({
   useEffect(() => {
     setSteps({})
     setTries({})
+    setComplete({})
   }, [word])
 
   // the order plays once when the character opens, then steps back so it can
@@ -288,6 +291,15 @@ export default function StrokePractice({
     }
   }
 
+  // one stroke accepted, whether it was drawn right or given up after three
+  // misses; the last one of a character also marks that character as written
+  const accept = () => {
+    const next = done + 1
+    setSteps((s) => ({ ...s, [index]: next }))
+    setTries((t) => ({ ...t, [index]: 0 }))
+    if (total > 0 && next >= total) setComplete((c) => ({ ...c, [index]: true }))
+  }
+
   const endStroke = (e) => {
     const cur = strokeRef.current
     if (!cur || cur.id !== e.pointerId) return
@@ -296,8 +308,7 @@ export default function StrokePractice({
     if (!data || finished) return
     const problem = strokeProblem(cur.pts, data.medians[done])
     if (!problem) {
-      setSteps((s) => ({ ...s, [index]: done + 1 }))
-      setTries((t) => ({ ...t, [index]: 0 }))
+      accept()
       setFlash(0)
       setHint('')
       return
@@ -311,8 +322,7 @@ export default function StrokePractice({
     // and move on rather than trap the writer
     reject()
     if (misses >= 2) {
-      setTries((t) => ({ ...t, [index]: 0 }))
-      setSteps((s) => ({ ...s, [index]: done + 1 }))
+      accept()
       return
     }
     setTries((t) => ({ ...t, [index]: misses + 1 }))
@@ -334,6 +344,20 @@ export default function StrokePractice({
   const reset = () => {
     setSteps((s) => ({ ...s, [index]: 0 }))
     setTries((t) => ({ ...t, [index]: 0 }))
+    setComplete((c) => ({ ...c, [index]: false }))
+    setFlash(0)
+    setLive(null)
+    setHintOn(true)
+    setRun((r) => r + 1)
+  }
+
+  // the whole word, from its first character: only offered once every character
+  // has been written, because until then the work in front of you is unfinished
+  const restartWord = () => {
+    setSteps({})
+    setTries({})
+    setComplete({})
+    setIndex(0)
     setFlash(0)
     setLive(null)
     setHintOn(true)
@@ -429,29 +453,6 @@ export default function StrokePractice({
           {pinyin && <p className="practice-meta">{pinyin}</p>}
           {gloss && <p className="practice-gloss">{gloss}</p>}
         </div>
-        {/* a panel of the page has no room for a row of buttons under the pad:
-            the two it needs sit in the corner and leave the square the height */}
-        {embedded && (
-          <div className="practice-tools">
-            <button
-              className="practice-tool"
-              type="button"
-              onClick={replayHint}
-              disabled={!data}
-              aria-label="重看笔顺"
-            >
-              ↻
-            </button>
-            <button
-              className="practice-tool"
-              type="button"
-              onClick={reset}
-              disabled={!data}
-            >
-              重写
-            </button>
-          </div>
-        )}
       </header>
 
       <div className="practice-track-wrap" ref={wrapRef}>
@@ -517,30 +518,32 @@ export default function StrokePractice({
         {failed ? '笔顺数据没能载入' : !data ? '正在载入…' : hint ? PROBLEM[hint] : ''}
       </p>
 
-      {!embedded && (
-        <div className="practice-actions">
-          {/* one tap replays the whole character. It also nudges itself after a
-              rejected stroke, which is the moment you most want to look again */}
-          <button
-            key={`replay-${miss}`}
-            className={`practice-btn is-replay ${miss ? 'is-nudge' : ''}`}
-            type="button"
-            onClick={replayHint}
-            disabled={!data}
-          >
-            <span aria-hidden="true">↻</span> 重看笔顺
+      <div className="practice-actions">
+        {/* the whole point of the row: a named way to see the order again. It
+            also nudges itself after a rejected stroke, which is the moment you
+            most want to look again */}
+        <button
+          key={`replay-${miss}`}
+          className={`practice-btn is-replay ${miss ? 'is-nudge' : ''}`}
+          type="button"
+          onClick={replayHint}
+          disabled={!data}
+        >
+          <span aria-hidden="true">↻</span> 重看笔顺
+        </button>
+        {/* once every character has been written there is nothing left to ask
+            for, so the word can be started again from its first character */}
+        {allDone && (
+          <button className="practice-btn" type="button" onClick={restartWord}>
+            <span aria-hidden="true">↺</span> 从头再写
           </button>
-          <button className="practice-btn" type="button" onClick={reset} disabled={!data}>
-            重写
-          </button>
-          {/* the way out belongs with the other things you do to the pad. It is
-              the only exit, so it is not repeated as 完成 once the last character
-              is written */}
+        )}
+        {!embedded && (
           <button className="practice-btn is-close" type="button" onClick={onClose}>
             关闭 <span className="practice-btn-x" aria-hidden="true">×</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 
