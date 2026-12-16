@@ -2945,11 +2945,10 @@ input {
   gap: 14px;
 }
 
-/* in the vocabulary column the pad fills the column rather than the screen:
-   there is no overlay under it, so the card is measured against both the text
-   and whatever height the browser leaves in landscape */
+/* in the vocabulary column the pad is the point: its two buttons move into the
+   corner of the header, so the square can take whatever the column has left */
 .practice.is-embedded {
-  --card: min(100%, 44vh, 380px);
+  --card: min(100%, 64vh, 440px);
   margin: 0;
   gap: 10px;
 }
@@ -3912,7 +3911,7 @@ input {
 .vocab-detail {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .vocab-detail > .vocab-back {
@@ -4041,7 +4040,7 @@ input {
 @media (min-width: 700px) {
   .vocab-panes {
     display: grid;
-    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
     gap: 0;
     align-items: stretch;
     overflow: hidden;
@@ -4056,7 +4055,7 @@ input {
 
   .vocab-detail-pane {
     overflow-y: auto;
-    padding: 14px clamp(20px, 3vw, 38px) 24px;
+    padding: 10px clamp(14px, 2vw, 28px) 16px;
     overscroll-behavior: contain;
   }
 
@@ -4424,6 +4423,7 @@ input {
 
 /* ---- the pad's own header: the word and what it means ---- */
 .practice-heading {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -4453,6 +4453,38 @@ input {
   font-size: 17px;
   line-height: 1;
   opacity: 0.8;
+}
+
+/* the same two actions, shrunk to the corner of the header */
+.practice-tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.practice-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.practice-tool:disabled {
+  opacity: 0.35;
+}
+
+.practice-tool.is-next {
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 /* the line only speaks when it has something to say, but keeps its space so
