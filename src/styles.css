@@ -3708,3 +3708,18 @@ input {
   font-variant-numeric: tabular-nums;
   color: var(--accent-2);
 }
+
+/* inside the drawer the detail is a view you step into, not a pane: the back
+   link must stay, wherever the viewport would otherwise hide it */
+.vocab-detail.is-inline {
+  position: static;
+  padding-bottom: 0;
+}
+
+.vocab-detail.is-inline .vocab-back {
+  display: inline-flex;
+}
+
+.vocab-detail.is-inline .vocab-detail-glyph {
+  font-size: 40px;
+}

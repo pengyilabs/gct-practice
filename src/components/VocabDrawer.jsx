@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
 import VocabList from './VocabList.jsx'
+import VocabDetail from './VocabDetail.jsx'
 
 // The same shelf as the 生词本 screen, but it slides in over a test so the
 // question stays where it was. Swipe it back the way it came to dismiss.
 export default function VocabDrawer({ onClose, onPractice, practiceOpen }) {
   const list = useVocab()
-  const navigate = useNavigate()
   const [shown, setShown] = useState(false)
+  const [detail, setDetail] = useState(null)
   const [drag, setDrag] = useState(0)
   const start = useRef(null)
 
@@ -82,16 +82,21 @@ export default function VocabDrawer({ onClose, onPractice, practiceOpen }) {
             <p className="vocab-drawer-empty">
               还没有生词。轻点题目里的词，就能收进来。
             </p>
+          ) : detail ? (
+            // the word opens here, over the question, so a look-up and a bit of
+            // handwriting never cost you your place in the test
+            <VocabDetail
+              key={wordKey(detail)}
+              item={detail}
+              inline
+              onPractice={onPractice}
+              onBack={() => setDetail(null)}
+            />
           ) : (
             <VocabList
               items={list}
               compact
-              onSelect={(v) => {
-                // the drawer is a shelf, not a reader: the word opens on the
-                // 生词本 page, where the meaning and the pad have room
-                onClose()
-                navigate(`/vocab?w=${encodeURIComponent(wordKey(v))}`)
-              }}
+              onSelect={(v) => setDetail(v)}
               onPractice={(v) =>
                 onPractice?.({ chars: Array.from(v.w), word: v.w, pinyin: v.py })
               }
