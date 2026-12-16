@@ -2953,6 +2953,38 @@ input {
   gap: 10px;
 }
 
+@media (min-width: 700px) {
+  /* a pad inside the column belongs to the column: the pane gives the detail
+     exactly the height it has, so the pad can claim the whole of it, and the
+     header runs edge to edge so its tools sit in the corner of the section
+     rather than in the corner of an island in the middle of it */
+  .vocab-detail-pane {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vocab-detail-pane > .vocab-detail {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .vocab-detail > .practice.is-embedded {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .practice.is-embedded .practice-top,
+  .practice.is-embedded .practice-status {
+    width: 100%;
+    max-width: none;
+  }
+
+  .practice.is-embedded .practice-track-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
 /* the carousel runs the full width so the next card can peek in, but the
    words above and below it stay in the column */
 .practice-top,

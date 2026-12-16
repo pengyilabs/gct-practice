@@ -82,6 +82,8 @@ export default function StrokePractice({
   const trackRef = useRef(null)
   const cardsRef = useRef([])
   const settleTimer = useRef(0)
+  const rootRef = useRef(null)
+  const wrapRef = useRef(null)
 
   const char = chars[index] || ''
   const total = data ? data.strokes.length : 0
@@ -95,6 +97,34 @@ export default function StrokePractice({
   })()
 
   const go = (i) => setIndex(Math.max(0, Math.min(i, chars.length - 1)))
+
+  // Inside a column the pad is not measured against the screen: it takes the
+  // lane the layout gives it, as a square as tall as that lane, and as wide as
+  // the column allows. Measuring beats guessing at vh, which is how the square
+  // ended up well short of the room around it. The lane is known only after
+  // layout, hence the observer; the caption under each character is 24px plus
+  // the track's own 6px of padding, so the square is what is left.
+  useEffect(() => {
+    if (!embedded) return undefined
+    const root = rootRef.current
+    const lane = wrapRef.current
+    if (!root || !lane || typeof ResizeObserver === 'undefined') return undefined
+    let last = 0
+    const fit = () => {
+      const room = root.clientWidth
+      const height = lane.clientHeight
+      if (!room || height < 120) return
+      const size = Math.round(Math.min(room, height - 30))
+      if (Math.abs(size - last) < 1) return
+      last = size
+      root.style.setProperty('--card', `${size}px`)
+    }
+    const ro = new ResizeObserver(fit)
+    ro.observe(lane)
+    ro.observe(root)
+    fit()
+    return () => ro.disconnect()
+  }, [embedded])
 
   // the track follows the index however you moved it: swipe, ghost card, 下一个字
   useEffect(() => {
@@ -363,7 +393,7 @@ export default function StrokePractice({
   )
 
   const pad = (
-    <div className={`practice ${embedded ? 'is-embedded' : ''}`}>
+    <div className={`practice ${embedded ? 'is-embedded' : ''}`} ref={rootRef}>
       <header className="practice-top">
         <div className="practice-heading">
           <p className="practice-word">{word}</p>
@@ -404,7 +434,7 @@ export default function StrokePractice({
         )}
       </header>
 
-      <div className="practice-track-wrap">
+      <div className="practice-track-wrap" ref={wrapRef}>
         {chars.length > 1 && (
           <button
             type="button"
