@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadProgress, fmtTime } from '../lib/storage.js'
+import { cloudConfigured } from '../lib/supabase.js'
 import { useVocab } from '../lib/vocab.js'
 import SettingsSheet from './SettingsSheet.jsx'
 import ExamIntroSheet from './ExamIntroSheet.jsx'
@@ -134,8 +135,13 @@ export default function HomeScreen({ manifest, speaking, error }) {
         </div>
       </div>
 
-      {error && <p className="hint-error">加载失败：{error}</p>}
-      {!manifest && !error && <p className="hint">正在加载练习列表…</p>}
+      {error && !manifest && <p className="hint-error">加载失败：{error}</p>}
+      {!manifest && !error && (
+        <div className="home-loading" role="status" aria-live="polite">
+          <span className="home-loading-dot" aria-hidden="true" />
+          正在加载试卷…
+        </div>
+      )}
 
       {showFeatured && (
         <button
@@ -211,7 +217,9 @@ export default function HomeScreen({ manifest, speaking, error }) {
       </div>
 
       <footer className="home-footer">
-        练习记录与成绩保存在本机浏览器（localStorage）
+        {cloudConfigured()
+          ? '练习记录与成绩同步到你的账号'
+          : '练习记录与成绩保存在本机浏览器'}
       </footer>
 
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}

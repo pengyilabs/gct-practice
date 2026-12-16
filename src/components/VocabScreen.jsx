@@ -3,6 +3,7 @@ import { useVocab, wordKey } from '../lib/vocab.js'
 import { usePractice, useWordLookup } from './WordLookup.jsx'
 import VocabList from './VocabList.jsx'
 import VocabDetail from './VocabDetail.jsx'
+import { cloudConfigured } from '../lib/supabase.js'
 
 function exportAll(list) {
   const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' })
@@ -97,7 +98,11 @@ export default function VocabScreen() {
             </div>
           </div>
 
-          <p className="vocab-note">生词保存在本机浏览器，换设备不会同步。</p>
+          <p className="vocab-note">
+            {cloudConfigured()
+              ? '生词同步到你的账号，换设备也能看到。'
+              : '生词保存在本机浏览器，换设备不会同步。'}
+          </p>
         </>
       )}
     </div>
