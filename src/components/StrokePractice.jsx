@@ -493,10 +493,6 @@ export default function StrokePractice({
                   <GhostChar char={c} />
                 </button>
               )}
-              <p className="practice-card-label">
-                <span className="practice-card-char">{c}</span>
-                {sylls && <span className="practice-card-py">{sylls[i]}</span>}
-              </p>
             </div>
           ))}
         </div>
@@ -513,16 +509,12 @@ export default function StrokePractice({
         )}
       </div>
 
+      {/* the reading of the character being written, under the square and on its
+          centre line — one caption rather than a label clipped at each edge */}
+      <p className="practice-syll">{sylls ? sylls[index] : ''}</p>
+
       <p className={`practice-status ${hint ? 'is-hint' : ''}`} aria-live="polite">
-        {failed
-          ? '笔顺数据没能载入'
-          : !data
-            ? '正在载入…'
-            : hint
-              ? PROBLEM[hint]
-              : finished
-                ? '写完了'
-                : ''}
+        {failed ? '笔顺数据没能载入' : !data ? '正在载入…' : hint ? PROBLEM[hint] : ''}
       </p>
 
       {!embedded && (
