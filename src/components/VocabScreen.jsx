@@ -100,6 +100,7 @@ export default function VocabScreen() {
                   item={active}
                   onPractice={openPractice}
                   onBack={clear}
+                  tabs
                 />
               )}
             </div>

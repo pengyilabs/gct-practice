@@ -2945,6 +2945,14 @@ input {
   gap: 14px;
 }
 
+/* in the vocabulary column the pad fills the column rather than the screen:
+   there is no overlay under it, so the card is measured against the text */
+.practice.is-embedded {
+  --card: min(100%, 380px);
+  margin: 0;
+  gap: 12px;
+}
+
 /* the carousel runs the full width so the next card can peek in, but the
    words above and below it stay in the column */
 .practice-top,
@@ -3932,6 +3940,31 @@ input {
 
 .vocab-detail > .vocab-back {
   align-self: flex-start;
+}
+
+/* one word, two ways to look at it: its page, or the pad that teaches it */
+.vocab-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.vocab-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.vocab-tab.is-active {
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 .vocab-strokes {
