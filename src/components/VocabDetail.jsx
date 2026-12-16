@@ -143,9 +143,22 @@ export function WordBody({
 }
 
 // A word that is already in 生词本, shown in the page's column or the drawer.
-export default function VocabDetail({ item, onBack, onPractice, inline = false, tabs = false }) {
+export default function VocabDetail({
+  item,
+  onBack,
+  onPractice,
+  inline = false,
+  tabs = false,
+  tab: tabProp,
+  onTab,
+}) {
   const [ask, setAsk] = useState(false)
-  const [tab, setTab] = useState('detail')
+  // the page owns the tab so it survives a move to another word: choosing 练习
+  // once means the next word opens on the pad too, rather than dropping you back
+  // into the text you just left
+  const [ownTab, setOwnTab] = useState('detail')
+  const tab = tabProp ?? ownTab
+  const setTab = onTab ?? setOwnTab
 
   // the column is wide enough for the pad, so on a touch device the page can
   // teach the strokes in place instead of covering itself with the full screen
