@@ -55,6 +55,16 @@ export default function VocabScreen() {
     return () => window.removeEventListener('keydown', onKey)
   }, [navigate])
 
+  // the panel owns the screen, so the page behind it must not also scroll: a
+  // drag that lands between the two columns would otherwise move the app shell
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [])
+
   return (
     <div className="screen vocab-screen">
       <div className="sheet-handle" aria-hidden="true" />
