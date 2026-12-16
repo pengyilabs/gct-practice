@@ -193,15 +193,14 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false, 
         <WordBody
           w={item.w}
           py={item.py}
-          pos={item.pos}
           lvl={item.lvl}
           gloss={item.gloss}
-          ctx={item.ctx}
-          onPractice={canPractice ? () => setTab('practice') : onPractice}
+          onPractice={tabs ? undefined : onPractice}
         >
           <div className="vocab-detail-foot">
             {ask ? (
               <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
+                <span className="vocab-ask">确定移除「{item.w}」？</span>
                 <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
                   取消
                 </button>
