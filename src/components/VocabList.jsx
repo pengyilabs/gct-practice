@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { removeWord, wordKey } from '../lib/vocab.js'
+import { canDraw } from '../lib/device.js'
 import { PenIcon } from './Icons.jsx'
 
 // one list, two containers: the 生词本 screen and the drawer inside a test
@@ -36,7 +37,7 @@ export default function VocabList({
               {v.source && <span className="vocab-source">{v.source}</span>}
             </button>
 
-            {onPractice && (
+            {onPractice && canDraw() && (
               <button
                 type="button"
                 className="vocab-pen"

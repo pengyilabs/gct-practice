@@ -95,7 +95,8 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     const card = cardsRef.current[index]
     if (!track || !card) return
     track.scrollTo({
-      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+      left:
+        card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2,
       behavior: 'smooth',
     })
   }, [index])
@@ -111,7 +112,7 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
       let best = Infinity
       cardsRef.current.forEach((c, i) => {
         if (!c) return
-        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
+        const d = Math.abs(c.offsetLeft - track.offsetLeft + c.offsetWidth / 2 - mid)
         if (d < best) {
           best = d
           pick = i
@@ -374,39 +375,63 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
           </button>
         </header>
 
-        <div
-          className="practice-track"
-          ref={trackRef}
-          onScroll={onTrackScroll}
-          role="group"
-          aria-label="选择要写的字"
-        >
-          {chars.map((c, i) => (
-            <div
-              key={c + i}
-              ref={(el) => {
-                cardsRef.current[i] = el
-              }}
-              className={`practice-card ${i === index ? 'is-active' : ''}`}
+        <div className="practice-track-wrap">
+          {chars.length > 1 && (
+            <button
+              type="button"
+              className="practice-nav is-prev"
+              onClick={() => go(index - 1)}
+              disabled={index === 0}
+              aria-label="上一个字"
             >
-              {i === index ? (
-                stage
-              ) : (
-                <button
-                  type="button"
-                  className="practice-card-ghost"
-                  onClick={() => go(i)}
-                  aria-label={`写第 ${i + 1} 个字「${c}」`}
-                >
-                  <GhostChar char={c} />
-                </button>
-              )}
-              <p className="practice-card-label">
-                <span className="practice-card-char">{c}</span>
-                {sylls && <span className="practice-card-py">{sylls[i]}</span>}
-              </p>
-            </div>
-          ))}
+              ‹
+            </button>
+          )}
+          <div
+            className="practice-track"
+            ref={trackRef}
+            onScroll={onTrackScroll}
+            role="group"
+            aria-label="选择要写的字"
+          >
+            {chars.map((c, i) => (
+              <div
+                key={c + i}
+                ref={(el) => {
+                  cardsRef.current[i] = el
+                }}
+                className={`practice-card ${i === index ? 'is-active' : ''}`}
+              >
+                {i === index ? (
+                  stage
+                ) : (
+                  <button
+                    type="button"
+                    className="practice-card-ghost"
+                    onClick={() => go(i)}
+                    aria-label={`写第 ${i + 1} 个字「${c}」`}
+                  >
+                    <GhostChar char={c} />
+                  </button>
+                )}
+                <p className="practice-card-label">
+                  <span className="practice-card-char">{c}</span>
+                  {sylls && <span className="practice-card-py">{sylls[i]}</span>}
+                </p>
+              </div>
+            ))}
+          </div>
+          {chars.length > 1 && (
+            <button
+              type="button"
+              className="practice-nav is-next"
+              onClick={() => go(index + 1)}
+              disabled={index === chars.length - 1}
+              aria-label="下一个字"
+            >
+              ›
+            </button>
+          )}
         </div>
 
         <p className={`practice-status ${hint ? 'is-hint' : ''}`} aria-live="polite">
