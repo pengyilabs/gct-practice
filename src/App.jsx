@@ -6,9 +6,32 @@ import SpeakingScreen from './components/SpeakingScreen.jsx'
 import VocabScreen from './components/VocabScreen.jsx'
 import { WordLookupProvider } from './components/WordLookup.jsx'
 
+// The list rarely changes, so the copy from the last visit paints immediately
+// and the fetch only refreshes it. A cold first visit is the only one that has
+// to wait, and that one shows a deliberate loading state.
+const MANIFEST_KEY = 'gct:manifest.v1'
+const SPEAKING_KEY = 'gct:speaking.v1'
+
+function cached(key) {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    /* nothing to do */
+  }
+}
+
 export default function App() {
-  const [manifest, setManifest] = useState(null)
-  const [speaking, setSpeaking] = useState(null)
+  const [manifest, setManifest] = useState(() => cached(MANIFEST_KEY))
+  const [speaking, setSpeaking] = useState(() => cached(SPEAKING_KEY))
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -17,15 +40,21 @@ export default function App() {
         if (!r.ok) throw new Error('manifest fetch failed: ' + r.status)
         return r.json()
       })
-      .then(setManifest)
+      .then((data) => {
+        setManifest(data)
+        remember(MANIFEST_KEY, data)
+      })
       .catch((e) => setError(e.message))
   }, [])
 
   useEffect(() => {
     fetch('/speaking/index.json')
       .then((r) => (r.ok ? r.json() : []))
-      .then(setSpeaking)
-      .catch(() => setSpeaking([]))
+      .then((data) => {
+        setSpeaking(data)
+        remember(SPEAKING_KEY, data)
+      })
+      .catch(() => setSpeaking((prev) => prev || []))
   }, [])
 
   return (

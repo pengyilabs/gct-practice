@@ -4,6 +4,7 @@ import SettingsSheet from './SettingsSheet.jsx'
 import PackCover from './PackCover.jsx'
 import { GearIcon } from './Icons.jsx'
 import { fmtTime, loadProgress, saveProgress } from '../lib/storage.js'
+import { cloudConfigured } from '../lib/supabase.js'
 
 function pickMime() {
   if (typeof MediaRecorder === 'undefined') return ''
@@ -445,7 +446,9 @@ export default function SpeakingScreen() {
         </nav>
 
         <footer className="sp-foot">
-          练习记录保存在本机浏览器；录音不会上传到任何服务器。
+          {cloudConfigured()
+            ? '练习记录同步到你的账号；录音不会上传到任何服务器。'
+            : '练习记录保存在本机浏览器；录音不会上传到任何服务器。'}
         </footer>
       </main>
 
