@@ -4235,3 +4235,30 @@ input {
 .word-body > .vocab-detail-foot {
   width: 100%;
 }
+
+/* a brush held at the corner of the grid, writing the stroke */
+.wp-brush {
+  fill: var(--accent);
+}
+
+.wp-stroke {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  stroke-width: 2.2;
+}
+
+@keyframes wp-draw {
+  0% {
+    stroke-dashoffset: 34;
+    opacity: 1;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
