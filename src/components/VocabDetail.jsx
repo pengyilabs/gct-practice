@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
-import { PenIcon } from './Icons.jsx'
 import { removeWord } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
 
@@ -113,8 +112,22 @@ export function WordBody({
             className="word-practice"
             onClick={() => onPractice({ chars, word: w, pinyin: py })}
           >
-            <PenIcon size={13} />
-            练习书写
+            <span className="word-practice-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect className="wp-frame" x="1.5" y="1.5" width="37" height="37" rx="9" />
+                <path className="wp-grid" d="M20 5v30M5 20h30" />
+                <path
+                  className="wp-stroke"
+                  d="M11 27 19 16 29 24"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className="word-practice-copy">
+              <span className="word-practice-label">练习书写</span>
+              <span className="word-practice-sub">跟着笔顺写这个字</span>
+            </span>
           </button>
         </div>
       )}
