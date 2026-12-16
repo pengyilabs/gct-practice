@@ -34,7 +34,6 @@ export default function VocabList({
               <span className="vocab-word">{v.w}</span>
               <span className="vocab-py">{v.py}</span>
               <span className="vocab-gloss">{v.gloss}</span>
-              {v.source && <span className="vocab-source">{v.source}</span>}
             </button>
 
             {onPractice && canDraw() && (
@@ -50,6 +49,7 @@ export default function VocabList({
 
             {asking ? (
               <span className="vocab-confirm" role="group" aria-label={`删除 ${v.w}`}>
+                <span className="vocab-ask">移除？</span>
                 <button type="button" className="vocab-keep" onClick={() => setPending(null)}>
                   取消
                 </button>
