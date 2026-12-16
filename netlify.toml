@@ -23,3 +23,22 @@
   for = "/dictionary/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# The shell names the hashed bundle, so a remembered copy pins the whole app to
+# an old build: it has to be checked every time it is opened.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Everything Vite emits is named after its contents and never changes under the
+# same name, so it can be kept for good.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
