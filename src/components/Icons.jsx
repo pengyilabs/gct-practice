@@ -128,6 +128,25 @@ export function ExitIcon({ size = 16 }) {
   )
 }
 
+export function ResetIcon({ size = 16 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2" />
+      <path d="M19.6 4.2v4.6h-4.6" />
+    </svg>
+  )
+}
+
 export function GridIcon({ size = 15 }) {
   return (
     <svg

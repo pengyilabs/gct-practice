@@ -5,8 +5,8 @@ import ControlBar from './ControlBar.jsx'
 import ScoreSummary from './ScoreSummary.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
 import PackCover from './PackCover.jsx'
-import { ChevronIcon, PlayIcon, CheckIcon, BookIcon, ExitIcon } from './Icons.jsx'
-import { loadProgress, saveProgress } from '../lib/storage.js'
+import { ChevronIcon, PlayIcon, CheckIcon, BookIcon, ExitIcon, ResetIcon } from './Icons.jsx'
+import { loadProgress, saveProgress, resetProgress } from '../lib/storage.js'
 import { loadDict } from '../lib/dict.js'
 import { useVocab } from '../lib/vocab.js'
 import { useVocabPanel } from './WordLookup.jsx'
@@ -180,7 +180,7 @@ export default function PlayerScreen() {
     const p = a.play()
     if (p && typeof p.catch === 'function') {
       p.catch((err) => {
-        if (err && err.name === 'AbortError') return
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return
         pendingPlay.current = true
         setBuffering(false)
         setAudioError('音频加载失败')
@@ -325,6 +325,17 @@ export default function PlayerScreen() {
     [pack, seekForQuestion]
   )
 
+  // resuming also parks the recording at that question, and tries to start it
+  // there. iOS may refuse to play without a tap — attemptPlay ignores that, so
+  // the play button is simply one tap away, already at the right spot.
+  const resumed = useRef(false)
+  useEffect(() => {
+    if (!pack || resumed.current || focusN <= 1) return
+    resumed.current = true
+    const q = pack.questions.find((item) => item.n === focusN)
+    if (q && q.audioStart != null) seek(q.audioStart, true)
+  }, [pack, focusN, seek])
+
   const changeRate = useCallback((r) => {
     setRate(r)
     if (audioRef.current) audioRef.current.playbackRate = r
@@ -445,6 +456,37 @@ export default function PlayerScreen() {
                             <span className="pack-menu-note">
                               {vocab.length > 0 ? `共 ${vocab.length} 个词` : '还没有生词'}
                             </span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="pack-menu-row"
+                          disabled={answeredCount === 0 && !score}
+                          onClick={() => {
+                            setMenuOpen(false)
+                            if (
+                              !window.confirm(
+                                '从第一题重新开始？已答的题目、分数和作文都会清除。'
+                              )
+                            ) {
+                              return
+                            }
+                            resetProgress(id)
+                            setAnswers({})
+                            setEssays({})
+                            setScore(null)
+                            setScoreOpen(false)
+                            setFocusN(1)
+                            savedN.current = 1
+                            audioRef.current?.pause()
+                            seek(0)
+                          }}
+                        >
+                          <ResetIcon />
+                          <span className="pack-menu-copy">
+                            <span className="pack-menu-label">重新开始</span>
+                            <span className="pack-menu-note">清除作答，从第 1 题开始</span>
                           </span>
                         </button>
                         <button
