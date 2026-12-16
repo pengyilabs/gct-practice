@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
-import { usePractice, useWordLookup } from './WordLookup.jsx'
+import { usePractice } from './WordLookup.jsx'
 import VocabList from './VocabList.jsx'
 import VocabDetail from './VocabDetail.jsx'
 import { cloudConfigured } from '../lib/supabase.js'
@@ -18,7 +18,6 @@ function exportAll(list) {
 export default function VocabScreen() {
   const list = useVocab()
   const navigate = useNavigate()
-  const openWord = useWordLookup()
   const openPractice = usePractice()
   const [params, setParams] = useSearchParams()
 
@@ -26,18 +25,9 @@ export default function VocabScreen() {
   const selected = list.find((v) => wordKey(v) === key) || null
   const active = selected || (list.length ? list[0] : null)
 
-  // the sheet still opens here: it is the only place that shows every reading
-  // of the word. The pane behind it keeps the same word, so closing the sheet
-  // lands on its detail rather than on a stale one.
-  const select = (item) => {
-    setParams({ w: wordKey(item) }, { replace: true })
-    openWord(
-      item.w,
-      [{ w: item.w, py: item.py, pos: item.pos, gloss: item.gloss, lvl: item.lvl }],
-      item.ctx,
-      item.source
-    )
-  }
+  // this page has its own detail column, so a click selects there and nothing
+  // covers the list. The sheet belongs to a passage, where there is no column.
+  const select = (item) => setParams({ w: wordKey(item) }, { replace: true })
   const clear = () => setParams({}, { replace: true })
 
   return (

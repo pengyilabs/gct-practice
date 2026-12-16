@@ -16,11 +16,10 @@ function highlight(sentence, word) {
   )
 }
 
-// One saved word, with room for what a row cannot show: the sentence it came
-// from, the stroke order, and the pad. It reads the same in the 生词本 page and
-// inside the drawer, where `inline` keeps the back link visible.
+// One saved word, in the same order as the sheet: the strokes are the reason
+// you opened it, so they come first and big, then what the word means and the
+// sentence it came from. Reads the same in the 生词本 page and in the drawer.
 export default function VocabDetail({ item, onBack, onPractice, inline = false }) {
-  const [tab, setTab] = useState('meaning')
   const [replays, setReplays] = useState({})
   const [ask, setAsk] = useState(false)
 
@@ -39,57 +38,17 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
     })
 
   return (
-    <div className={`vocab-detail ${inline ? 'is-inline' : ''}`}>
+    <div
+      className={`vocab-detail ${inline ? 'is-inline' : ''} ${
+        showStrokes ? 'has-strokes' : ''
+      }`}
+    >
       <button type="button" className="vocab-back" onClick={onBack}>
         ‹ 全部生词
       </button>
 
-      <div className="vocab-detail-head">
-        <span className="vocab-detail-glyph" aria-hidden="true">
-          {item.w}
-        </span>
-        <div className="vocab-detail-meta">
-          <p className="vocab-detail-py">{item.py}</p>
-          <div className="word-badges">
-            {posLabel(item.pos) && <span className="word-badge">{posLabel(item.pos)}</span>}
-            {item.lvl > 0 && (
-              <span className="word-badge word-badge-lvl">{levelLabel(item.lvl)}</span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="seg-tabs" role="tablist" aria-label="查看">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'meaning'}
-          className={`seg-tab ${tab === 'meaning' ? 'is-active' : ''}`}
-          onClick={() => setTab('meaning')}
-        >
-          意思
-        </button>
-        {showStrokes && (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'write'}
-            className={`seg-tab ${tab === 'write' ? 'is-active' : ''}`}
-            onClick={() => setTab('write')}
-          >
-            笔顺
-          </button>
-        )}
-      </div>
-
-      {tab === 'meaning' ? (
-        <div className="vocab-pane">
-          <p className="vocab-detail-gloss">{item.gloss}</p>
-          {item.ctx && <p className="word-ctx">{highlight(item.ctx, item.w)}</p>}
-          {item.source && <p className="word-source">{item.source}</p>}
-        </div>
-      ) : (
-        <div className="vocab-pane">
+      {showStrokes && (
+        <div className="vocab-strokes">
           <div className="word-strokes-row">
             {chars.map((c, i) => (
               <button
@@ -118,6 +77,25 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
           </div>
         </div>
       )}
+
+      <div className="vocab-detail-head">
+        <span className="vocab-detail-glyph" aria-hidden="true">
+          {item.w}
+        </span>
+        <div className="vocab-detail-meta">
+          <p className="vocab-detail-py">{item.py}</p>
+          <div className="word-badges">
+            {posLabel(item.pos) && <span className="word-badge">{posLabel(item.pos)}</span>}
+            {item.lvl > 0 && (
+              <span className="word-badge word-badge-lvl">{levelLabel(item.lvl)}</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <p className="vocab-detail-gloss">{item.gloss}</p>
+      {item.ctx && <p className="word-ctx">{highlight(item.ctx, item.w)}</p>}
+      {item.source && <p className="word-source">{item.source}</p>}
 
       <div className="vocab-detail-foot">
         {ask ? (
