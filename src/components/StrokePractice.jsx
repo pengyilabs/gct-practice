@@ -360,7 +360,7 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
       aria-label={`练习书写 ${word}`}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="practice" onPointerDown={onPanelDown} onPointerUp={onPanelUp}>
+      <div className="practice">
         <header className="practice-top">
           <div>
             <p className="practice-word">{word}</p>
