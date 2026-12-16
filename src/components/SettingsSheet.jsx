@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { loadSettings, saveSettings } from '../lib/settings.js'
+import { cloudConfigured, getClient } from '../lib/supabase.js'
 
 function Switch({ on, label, onClick }) {
   return (
@@ -82,7 +83,27 @@ export default function SettingsSheet({ onClose }) {
           />
         </div>
 
-        <p className="settings-note">设置保存在本机，对所有练习卷生效。</p>
+        {cloudConfigured() && (
+          <div className="settings-row">
+            <div className="settings-copy">
+              <p className="settings-name">账号</p>
+              <p className="settings-desc">练习记录和生词本会同步到这个账号</p>
+            </div>
+            <button
+              type="button"
+              className="settings-signout"
+              onClick={() => getClient()?.auth.signOut()}
+            >
+              退出登录
+            </button>
+          </div>
+        )}
+
+        <p className="settings-note">
+          {cloudConfigured()
+            ? '设置保存在本机，并同步到你的账号。'
+            : '设置保存在本机，对所有练习卷生效。'}
+        </p>
       </div>
     </div>
   )

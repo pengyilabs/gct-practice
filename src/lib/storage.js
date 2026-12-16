@@ -1,3 +1,5 @@
+import { mirrorProgress } from './cloud.js'
+
 const PREFIX = 'gct:progress:'
 
 export function loadProgress(packId) {
@@ -10,11 +12,37 @@ export function loadProgress(packId) {
 }
 
 export function saveProgress(packId, data) {
+  // the timestamp is what lets a copy from another device lose or win honestly
+  const row = { ...data, at: Date.now() }
   try {
-    localStorage.setItem(PREFIX + packId, JSON.stringify(data))
+    localStorage.setItem(PREFIX + packId, JSON.stringify(row))
   } catch {
     /* storage full or unavailable — practice still works in-memory */
   }
+  mirrorProgress(packId, row)
+}
+
+// used when merging the cloud copy down: writing a row that just came from the
+// cloud must not be sent straight back up
+export function setProgressLocal(packId, data) {
+  try {
+    localStorage.setItem(PREFIX + packId, JSON.stringify(data))
+  } catch {
+    /* nothing to do */
+  }
+}
+
+export function localPackIds() {
+  const ids = []
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i)
+      if (key && key.startsWith(PREFIX)) ids.push(key.slice(PREFIX.length))
+    }
+  } catch {
+    /* nothing to do */
+  }
+  return ids
 }
 
 export function fmtTime(sec) {

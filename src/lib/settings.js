@@ -1,3 +1,5 @@
+import { mirrorSettings } from './cloud.js'
+
 const KEY = 'gct.settings'
 
 const DEFAULTS = { pinyin: false, english: false, fontSize: 'large' }
@@ -17,12 +19,23 @@ export function applyFontSize(value) {
 }
 
 export function saveSettings(patch) {
-  const next = { ...loadSettings(), ...patch }
+  const next = { ...loadSettings(), ...patch, at: Date.now() }
   try {
     localStorage.setItem(KEY, JSON.stringify(next))
   } catch {
     // storage unavailable (private mode): keep the in-memory value only
   }
   if (patch.fontSize) applyFontSize(next.fontSize)
+  mirrorSettings(next)
   return next
+}
+
+// a copy that came down from the cloud: store and apply, don't echo
+export function setSettingsLocal(value) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(value))
+  } catch {
+    /* nothing to do */
+  }
+  applyFontSize(value.fontSize)
 }
