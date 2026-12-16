@@ -4052,3 +4052,29 @@ input {
   font-size: calc(var(--fs-body) + 1px);
   color: var(--text);
 }
+
+/* one body, three homes: passage sheet, drawer, 生词本 column */
+.word-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-body .word-strokes {
+  margin: 0;
+}
+
+.word-stroke-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.word-body .word-pinyin {
+  font-size: calc(var(--fs-body) + 1px);
+  color: var(--text);
+}
+
+.word-body .word-actions {
+  margin-top: 4px;
+}

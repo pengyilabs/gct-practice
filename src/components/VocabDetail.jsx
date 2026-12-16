@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
 import { PenIcon } from './Icons.jsx'
 import { removeWord } from '../lib/vocab.js'
@@ -16,16 +16,32 @@ function highlight(sentence, word) {
   )
 }
 
-// One saved word, in the same order as the sheet: the strokes are the reason
-// you opened it, so they come first and big, then what the word means and the
-// sentence it came from. Reads the same in the 生词本 page and in the drawer.
-export default function VocabDetail({ item, onBack, onPractice, inline = false }) {
+// The one word view. A passage, the drawer inside a test and the 生词本 page all
+// render this, so the order never drifts between them: level, strokes, reading,
+// meaning, example, then whatever action the place provides.
+export function WordBody({
+  w,
+  py,
+  pos,
+  lvl,
+  gloss,
+  ctx,
+  entries = [],
+  pick = 0,
+  onPick,
+  onPractice,
+  children,
+}) {
   const [replays, setReplays] = useState({})
-  const [ask, setAsk] = useState(false)
 
-  const chars = useMemo(() => Array.from(item.w || ''), [item.w])
+  const chars = useMemo(() => Array.from(w || ''), [w])
   const showStrokes = chars.length > 0 && chars.length <= 4
   const boxSize = chars.length <= 2 ? 96 : chars.length === 3 ? 80 : 70
+
+  // a different word means different characters: start the drawings fresh
+  useEffect(() => {
+    setReplays({})
+  }, [w])
 
   const bump = (i) => setReplays((r) => ({ ...r, [i]: (r[i] || 0) + 1 }))
   const replayAll = () =>
@@ -37,18 +53,21 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
       return next
     })
 
+  const posText = posLabel(pos)
+  const levelText = lvl > 0 ? levelLabel(lvl) : ''
+
   return (
-    <div
-      className={`vocab-detail ${inline ? 'is-inline' : ''} ${
-        showStrokes ? 'has-strokes' : ''
-      }`}
-    >
-      <button type="button" className="vocab-back" onClick={onBack}>
-        ‹ 全部生词
-      </button>
+    <div className="word-body">
+      {(levelText || posText) && (
+        <p className="word-topline">
+          {levelText}
+          {levelText && posText ? ' · ' : ''}
+          {posText}
+        </p>
+      )}
 
       {showStrokes && (
-        <div className="vocab-strokes">
+        <div className="word-strokes">
           <div className="word-strokes-row">
             {chars.map((c, i) => (
               <button
@@ -62,58 +81,93 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
               </button>
             ))}
           </div>
-          <div className="vocab-stroke-tools">
+          <div className="word-stroke-tools">
             <button type="button" className="word-replay" onClick={replayAll}>
               ↻ 全部重看
             </button>
-            <button
-              type="button"
-              className="vocab-write"
-              onClick={() => onPractice?.({ chars, word: item.w, pinyin: item.py })}
-            >
-              <PenIcon size={14} />
-              练习书写
-            </button>
+            {onPractice && (
+              <button
+                type="button"
+                className="vocab-write"
+                onClick={() => onPractice({ chars, word: w, pinyin: py })}
+              >
+                <PenIcon size={14} />
+                练习书写
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      {(item.lvl > 0 || posLabel(item.pos)) && (
-        <p className="word-topline">
-          {item.lvl > 0 ? levelLabel(item.lvl) : ''}
-          {item.lvl > 0 && posLabel(item.pos) ? ' · ' : ''}
-          {posLabel(item.pos)}
-        </p>
+      <p className="word-pinyin">{py}</p>
+
+      {entries.length > 1 && (
+        <div className="word-readings" role="tablist" aria-label="读音">
+          {entries.map((e, i) => (
+            <button
+              key={e.py + i}
+              role="tab"
+              aria-selected={i === pick}
+              className={`word-reading ${i === pick ? 'is-active' : ''}`}
+              onClick={() => onPick?.(i)}
+            >
+              {e.py}
+            </button>
+          ))}
+        </div>
       )}
 
-      <p className="vocab-detail-py">{item.py}</p>
+      {gloss && <p className="word-gloss">{gloss}</p>}
+      {ctx && <p className="word-ctx">{highlight(ctx, w)}</p>}
 
-      <p className="vocab-detail-gloss">{item.gloss}</p>
-      {item.ctx && <p className="word-ctx">{highlight(item.ctx, item.w)}</p>}
+      {children}
+    </div>
+  )
+}
 
-      <div className="vocab-detail-foot">
-        {ask ? (
-          <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
-            <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
-              取消
+// A word that is already in 生词本, shown in the page's column or the drawer.
+export default function VocabDetail({ item, onBack, onPractice, inline = false }) {
+  const [ask, setAsk] = useState(false)
+
+  return (
+    <div className={`vocab-detail ${inline ? 'is-inline' : ''}`}>
+      <button type="button" className="vocab-back" onClick={onBack}>
+        ‹ 全部生词
+      </button>
+
+      <WordBody
+        w={item.w}
+        py={item.py}
+        pos={item.pos}
+        lvl={item.lvl}
+        gloss={item.gloss}
+        ctx={item.ctx}
+        onPractice={onPractice}
+      >
+        <div className="vocab-detail-foot">
+          {ask ? (
+            <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
+              <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
+                取消
+              </button>
+              <button
+                type="button"
+                className="vocab-drop"
+                onClick={() => {
+                  removeWord(item)
+                  onBack?.()
+                }}
+              >
+                确认删除
+              </button>
+            </span>
+          ) : (
+            <button type="button" className="vocab-detail-del" onClick={() => setAsk(true)}>
+              从生词本移除
             </button>
-            <button
-              type="button"
-              className="vocab-drop"
-              onClick={() => {
-                removeWord(item)
-                onBack?.()
-              }}
-            >
-              确认删除
-            </button>
-          </span>
-        ) : (
-          <button type="button" className="vocab-detail-del" onClick={() => setAsk(true)}>
-            从生词本移除
-          </button>
-        )}
-      </div>
+          )}
+        </div>
+      </WordBody>
     </div>
   )
 }
