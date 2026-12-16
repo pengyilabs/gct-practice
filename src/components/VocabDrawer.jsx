@@ -98,7 +98,12 @@ export default function VocabDrawer({ onClose, onPractice, practiceOpen }) {
               compact
               onSelect={(v) => setDetail(v)}
               onPractice={(v) =>
-                onPractice?.({ chars: Array.from(v.w), word: v.w, pinyin: v.py })
+                onPractice?.({
+                  chars: Array.from(v.w),
+                  word: v.w,
+                  pinyin: v.py,
+                  gloss: v.gloss,
+                })
               }
             />
           )}

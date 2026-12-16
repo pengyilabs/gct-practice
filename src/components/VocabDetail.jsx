@@ -111,7 +111,7 @@ export function WordBody({
           <button
             type="button"
             className="word-practice"
-            onClick={() => onPractice({ chars, word: w, pinyin: py })}
+            onClick={() => onPractice({ chars, word: w, pinyin: py, gloss })}
           >
             <span className="word-practice-mark" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none">

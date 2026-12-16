@@ -54,7 +54,7 @@ function GhostChar({ char }) {
   )
 }
 
-export default function StrokePractice({ chars, word, pinyin, onClose }) {
+export default function StrokePractice({ chars, word, pinyin, gloss = '', onClose }) {
   const [index, setIndex] = useState(0)
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
@@ -363,15 +363,13 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
     >
       <div className="practice">
         <header className="practice-top">
-          <div>
+          <div className="practice-heading">
             <p className="practice-word">{word}</p>
-            <p className="practice-meta">
-              {pinyin}
-              {chars.length > 1 ? ` · 第 ${index + 1} 个字` : ''}
-            </p>
+            {pinyin && <p className="practice-meta">{pinyin}</p>}
+            {gloss && <p className="practice-gloss">{gloss}</p>}
           </div>
-          <button className="settings-close" onClick={onClose} aria-label="关闭">
-            ×
+          <button type="button" className="practice-close" onClick={onClose}>
+            关闭 <span aria-hidden="true">×</span>
           </button>
         </header>
 
@@ -443,7 +441,7 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
                 ? PROBLEM[hint]
                 : finished
                   ? '写完了'
-                  : `第 ${done + 1} 笔，共 ${total} 笔`}
+                  : ''}
         </p>
 
         <div className="practice-actions">
