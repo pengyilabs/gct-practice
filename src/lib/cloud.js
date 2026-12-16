@@ -65,6 +65,18 @@ export async function pushSettings(data) {
   return !error
 }
 
+export async function deleteProgress(packId) {
+  const c = await ready()
+  if (!c) return false
+  const { error } = await c.from('progress').delete().eq('pack_id', packId)
+  return !error
+}
+
+// a queued write for a paper that was just reset would bring it back
+export function forgetPendingProgress(packId) {
+  pendingProgress.delete(packId)
+}
+
 export async function fetchCloud() {
   const c = await ready()
   if (!c) return null

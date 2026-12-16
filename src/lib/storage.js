@@ -1,4 +1,4 @@
-import { mirrorProgress } from './cloud.js'
+import { mirrorProgress, deleteProgress, forgetPendingProgress } from './cloud.js'
 
 const PREFIX = 'gct:progress:'
 
@@ -20,6 +20,18 @@ export function saveProgress(packId, data) {
     /* storage full or unavailable — practice still works in-memory */
   }
   mirrorProgress(packId, row)
+}
+
+// starting a paper over has to reach the account too, or the next merge would
+// hand the old answers straight back
+export function resetProgress(packId) {
+  forgetPendingProgress(packId)
+  try {
+    localStorage.removeItem(PREFIX + packId)
+  } catch {
+    /* nothing to do */
+  }
+  deleteProgress(packId)
 }
 
 // used when merging the cloud copy down: writing a row that just came from the
