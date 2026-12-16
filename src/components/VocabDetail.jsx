@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
+import StrokePractice from './StrokePractice.jsx'
 import { removeWord } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
 import { canDraw } from '../lib/device.js'
@@ -142,8 +143,14 @@ export function WordBody({
 }
 
 // A word that is already in 生词本, shown in the page's column or the drawer.
-export default function VocabDetail({ item, onBack, onPractice, inline = false }) {
+export default function VocabDetail({ item, onBack, onPractice, inline = false, tabs = false }) {
   const [ask, setAsk] = useState(false)
+  const [tab, setTab] = useState('detail')
+
+  // the column is wide enough for the pad, so on a touch device the page can
+  // teach the strokes in place instead of covering itself with the full screen
+  const chars = useMemo(() => Array.from(item.w || ''), [item.w])
+  const canPractice = tabs && chars.length > 0 && chars.length <= 4 && canDraw()
 
   return (
     <div className={`vocab-detail ${inline ? 'is-inline' : ''}`}>
@@ -151,39 +158,72 @@ export default function VocabDetail({ item, onBack, onPractice, inline = false }
         ‹ 全部生词
       </button>
 
-      <WordBody
-        w={item.w}
-        py={item.py}
-        pos={item.pos}
-        lvl={item.lvl}
-        gloss={item.gloss}
-        ctx={item.ctx}
-        onPractice={onPractice}
-      >
-        <div className="vocab-detail-foot">
-          {ask ? (
-            <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
-              <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
-                取消
-              </button>
-              <button
-                type="button"
-                className="vocab-drop"
-                onClick={() => {
-                  removeWord(item)
-                  onBack?.()
-                }}
-              >
-                确认删除
-              </button>
-            </span>
-          ) : (
-            <button type="button" className="vocab-detail-del" onClick={() => setAsk(true)}>
-              从生词本移除
-            </button>
-          )}
+      {canPractice && (
+        <div className="vocab-tabs" role="tablist" aria-label={`${item.w} 的查看方式`}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'detail'}
+            className={`vocab-tab ${tab === 'detail' ? 'is-active' : ''}`}
+            onClick={() => setTab('detail')}
+          >
+            详情
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'practice'}
+            className={`vocab-tab ${tab === 'practice' ? 'is-active' : ''}`}
+            onClick={() => setTab('practice')}
+          >
+            练习
+          </button>
         </div>
-      </WordBody>
+      )}
+
+      {canPractice && tab === 'practice' ? (
+        <StrokePractice
+          embedded
+          chars={chars}
+          word={item.w}
+          pinyin={item.py}
+          gloss={item.gloss}
+        />
+      ) : (
+        <WordBody
+          w={item.w}
+          py={item.py}
+          pos={item.pos}
+          lvl={item.lvl}
+          gloss={item.gloss}
+          ctx={item.ctx}
+          onPractice={canPractice ? () => setTab('practice') : onPractice}
+        >
+          <div className="vocab-detail-foot">
+            {ask ? (
+              <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
+                <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="vocab-drop"
+                  onClick={() => {
+                    removeWord(item)
+                    onBack?.()
+                  }}
+                >
+                  确认删除
+                </button>
+              </span>
+            ) : (
+              <button type="button" className="vocab-detail-del" onClick={() => setAsk(true)}>
+                从生词本移除
+              </button>
+            )}
+          </div>
+        </WordBody>
+      )}
     </div>
   )
 }
