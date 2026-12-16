@@ -37,10 +37,31 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
   const flashTimer = useRef(0)
   const hintTimer = useRef(0)
   const lastPen = useRef(0)
+  const swipe = useRef(null)
 
   const char = chars[index] || ''
   const total = data ? data.strokes.length : 0
   const finished = total > 0 && done >= total
+
+  const go = (i) => setIndex(Math.max(0, Math.min(i, chars.length - 1)))
+
+  // the pad owns every pointer that starts on it, because that is a stroke.
+  // Everything around it is free, so a horizontal drag there pages the word
+  const onPanelDown = (e) => {
+    if (e.target.closest?.('.practice-stage')) return
+    if (e.target.closest?.('button')) return
+    swipe.current = { x: e.clientX, y: e.clientY }
+  }
+
+  const onPanelUp = (e) => {
+    const start = swipe.current
+    swipe.current = null
+    if (!start) return
+    const dx = e.clientX - start.x
+    const dy = e.clientY - start.y
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.3) return
+    go(dx < 0 ? index + 1 : index - 1)
+  }
 
   useEffect(() => {
     let alive = true
@@ -223,7 +244,7 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
       aria-label={`练习书写 ${word}`}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="practice">
+      <div className="practice" onPointerDown={onPanelDown} onPointerUp={onPanelUp}>
         <header className="practice-top">
           <div>
             <p className="practice-word">{word}</p>
@@ -238,14 +259,18 @@ export default function StrokePractice({ chars, word, pinyin, onClose }) {
         </header>
 
         {chars.length > 1 && (
-          <div className="practice-chars">
+          <div className="practice-chars" role="tablist" aria-label="选择要写的字">
             {chars.map((c, i) => (
               <button
                 key={c + i}
                 type="button"
-                className={`practice-char ${i === index ? 'is-active' : ''}`}
-                aria-pressed={i === index}
-                onClick={() => setIndex(i)}
+                role="tab"
+                aria-selected={i === index}
+                className={`practice-char ${i === index ? 'is-active' : ''} ${
+                  i < index ? 'is-done' : ''
+                }`}
+                onClick={() => go(i)}
+                aria-label={`写第 ${i + 1} 个字「${c}」`}
               >
                 {c}
               </button>
