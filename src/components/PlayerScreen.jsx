@@ -60,6 +60,9 @@ export default function PlayerScreen() {
           setAnswers(prog.answers || {})
           setEssays(prog.essays || {})
           setScore(prog.score || null)
+          // where you stopped is part of the record: another device, or this
+          // one tomorrow, lands on the same question instead of the first
+          setFocusN(Math.min(Math.max(1, prog.n || 1), p.questions.length))
         }
       })
       .catch((e) => alive && setError(e.message))
@@ -101,9 +104,10 @@ export default function PlayerScreen() {
         answers: nextAnswers,
         score: nextScore,
         essays: nextEssays ?? essays,
+        n: focusN,
       })
     },
-    [id, essays]
+    [id, essays, focusN]
   )
 
   const selectAnswer = useCallback(
@@ -135,11 +139,20 @@ export default function PlayerScreen() {
 
   useEffect(() => flushEssay, [flushEssay])
 
+  // moving between questions is worth keeping too: it is what "continue where
+  // I left off" means when the same paper is opened somewhere else
+  const savedN = useRef(0)
+  useEffect(() => {
+    if (!pack || savedN.current === focusN) return
+    savedN.current = focusN
+    saveProgress(id, { answers, score, essays, n: focusN })
+  }, [pack, id, answers, score, essays, focusN])
+
   const changeEssay = useCallback(
     (n, text) => {
       setEssays((prev) => {
         const next = { ...prev, [n]: text }
-        pendingEssay.current = { answers, score, essays: next }
+        pendingEssay.current = { answers, score, essays: next, n: focusN }
         if (!essayTimer.current) {
           essayTimer.current = setTimeout(() => {
             essayTimer.current = null
@@ -149,7 +162,7 @@ export default function PlayerScreen() {
         return next
       })
     },
-    [answers, score, flushEssay]
+    [answers, score, flushEssay, focusN]
   )
 
   // ---- question = track helpers ---------------------------------------
