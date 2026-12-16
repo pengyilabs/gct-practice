@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab, wordKey } from '../lib/vocab.js'
 import { usePractice } from './WordLookup.jsx'
@@ -35,6 +35,7 @@ export default function VocabScreen() {
   const navigate = useNavigate()
   const openPractice = usePractice()
   const [params, setParams] = useSearchParams()
+  const [tab, setTab] = useState('detail')
 
   const key = params.get('w') || ''
   const selected = list.find((v) => wordKey(v) === key) || null
@@ -103,6 +104,8 @@ export default function VocabScreen() {
                 onPractice={openPractice}
                 onBack={clear}
                 tabs
+                tab={tab}
+                onTab={setTab}
               />
             )}
           </div>
