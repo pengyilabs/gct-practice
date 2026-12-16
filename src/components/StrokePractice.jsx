@@ -370,6 +370,38 @@ export default function StrokePractice({
           {pinyin && <p className="practice-meta">{pinyin}</p>}
           {gloss && <p className="practice-gloss">{gloss}</p>}
         </div>
+        {/* a panel of the page has no room for a row of buttons under the pad:
+            the two it needs sit in the corner and leave the square the height */}
+        {embedded && (
+          <div className="practice-tools">
+            {finished && index < chars.length - 1 && (
+              <button
+                className="practice-tool is-next"
+                type="button"
+                onClick={() => setIndex(index + 1)}
+              >
+                下一个字
+              </button>
+            )}
+            <button
+              className="practice-tool"
+              type="button"
+              onClick={replayHint}
+              disabled={!data}
+              aria-label="重看笔顺"
+            >
+              ↻
+            </button>
+            <button
+              className="practice-tool"
+              type="button"
+              onClick={reset}
+              disabled={!data}
+            >
+              重写
+            </button>
+          </div>
+        )}
       </header>
 
       <div className="practice-track-wrap">
@@ -443,39 +475,39 @@ export default function StrokePractice({
                 : ''}
       </p>
 
-      <div className="practice-actions">
-        {/* one tap replays the whole character. It also nudges itself after a
-            rejected stroke, which is the moment you most want to look again */}
-        <button
-          key={`replay-${miss}`}
-          className={`practice-btn is-replay ${miss ? 'is-nudge' : ''}`}
-          type="button"
-          onClick={replayHint}
-          disabled={!data}
-        >
-          <span aria-hidden="true">↻</span> 重看笔顺
-        </button>
-        <button className="practice-btn" type="button" onClick={reset} disabled={!data}>
-          重写
-        </button>
-        {finished && index < chars.length - 1 && (
+      {!embedded && (
+        <div className="practice-actions">
+          {/* one tap replays the whole character. It also nudges itself after a
+              rejected stroke, which is the moment you most want to look again */}
           <button
-            className="practice-btn is-primary"
+            key={`replay-${miss}`}
+            className={`practice-btn is-replay ${miss ? 'is-nudge' : ''}`}
             type="button"
-            onClick={() => setIndex(index + 1)}
+            onClick={replayHint}
+            disabled={!data}
           >
-            下一个字
+            <span aria-hidden="true">↻</span> 重看笔顺
           </button>
-        )}
-        {/* the way out belongs with the other things you do to the pad: in the
-            header it sat in no particular place. It is the only exit, so it is
-            not repeated as 完成 once the last character is written */}
-        {!embedded && (
+          <button className="practice-btn" type="button" onClick={reset} disabled={!data}>
+            重写
+          </button>
+          {finished && index < chars.length - 1 && (
+            <button
+              className="practice-btn is-primary"
+              type="button"
+              onClick={() => setIndex(index + 1)}
+            >
+              下一个字
+            </button>
+          )}
+          {/* the way out belongs with the other things you do to the pad. It is
+              the only exit, so it is not repeated as 完成 once the last character
+              is written */}
           <button className="practice-btn is-close" type="button" onClick={onClose}>
             关闭 <span className="practice-btn-x" aria-hidden="true">×</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 
