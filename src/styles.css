@@ -4409,11 +4409,22 @@ input {
   line-height: 1.4;
 }
 
-/* leaving is not the task, so it is the quietest pill in the row of actions */
+/* leaving is not the task, but the way out has to be found without reading the
+   row: it is the one pill with warmth, and it carries the × the vocabulary
+   panel closes with */
 .practice-btn.is-close {
-  color: var(--muted);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ecab8e;
+  background: rgba(217, 119, 87, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 87, 0.38);
+}
+
+.practice-btn.is-close .practice-btn-x {
+  font-size: 17px;
+  line-height: 1;
+  opacity: 0.8;
 }
 
 /* the line only speaks when it has something to say, but keeps its space so

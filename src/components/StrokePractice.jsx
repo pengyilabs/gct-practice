@@ -474,7 +474,7 @@ export default function StrokePractice({ chars, word, pinyin, gloss = '', onClos
               header it sat in no particular place. It is the only exit, so it is
               not repeated as 完成 once the last character is written */}
           <button className="practice-btn is-close" type="button" onClick={onClose}>
-            关闭
+            关闭 <span className="practice-btn-x" aria-hidden="true">×</span>
           </button>
         </div>
       </div>
