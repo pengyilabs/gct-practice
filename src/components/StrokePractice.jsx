@@ -99,11 +99,11 @@ export default function StrokePractice({
   const go = (i) => setIndex(Math.max(0, Math.min(i, chars.length - 1)))
 
   // Inside a column the pad is not measured against the screen: it takes the
-  // lane the layout gives it, as a square as tall as that lane, and as wide as
-  // the column allows. Measuring beats guessing at vh, which is how the square
-  // ended up well short of the room around it. The lane is known only after
-  // layout, hence the observer; the caption under each character is 24px plus
-  // the track's own 6px of padding, so the square is what is left.
+  // lane the layout gives it, as tall as that lane, and a little narrower than
+  // the column so the next character shows at the edge — a carousel nobody can
+  // see the ends of is a single character with a hidden feature. The lane is
+  // known only after layout, hence the observer; the caption under each
+  // character is 24px plus the track's own 6px of padding.
   useEffect(() => {
     if (!embedded) return undefined
     const root = rootRef.current
@@ -111,11 +111,11 @@ export default function StrokePractice({
     if (!root || !lane || typeof ResizeObserver === 'undefined') return undefined
     let last = 0
     const fit = () => {
-      const room = root.clientWidth
+      const room = root.clientWidth * 0.8
       const height = lane.clientHeight
       if (!room || height < 120) return
       const size = Math.round(Math.min(room, height - 30))
-      if (Math.abs(size - last) < 1) return
+      if (size < 140 || Math.abs(size - last) < 1) return
       last = size
       root.style.setProperty('--card', `${size}px`)
     }
