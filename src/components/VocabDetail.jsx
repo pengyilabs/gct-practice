@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import StrokeOrder from './StrokeOrder.jsx'
 import { removeWord } from '../lib/vocab.js'
 import { levelLabel, posLabel } from '../lib/dict.js'
+import { canDraw } from '../lib/device.js'
 
 function highlight(sentence, word) {
   const i = sentence.indexOf(word)
@@ -105,7 +106,7 @@ export function WordBody({
       {gloss && <p className="word-gloss">{gloss}</p>}
       {ctx && <p className="word-ctx">{highlight(ctx, w)}</p>}
 
-      {onPractice && showStrokes && (
+      {onPractice && showStrokes && canDraw() && (
         <div className="word-tools">
           <button
             type="button"
