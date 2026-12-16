@@ -47,8 +47,17 @@ export function setVocabLocal(list) {
   return list
 }
 
-export function subscribeVocab(fn) {
-  listeners.add(fn)
+// a different account on this browser starts with its own list, not this one's
+export function clearVocabLocal() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* nothing to do */
+  }
+  announce()
+}
+
+export function subscribeVocab(fn) {  listeners.add(fn)
   return () => listeners.delete(fn)
 }
 
