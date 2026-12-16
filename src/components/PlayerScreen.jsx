@@ -375,9 +375,7 @@ export default function PlayerScreen() {
     <div className="screen player-screen">
       <div className="player-main">
         <div className="q-focus">
-          {focusSection && (
-            <header className="article-head">
-              <div className="article-nav">
+          <div className="article-nav">
                 <div className={`pack-menu-wrap ${menuOpen ? 'is-open' : ''}`}>
                   <button
                     type="button"
@@ -472,7 +470,24 @@ export default function PlayerScreen() {
                     </>
                   )}
                 </div>
+
+                <button
+                  type="button"
+                  className="np vocab-jump"
+                  onClick={openVocab}
+                  aria-label={
+                    vocab.length ? `打开生词本，共 ${vocab.length} 个词` : '打开生词本'
+                  }
+                >
+                  <BookIcon size={15} />
+                  {vocab.length > 0 && (
+                    <span className="vocab-jump-count">{vocab.length}</span>
+                  )}
+                </button>
               </div>
+
+          {focusSection && (
+            <header className="article-head">
               <h2 className="article-title">
                 <span className="article-kicker">{kicker}</span>
                 <span className="article-sep" aria-hidden="true">

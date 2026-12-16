@@ -3670,3 +3670,41 @@ input {
     opacity: 0;
   }
 }
+
+/* ---- the pill row floats: the only way out of a test should not scroll away
+   with the question ---- */
+.article-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  /* cancel the scroller's top padding and the column gap, so the bar can sit
+     flush against the edge while keeping its own breathing room */
+  margin: -14px 0 -12px;
+  padding: 12px 0 10px;
+  background: linear-gradient(
+    rgba(12, 11, 10, 0.94),
+    rgba(12, 11, 10, 0.82) 62%,
+    rgba(12, 11, 10, 0)
+  );
+}
+
+/* the 生词本 used to be two taps away inside the menu */
+.vocab-jump {
+  flex: 0 0 auto;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+
+.vocab-jump:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vocab-jump-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-2);
+}
