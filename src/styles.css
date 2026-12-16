@@ -2948,7 +2948,7 @@ input {
 /* in the vocabulary column the pad is the point: its two buttons move into the
    corner of the header, so the square can take whatever the column has left */
 .practice.is-embedded {
-  --card: min(100%, 64vh, 440px);
+  --card: min(80%, 64vh, 460px);
   margin: 0;
   gap: 10px;
 }
@@ -2958,11 +2958,6 @@ input {
      exactly the height it has, so the pad can claim the whole of it, and the
      header runs edge to edge so its tools sit in the corner of the section
      rather than in the corner of an island in the middle of it */
-  .vocab-detail-pane {
-    display: flex;
-    flex-direction: column;
-  }
-
   .vocab-detail-pane > .vocab-detail {
     flex: 1;
     min-height: 0;
@@ -3619,7 +3614,8 @@ input {
   }
 
   .vocab-detail-pane {
-    display: block;
+    display: flex;
+    flex-direction: column;
   }
 
   .vocab-detail {
