@@ -334,11 +334,6 @@ export default function StrokePractice({
     setLive(null)
   }
 
-  const replayHint = () => {
-    setHintOn(true)
-    setRun((r) => r + 1)
-  }
-
   // clear this character only: the one you have just written is the one you may
   // want to write again, and the others stay as you left them
   const reset = () => {
@@ -347,6 +342,18 @@ export default function StrokePractice({
     setComplete((c) => ({ ...c, [index]: false }))
     setFlash(0)
     setLive(null)
+    setHintOn(true)
+    setRun((r) => r + 1)
+  }
+
+  const replayHint = () => {
+    // over a finished character the demonstration would be drawn in the same
+    // colour on top of the same lines, so it would look like nothing happened:
+    // clear the square first, then play the order into it
+    if (finished) {
+      reset()
+      return
+    }
     setHintOn(true)
     setRun((r) => r + 1)
   }
