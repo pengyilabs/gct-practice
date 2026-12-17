@@ -3100,10 +3100,35 @@ input {
   backdrop-filter: blur(10px);
 }
 
-.practice-again.is-next {
-  color: var(--accent-ink);
-  background: var(--accent);
-  box-shadow: none;
+/* the character is finished: its reading lands where you are looking, and is
+   replaced by 再写一次 once it has been read */
+.practice-said {
+  margin: 0;
+  padding: 10px 22px 12px;
+  border-radius: 999px;
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f6f1e7;
+  background: rgba(28, 24, 20, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.24);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: practice-said-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.24) both;
+}
+
+@keyframes practice-said-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes practice-done-in {
