@@ -70,6 +70,10 @@ export default function StrokePractice({
   const [steps, setSteps] = useState({})
   const [tries, setTries] = useState({})
   const [complete, setComplete] = useState({})
+  // a character that has just been written gets its reading shown for a moment
+  // before the square offers itself again: said, then quiet, then writable
+  const [said, setSaid] = useState(0)
+  const [settled, setSettled] = useState(true)
   const [live, setLive] = useState(null)
   const [flash, setFlash] = useState(0)
   const [miss, setMiss] = useState(0)
@@ -101,6 +105,7 @@ export default function StrokePractice({
     const parts = (pinyin || '').trim().split(/\s+/).filter(Boolean)
     return parts.length === chars.length ? parts : null
   })()
+  const syll = sylls ? sylls[index] || '' : ''
 
   const go = (i) => setIndex(Math.max(0, Math.min(i, chars.length - 1)))
 
@@ -148,7 +153,7 @@ export default function StrokePractice({
     return () => ro.disconnect()
   }, [embedded])
 
-  // the track follows the index however you moved it: swipe, ghost card, 下一个字
+  // the track follows the index however you moved it: swipe or the edge arrows
   useEffect(() => {
     const track = trackRef.current
     const card = cardsRef.current[index]
@@ -218,6 +223,15 @@ export default function StrokePractice({
     const t = setTimeout(() => setHintOn(false), ms)
     return () => clearTimeout(t)
   }, [data, run])
+
+  // a finished character is acknowledged by its own reading, in the middle of
+  // the square: the reward is the sound of the word, not a score. The button
+  // that starts it over follows once the reading has been read
+  useEffect(() => {
+    if (!said) return undefined
+    const t = setTimeout(() => setSettled(true), 1200)
+    return () => clearTimeout(t)
+  }, [said])
 
   useEffect(
     () => () => {
@@ -313,7 +327,11 @@ export default function StrokePractice({
     const next = done + 1
     setSteps((s) => ({ ...s, [index]: next }))
     setTries((t) => ({ ...t, [index]: 0 }))
-    if (total > 0 && next >= total) setComplete((c) => ({ ...c, [index]: true }))
+    if (total > 0 && next >= total) {
+      setComplete((c) => ({ ...c, [index]: true }))
+      setSaid((n) => n + 1)
+      setSettled(false)
+    }
   }
 
   const endStroke = (e) => {
@@ -356,6 +374,7 @@ export default function StrokePractice({
     setSteps((s) => ({ ...s, [index]: 0 }))
     setTries((t) => ({ ...t, [index]: 0 }))
     setComplete((c) => ({ ...c, [index]: false }))
+    setSettled(true)
     setFlash(0)
     setLive(null)
     setHintOn(true)
@@ -447,20 +466,19 @@ export default function StrokePractice({
         </div>
       )}
 
-      {/* the character is done, so the square has nothing left to ask of you:
-          the two things worth doing next appear where you are looking */}
+      {/* the character is done, so the square has nothing left to ask of you.
+          First it says what you have just written, then it offers to begin
+          again; the way to the next character is the arrow at the edge, which
+          is already there for that */}
       {finished && (
         <div className="practice-done">
-          <button type="button" className="practice-again" onClick={reset}>
-            <span aria-hidden="true">↻</span> 再写一次
-          </button>
-          {index < chars.length - 1 && (
-            <button
-              type="button"
-              className="practice-again is-next"
-              onClick={() => setIndex(index + 1)}
-            >
-              下一个字 <span aria-hidden="true">›</span>
+          {!settled && syll ? (
+            <p className="practice-said" key={said}>
+              {syll}
+            </p>
+          ) : (
+            <button type="button" className="practice-again" onClick={reset}>
+              <span aria-hidden="true">↻</span> 再写一次
             </button>
           )}
         </div>
