@@ -3062,6 +3062,59 @@ input {
   -webkit-touch-callout: none;
 }
 
+/* a written character keeps the same confirmation a right answer gets in a
+   test — the outline closes, the wash settles — so "done" looks like "done"
+   everywhere in the app. It stays while the character is complete and is gone
+   the moment the square is cleared */
+.practice-stage.is-done {
+  background-color: rgba(143, 178, 214, 0.08);
+  background-image: linear-gradient(
+    155deg,
+    rgba(143, 178, 214, 0.22) 0%,
+    rgba(143, 178, 214, 0.07) 58%,
+    rgba(143, 178, 214, 0.02) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(143, 178, 214, 0.18),
+    0 12px 32px rgba(72, 116, 168, 0.12);
+}
+
+.practice-stage.is-done::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from -90deg,
+    rgba(143, 178, 214, 0.95) calc(var(--ring) * 1%),
+    rgba(143, 178, 214, 0) 0
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: ring-draw 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.practice-stage.is-done::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -45%;
+  width: 38%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+  transform: skewX(-12deg);
+  pointer-events: none;
+  animation: shine-pass 720ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
 .practice-canvas {
   display: block;
   width: 100%;
