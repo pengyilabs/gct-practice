@@ -229,7 +229,7 @@ export default function StrokePractice({
   // that starts it over follows once the reading has been read
   useEffect(() => {
     if (!said) return undefined
-    const t = setTimeout(() => setSettled(true), 1200)
+    const t = setTimeout(() => setSettled(true), 1800)
     return () => clearTimeout(t)
   }, [said])
 
