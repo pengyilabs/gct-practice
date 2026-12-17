@@ -413,7 +413,10 @@ export default function StrokePractice({
 
   // the one drawing surface; it lives in whichever card is current
   const stage = (
-    <div className="practice-stage" ref={stageRef}>
+    <div
+      className={`practice-stage ${finished ? 'is-done' : ''}`}
+      ref={stageRef}
+    >
       <svg
         ref={svgRef}
         className="practice-canvas"
