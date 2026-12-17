@@ -544,7 +544,7 @@ export default function StrokePractice({
         {chars.length > 1 && (
           <button
             type="button"
-            className="practice-nav is-next"
+            className={`practice-nav is-next ${finished ? 'is-call' : ''}`}
             onClick={() => go(index + 1)}
             disabled={index === chars.length - 1}
             aria-label="下一个字"
@@ -575,6 +575,18 @@ export default function StrokePractice({
         >
           <span aria-hidden="true">↻</span> 重看笔顺
         </button>
+        {/* a finished character is the moment to move on, so the way forward
+            gets its own words here: the edge arrow cannot hold a label without
+            sitting on top of what you have just written */}
+        {finished && index < chars.length - 1 && (
+          <button
+            type="button"
+            className="practice-btn is-primary"
+            onClick={() => go(index + 1)}
+          >
+            下一个字 <span aria-hidden="true">›</span>
+          </button>
+        )}
         {/* once every character has been written there is nothing left to ask
             for, so the word can be started again from its first character */}
         {allDone && (

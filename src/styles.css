@@ -4538,6 +4538,31 @@ input {
   pointer-events: none;
 }
 
+/* the character is finished, so the way onward is the only touch the square
+   still has to offer: the arrow fills in and leans towards the next card */
+.practice-nav.is-call {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), 0 0 0 5px rgba(232, 226, 214, 0.07);
+  animation: nav-call 1.5s ease-in-out 0.35s 2;
+}
+
+@keyframes nav-call {
+  0%,
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-nav.is-call {
+    animation: none;
+  }
+}
+
 .practice-track::-webkit-scrollbar {
   display: none;
 }
