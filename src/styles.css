@@ -2985,9 +2985,12 @@ input {
     max-width: none;
   }
 
+  /* the lane is exactly the square, so the reading and the button sit under the
+     pad rather than at the bottom of whatever height the column happens to
+     have: a lane that stretched would carry them away from the thing they
+     describe */
   .practice.is-embedded .practice-track-wrap {
-    flex: 1;
-    min-height: 0;
+    flex: 0 0 auto;
   }
 }
 

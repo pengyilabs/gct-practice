@@ -110,6 +110,10 @@ export default function StrokePractice({
   // see the ends of is a single character with a hidden feature. The lane is
   // known only after layout, hence the observer; the caption under each
   // character is 24px plus the track's own 6px of padding.
+  // the square is as wide as the lane allows, and as tall as what is left once
+  // the rows that are not the square have taken theirs — measured from the pad
+  // itself, because a square capped by a guess leaves the reading and the button
+  // stranded at the bottom of the column.
   useEffect(() => {
     if (!embedded) return undefined
     const root = rootRef.current
@@ -117,10 +121,22 @@ export default function StrokePractice({
     if (!root || !lane || typeof ResizeObserver === 'undefined') return undefined
     let last = 0
     const fit = () => {
-      const room = root.clientWidth * 0.8
-      const height = lane.clientHeight
-      if (!room || height < 120) return
-      const size = Math.round(Math.min(room, height - 30))
+      const width = root.clientWidth
+      if (!width) return
+      const cs = getComputedStyle(root)
+      const gap = parseFloat(cs.rowGap) || 0
+      const padTop = parseFloat(cs.paddingTop) || 0
+      const padBottom = parseFloat(cs.paddingBottom) || 0
+      const inner = root.clientHeight - padTop - padBottom
+
+      const kids = Array.from(root.children)
+      let fixed = 6 // the track's own padding above and below the card
+      for (const el of kids) if (el !== lane) fixed += el.offsetHeight
+      fixed += gap * Math.max(0, kids.length - 1)
+
+      const room = inner - fixed
+      if (room < 120) return
+      const size = Math.round(Math.min(width * 0.8, room, 460))
       if (size < 140 || Math.abs(size - last) < 1) return
       last = size
       root.style.setProperty('--card', `${size}px`)
