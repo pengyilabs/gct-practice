@@ -147,7 +147,7 @@ function QContent({ q, base, selected, onSelect, revealed, source, essayValue, o
           <img
             className="q-image q-image-figure"
             src={base + q.image}
-            alt={`第 ${q.n} 题看图选项 A B C`}
+            alt={`第 ${q.n} 题看图选项`}
             loading="eager"
             decoding="async"
           />

@@ -36,6 +36,15 @@
     "path": "tests/hsk1-h10901/pack.json"
   },
   {
+    "id": "hsk3-h30901",
+    "title": "HSK3 · 官方样卷（H30901）",
+    "level": "HSK3",
+    "language": "zh",
+    "questionCount": 80,
+    "durationSec": 5400,
+    "path": "tests/hsk3-h30901/pack.json"
+  },
+  {
     "id": "hsk5-2026-sample",
     "title": "HSK5 · 官方样卷（3.0）",
     "level": "HSK5",
