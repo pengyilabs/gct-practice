@@ -1,0 +1,2420 @@
+{
+  "id": "hsk3-h30901",
+  "title": "HSK3 · 官方样卷（H30901）",
+  "level": "HSK3",
+  "language": "zh",
+  "description": "Official HSK 3 sample paper (H30901). 40 listening items (each recording played twice), 30 reading items and 10 writing items — 80 questions in 90 minutes.",
+  "audio": "audio.m4a",
+  "audioDuration": 2117.17,
+  "timeLimitMin": 90,
+  "sections": [
+    {
+      "id": "l1",
+      "part": "听力",
+      "title": "第一部分 · 选图",
+      "instruction": "每题听两次。请听录音，选出与内容一致的图片。",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "id": "l2",
+      "part": "听力",
+      "title": "第一部分 · 选图",
+      "instruction": "每题听两次。请听录音，选出与内容一致的图片。",
+      "from": 6,
+      "to": 10
+    },
+    {
+      "id": "l3",
+      "part": "听力",
+      "title": "第二部分 · 判断对错",
+      "instruction": "每题听两次。请听录音，判断句子是否符合录音内容。",
+      "from": 11,
+      "to": 20
+    },
+    {
+      "id": "l4",
+      "part": "听力",
+      "title": "第三部分 · 短对话",
+      "instruction": "每题听两次。请听对话，选出正确答案。",
+      "from": 21,
+      "to": 30
+    },
+    {
+      "id": "l5",
+      "part": "听力",
+      "title": "第四部分 · 长对话",
+      "instruction": "每题听两次。请听对话，选出正确答案。",
+      "from": 31,
+      "to": 40
+    },
+    {
+      "id": "r1",
+      "part": "阅读",
+      "title": "第一部分 · 选答句",
+      "instruction": "请为每句话选择最合适的回答。",
+      "from": 41,
+      "to": 45
+    },
+    {
+      "id": "r2",
+      "part": "阅读",
+      "title": "第一部分 · 选答句",
+      "instruction": "请为每句话选择最合适的回答。",
+      "from": 46,
+      "to": 50
+    },
+    {
+      "id": "r3",
+      "part": "阅读",
+      "title": "第二部分 · 选词填空",
+      "instruction": "请为每句话中的空选择最合适的词语。",
+      "from": 51,
+      "to": 60
+    },
+    {
+      "id": "r4",
+      "part": "阅读",
+      "title": "第三部分 · 短文理解",
+      "instruction": "请阅读短文，选出正确答案。",
+      "from": 61,
+      "to": 70
+    },
+    {
+      "id": "w1",
+      "part": "书写",
+      "title": "第一部分 · 连词成句",
+      "instruction": "请把下面的词语排成一个完整的句子。",
+      "from": 71,
+      "to": 75
+    },
+    {
+      "id": "w2",
+      "part": "书写",
+      "title": "第二部分 · 写汉字",
+      "instruction": "请根据拼音，在句子中选出正确的汉字。",
+      "from": 76,
+      "to": 80
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "section": "l1",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l1-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        },
+        {
+          "key": "F",
+          "text": ""
+        }
+      ],
+      "answer": "F",
+      "transcript": [
+        "女：我记得那个医院就在附近，怎么找不到了呢？",
+        "男：别着急，我们再看看地图。"
+      ],
+      "explanation": "女的找不到医院，男的说再看看地图。图片 F 是两个人站在车旁看地图，选 F。",
+      "audioStart": 106.05,
+      "audioEnd": 131.8
+    },
+    {
+      "n": 2,
+      "section": "l1",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l1-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        },
+        {
+          "key": "F",
+          "text": ""
+        }
+      ],
+      "answer": "E",
+      "transcript": [
+        "男：你的筷子用得真好，是谁教你的？",
+        "女：没人教我，我自己学的。"
+      ],
+      "explanation": "男的在夸女的筷子用得好。图片 E 是两个人拿着筷子吃饭，选 E。",
+      "audioStart": 137.4,
+      "audioEnd": 159.3
+    },
+    {
+      "n": 3,
+      "section": "l1",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l1-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        },
+        {
+          "key": "F",
+          "text": ""
+        }
+      ],
+      "answer": "A",
+      "transcript": [
+        "女：我的天！七层，你一直爬上来？为什么不坐电梯？",
+        "男：你真可爱，当然是因为电梯坏了。"
+      ],
+      "explanation": "电梯坏了，男的只好一层层爬上来。图片 A 是男的抱着箱子走楼梯，选 A。",
+      "audioStart": 164.7,
+      "audioEnd": 195.1
+    },
+    {
+      "n": 4,
+      "section": "l1",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l1-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        },
+        {
+          "key": "F",
+          "text": ""
+        }
+      ],
+      "answer": "B",
+      "transcript": [
+        "男：你每天都骑自行车上下班？",
+        "女：是啊，很方便，还可以锻炼身体。"
+      ],
+      "explanation": "女的每天骑自行车上下班。图片 B 是扶着自行车的女士，选 B。",
+      "audioStart": 200.7,
+      "audioEnd": 223.9
+    },
+    {
+      "n": 5,
+      "section": "l1",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l1-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        },
+        {
+          "key": "F",
+          "text": ""
+        }
+      ],
+      "answer": "C",
+      "transcript": [
+        "女：怎么突然感冒了？我看看，发烧没？",
+        "男：昨天晚上睡觉时忘了关空调了，我要吃药吗？"
+      ],
+      "explanation": "男的忘关空调，感冒了，对方在摸他的额头看有没有发烧。图片 C 正是这个动作，选 C。",
+      "audioStart": 229.3,
+      "audioEnd": 256.6
+    },
+    {
+      "n": 6,
+      "section": "l2",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l2-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "answer": "E",
+      "transcript": [
+        "男：在城市里时间长了，真应该出来走走。",
+        "女：是啊，这儿的环境真好，有草地，有小鸟。"
+      ],
+      "explanation": "两人在城外散步，说这儿有草地、有小鸟。图片 E 是两个人推着自行车走在田野里，选 E。",
+      "audioStart": 268.79,
+      "audioEnd": 295.9
+    },
+    {
+      "n": 7,
+      "section": "l2",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l2-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "answer": "D",
+      "transcript": [
+        "女：不要一边吃饭一边看报纸，好不好？",
+        "男：知道了，我就看看今天天气怎么样。"
+      ],
+      "explanation": "男的一边吃面一边看报纸。图片 D 就是一边吃饭一边看报纸，选 D。",
+      "audioStart": 301.5,
+      "audioEnd": 327.1
+    },
+    {
+      "n": 8,
+      "section": "l2",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l2-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "answer": "A",
+      "transcript": [
+        "男：明天是第一天去公司上班，我穿这件衬衫怎么样？",
+        "女：这件颜色不太好，还是穿我去年给你买的那件吧。"
+      ],
+      "explanation": "两人在说上班穿的衬衫。图片 A 是衬衫和领带，选 A。",
+      "audioStart": 332.5,
+      "audioEnd": 366.6
+    },
+    {
+      "n": 9,
+      "section": "l2",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l2-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "answer": "C",
+      "transcript": [
+        "女：小心点儿，你一个人可以吗？",
+        "男：你放心吧。我们的厨房又不是第一次出问题。"
+      ],
+      "explanation": "男的一个人在修厨房，女的怕他弄不好。图片 C 是有人钻在水池下面修理，选 C。",
+      "audioStart": 372.2,
+      "audioEnd": 397.4
+    },
+    {
+      "n": 10,
+      "section": "l2",
+      "type": "picture",
+      "prompt": "",
+      "image": "img/l2-options.webp",
+      "choices": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "answer": "B",
+      "transcript": [
+        "男：这样可以吗？",
+        "女：左边低了，再高一点儿。"
+      ],
+      "explanation": "女的在帮男的调整镜头里的画面，让他把相机拿得高一点儿。图片 B 是男的举着相机拍照，选 B。",
+      "audioStart": 402.8,
+      "audioEnd": 418.7
+    },
+    {
+      "n": 11,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他把护照放在办公室了。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "×",
+      "transcript": [
+        "我现在在去机场的路上，但我忘记带护照了。应该在家里的桌子上，你找一下，然后打个车给我送来，我在机场等你。"
+      ],
+      "explanation": "护照忘在家里的桌子上了，不是办公室，所以是错的。",
+      "audioStart": 519.29,
+      "audioEnd": 564.5
+    },
+    {
+      "n": 12,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他来北京 6 年了。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "√",
+      "transcript": [
+        "刚来北京的时候，我觉得什么都很新鲜，也有些不习惯的地方。六年过去了，我已经很习惯这儿了。"
+      ],
+      "explanation": "“六年过去了”说明他来北京已经六年了，对的。",
+      "audioStart": 572.0,
+      "audioEnd": 610.2
+    },
+    {
+      "n": 13,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他打算带小狗去外地玩儿。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "×",
+      "transcript": [
+        "下个月准备休息一星期，我打算去旅游，所以想请邻居帮我照顾我的小狗。"
+      ],
+      "explanation": "他去旅游，请邻居帮忙照顾小狗，不是带小狗一起去，错的。",
+      "audioStart": 617.6,
+      "audioEnd": 653.9
+    },
+    {
+      "n": 14,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他不喜欢下雪。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "×",
+      "transcript": [
+        "今天的雪下得真大，树上、地上都白了，真漂亮。你带相机了吗？"
+      ],
+      "explanation": "他觉得雪景“真漂亮”，还想拍照，是喜欢下雪的，错的。",
+      "audioStart": 661.5,
+      "audioEnd": 693.8
+    },
+    {
+      "n": 15,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "现在老师帮女儿穿衣服。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "×",
+      "transcript": [
+        "女儿上学以后变化非常大，过去她总是要我或者她妈妈为她穿衣服，现在，穿衣服，洗脸，刷牙，她都能自己完成了。"
+      ],
+      "explanation": "现在女儿自己穿衣服，而且帮她的是家里人，不是老师，错的。",
+      "audioStart": 701.4,
+      "audioEnd": 749.9
+    },
+    {
+      "n": 16,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "手机对人们影响很大。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "√",
+      "transcript": [
+        "手机的出现，使人们的工作、学习都变得越来越方便了。我们可以用它打电话，还可以用它照相，上网看新闻，写电子邮件。几乎人人都离不开它。"
+      ],
+      "explanation": "“几乎人人都离不开它”说明手机对人们影响很大，对的。",
+      "audioStart": 757.3,
+      "audioEnd": 810.2
+    },
+    {
+      "n": 17,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "中国人喜欢喝茶。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "√",
+      "transcript": [
+        "中国人喜欢喝茶。不同地方的人，喝茶的习惯也不一样，北方人喜欢花茶，南方人喜欢绿茶，还有的人喜欢红茶。"
+      ],
+      "explanation": "录音开头就说“中国人喜欢喝茶”，对的。",
+      "audioStart": 817.7,
+      "audioEnd": 866.1
+    },
+    {
+      "n": 18,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "明天是晴天。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "×",
+      "transcript": [
+        "下班时李小姐告诉我们：明天上午可能有雨，别忘了带雨伞。"
+      ],
+      "explanation": "明天上午可能有雨，不是晴天，错的。",
+      "audioStart": 873.5,
+      "audioEnd": 903.7
+    },
+    {
+      "n": 19,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他听过很多历史故事。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "√",
+      "transcript": [
+        "小时候，奶奶经常给我讲历史故事，直到现在，我还记得很多这样的故事。"
+      ],
+      "explanation": "奶奶常给他讲历史故事，他到现在还记得很多，说明他听过很多，对的。",
+      "audioStart": 911.2,
+      "audioEnd": 947.3
+    },
+    {
+      "n": 20,
+      "section": "l3",
+      "type": "truefalse",
+      "prompt": "他不想一个人去医院。",
+      "choices": [
+        {
+          "key": "√",
+          "text": "对"
+        },
+        {
+          "key": "×",
+          "text": "错"
+        }
+      ],
+      "answer": "√",
+      "transcript": [
+        "最近我眼睛不舒服，想去医院检查一下。明天你有时间吗？和我一起去吧。"
+      ],
+      "explanation": "他请对方陪他一起去医院，说明不想一个人去，对的。",
+      "audioStart": 954.7,
+      "audioEnd": 990.0
+    },
+    {
+      "n": 21,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "口渴"
+        },
+        {
+          "key": "B",
+          "text": "生病了"
+        },
+        {
+          "key": "C",
+          "text": "觉得很冷"
+        }
+      ],
+      "answer": "C",
+      "explanation": "男的耳朵和鼻子都冻红了，他说“太冷了”，所以选 C。",
+      "transcript": [
+        "女：你的耳朵和鼻子都红了。",
+        "男：是啊，太冷了。我要买个帽子。",
+        "问：男的怎么了？"
+      ],
+      "audioStart": 1055.05,
+      "audioEnd": 1081.7
+    },
+    {
+      "n": 22,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "书店"
+        },
+        {
+          "key": "B",
+          "text": "银行"
+        },
+        {
+          "key": "C",
+          "text": "宾馆"
+        }
+      ],
+      "answer": "B",
+      "explanation": "男的说“今天银行的人太多了”，说明他刚从银行来，选 B。",
+      "transcript": [
+        "男：对不起，让你久等了，今天银行的人太多了。",
+        "女：没关系，我刚才经过书店，去看了会儿书。",
+        "问：男的刚从哪儿来？"
+      ],
+      "audioStart": 1093.1,
+      "audioEnd": 1127.6
+    },
+    {
+      "n": 23,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "11：50"
+        },
+        {
+          "key": "B",
+          "text": "12：00"
+        },
+        {
+          "key": "C",
+          "text": "12：10"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“差十分十二点”就是十一点五十分，选 A。",
+      "transcript": [
+        "女：现在几点了？",
+        "男：我看一下，现在差十分十二点。",
+        "问：现在几点了？"
+      ],
+      "audioStart": 1139.1,
+      "audioEnd": 1163.9
+    },
+    {
+      "n": 24,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "马老师"
+        },
+        {
+          "key": "B",
+          "text": "她丈夫"
+        },
+        {
+          "key": "C",
+          "text": "她女儿"
+        }
+      ],
+      "answer": "A",
+      "explanation": "照片上是女的年轻的时候，也就是马老师自己，选 A。",
+      "transcript": [
+        "男：马老师，照片上的人是您女儿吗？",
+        "女：不，那是我年轻时候的照片。",
+        "问：照片上的人是谁？"
+      ],
+      "audioStart": 1175.4,
+      "audioEnd": 1204.9
+    },
+    {
+      "n": 25,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "儿子没回来"
+        },
+        {
+          "key": "B",
+          "text": "起得太晚了"
+        },
+        {
+          "key": "C",
+          "text": "让儿子多睡会儿"
+        }
+      ],
+      "answer": "C",
+      "explanation": "男的说儿子昨晚回来得晚，“让他多睡一会儿吧”，选 C。",
+      "transcript": [
+        "女：都快九点了，儿子怎么还不起床？",
+        "男：他昨晚十一点才到家，累坏了，让他多睡一会儿吧。",
+        "问：男的是什么意思？"
+      ],
+      "audioStart": 1216.3,
+      "audioEnd": 1250.4
+    },
+    {
+      "n": 26,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "果汁"
+        },
+        {
+          "key": "B",
+          "text": "咖啡"
+        },
+        {
+          "key": "C",
+          "text": "葡萄酒"
+        }
+      ],
+      "answer": "A",
+      "explanation": "女的说“我不会喝酒，我要果汁”，选 A。",
+      "transcript": [
+        "男：今天喝点儿什么？啤酒还是葡萄酒？",
+        "女：不不，我不会喝酒，我要果汁。",
+        "问：女的要喝什么？"
+      ],
+      "audioStart": 1261.9,
+      "audioEnd": 1292.0
+    },
+    {
+      "n": 27,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "公园"
+        },
+        {
+          "key": "B",
+          "text": "饭店"
+        },
+        {
+          "key": "C",
+          "text": "火车站"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“欢迎下次再来”“你们这儿的鱼做得很不错”是客人离开饭店时的对话，选 B。",
+      "transcript": [
+        "女：再见，您慢走，欢迎下次再来！",
+        "男：谢谢！你们这儿的鱼做得很不错。",
+        "问：他们最可能在什么地方？"
+      ],
+      "audioStart": 1303.5,
+      "audioEnd": 1333.5
+    },
+    {
+      "n": 28,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "太贵"
+        },
+        {
+          "key": "B",
+          "text": "太远"
+        },
+        {
+          "key": "C",
+          "text": "太旧"
+        }
+      ],
+      "answer": "B",
+      "explanation": "女的说以前住的地方离公司太远，所以搬到了近一点儿的地方，选 B。",
+      "transcript": [
+        "男：小刘，听说你搬家了？",
+        "女：对，我以前住的地方离公司太远，所以找了个近点儿的房子。",
+        "问：小刘为什么要搬家？"
+      ],
+      "audioStart": 1345.0,
+      "audioEnd": 1379.1
+    },
+    {
+      "n": 29,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "30 元"
+        },
+        {
+          "key": "B",
+          "text": "70 元"
+        },
+        {
+          "key": "C",
+          "text": "100 元"
+        }
+      ],
+      "answer": "A",
+      "explanation": "东西一共三十块，男的给了一百块，找回七十块，所以他花了三十元，选 A。",
+      "transcript": [
+        "女：一共是三十块，您这是一百块，给您七十，您拿好。",
+        "男：好的，谢谢。",
+        "问：男的花了多少钱？"
+      ],
+      "audioStart": 1390.8,
+      "audioEnd": 1420.5
+    },
+    {
+      "n": 30,
+      "section": "l4",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "医生"
+        },
+        {
+          "key": "B",
+          "text": "司机"
+        },
+        {
+          "key": "C",
+          "text": "服务员"
+        }
+      ],
+      "answer": "B",
+      "explanation": "男的问“您去哪儿”，又按女的指的路开，是出租车司机，选 B。",
+      "transcript": [
+        "男：您好，您去哪儿？",
+        "女：我去动物园西门。向前开，前面那条大街再向右开。",
+        "问：男的最可能是做什么的？"
+      ],
+      "audioStart": 1432.2,
+      "audioEnd": 1463.9
+    },
+    {
+      "n": 31,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "教室"
+        },
+        {
+          "key": "B",
+          "text": "书店"
+        },
+        {
+          "key": "C",
+          "text": "图书馆"
+        }
+      ],
+      "answer": "C",
+      "explanation": "要借书，还能借一个月，这是在图书馆，选 C。",
+      "transcript": [
+        "男：你好，我想借这本书。",
+        "女：好的。",
+        "男：我可以借多长时间？",
+        "女：一个月。",
+        "问：他们在哪儿？"
+      ],
+      "audioStart": 1545.31,
+      "audioEnd": 1571.8
+    },
+    {
+      "n": 32,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "蛋糕"
+        },
+        {
+          "key": "B",
+          "text": "衣服"
+        },
+        {
+          "key": "C",
+          "text": "水果"
+        }
+      ],
+      "answer": "A",
+      "explanation": "要在上面写“祝你生日快乐”，买的是生日蛋糕，选 A。",
+      "transcript": [
+        "女：我想要一个小一点儿的。",
+        "男：您看这个可以吗？",
+        "女：好。你们可以在上面写一句话，是吧？",
+        "男：对，但不能太长。",
+        "女：好，就写“祝你生日快乐”。",
+        "问：女的在买什么？"
+      ],
+      "audioStart": 1583.3,
+      "audioEnd": 1629.3
+    },
+    {
+      "n": 33,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "最近很忙"
+        },
+        {
+          "key": "B",
+          "text": "在学校工作"
+        },
+        {
+          "key": "C",
+          "text": "喜欢打篮球"
+        }
+      ],
+      "answer": "C",
+      "explanation": "女的周末常去打篮球，上学时还参加过学校的比赛，选 C。",
+      "transcript": [
+        "男：周末你一般做什么呢？",
+        "女：在家休息，看看书，上上网，有时候也去打篮球。",
+        "男：是吗？你也喜欢打篮球？",
+        "女：当然了。以前上学的时候我还经常参加学校的比赛呢。",
+        "问：关于女的，可以知道什么？"
+      ],
+      "audioStart": 1640.9,
+      "audioEnd": 1696.7
+    },
+    {
+      "n": 34,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "5 月 12 号"
+        },
+        {
+          "key": "B",
+          "text": "10 月 5 号"
+        },
+        {
+          "key": "C",
+          "text": "12 月 5 号"
+        }
+      ],
+      "answer": "C",
+      "explanation": "男的说结婚的日子选在十二月五号，选 C。",
+      "transcript": [
+        "女：你们结婚的日子选好了吗？",
+        "男：选好了，十二月五号，是星期六。你一定要来啊。",
+        "女：我一定去。",
+        "男：让叔叔、阿姨也一起来，我很长时间没见他们了。",
+        "女：好。",
+        "问：男的什么时候结婚？"
+      ],
+      "audioStart": 1708.4,
+      "audioEnd": 1757.1
+    },
+    {
+      "n": 35,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爸爸和女儿"
+        },
+        {
+          "key": "B",
+          "text": "丈夫和妻子"
+        },
+        {
+          "key": "C",
+          "text": "妈妈和儿子"
+        }
+      ],
+      "answer": "B",
+      "explanation": "两人在商量谁送女儿上学、谁接她，是孩子的爸爸和妈妈，也就是丈夫和妻子，选 B。",
+      "transcript": [
+        "男：明天你去送女儿吧，我要早点儿去公司。",
+        "女：我明天早上也有个会。",
+        "男：那还是我送吧，我们早点儿出门。",
+        "女：好，我明天可以早点儿下班，我去接她。",
+        "问：他们是什么关系？"
+      ],
+      "audioStart": 1768.8,
+      "audioEnd": 1815.8
+    },
+    {
+      "n": 36,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "照相"
+        },
+        {
+          "key": "B",
+          "text": "跳舞"
+        },
+        {
+          "key": "C",
+          "text": "做游戏"
+        }
+      ],
+      "answer": "A",
+      "explanation": "女的请男的帮忙照张相，男的在数“一，二，三”，选 A。",
+      "transcript": [
+        "女：您好！您能帮我们照张相吗？",
+        "男：当然可以。",
+        "女：我们站在这儿，能把后面的银行照上吗？",
+        "男：没问题。准备好了吗？笑一笑，一，二，三。",
+        "问：他们在做什么？"
+      ],
+      "audioStart": 1827.2,
+      "audioEnd": 1873.3
+    },
+    {
+      "n": 37,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "电脑"
+        },
+        {
+          "key": "B",
+          "text": "钱包"
+        },
+        {
+          "key": "C",
+          "text": "杯子"
+        }
+      ],
+      "answer": "B",
+      "explanation": "男的一直在问“有没有看到我的钱包”，选 B。",
+      "transcript": [
+        "男：你打扫房间的时候，有没有看到我的钱包？",
+        "女：没有。你把它放哪儿了？",
+        "男：我就放在电脑旁边了。",
+        "女：那再找找。是那个黑的吧？",
+        "问：男的在找什么？"
+      ],
+      "audioStart": 1884.9,
+      "audioEnd": 1927.6
+    },
+    {
+      "n": 38,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "校长"
+        },
+        {
+          "key": "B",
+          "text": "男的妻子"
+        },
+        {
+          "key": "C",
+          "text": "女的丈夫"
+        }
+      ],
+      "answer": "A",
+      "explanation": "男的说中间穿裙子的那位是他们学校的校长，选 A。",
+      "transcript": [
+        "女：中间这个穿裙子的人是谁？",
+        "男：你不认识？她就是我们学校的校长。",
+        "女：我以为是您妻子呢。",
+        "男：旁边这个是我妻子。",
+        "问：中间的那个人是谁？"
+      ],
+      "audioStart": 1939.1,
+      "audioEnd": 1982.1
+    },
+    {
+      "n": 39,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "腿疼"
+        },
+        {
+          "key": "B",
+          "text": "哭了"
+        },
+        {
+          "key": "C",
+          "text": "长胖了"
+        }
+      ],
+      "answer": "A",
+      "explanation": "男的说“我的腿怎么这么疼”，是因为太久没运动就去踢了足球，选 A。",
+      "transcript": [
+        "男：奇怪，我的腿怎么这么疼。",
+        "女：是吗？星期天跑步了？",
+        "男：没有，我和同学们去踢足球了。",
+        "女：那就不奇怪了，你太长时间没运动了。",
+        "问：男的怎么了？"
+      ],
+      "audioStart": 1993.7,
+      "audioEnd": 2037.6
+    },
+    {
+      "n": 40,
+      "section": "l5",
+      "type": "mcq",
+      "prompt": "",
+      "choices": [
+        {
+          "key": "A",
+          "text": "不好看"
+        },
+        {
+          "key": "B",
+          "text": "很有名"
+        },
+        {
+          "key": "C",
+          "text": "很有意思"
+        }
+      ],
+      "answer": "C",
+      "explanation": "男的说“我觉得很有意思”，选 C。",
+      "transcript": [
+        "女：昨天的电影看了吗？",
+        "男：看了。",
+        "女：怎么样？有意思吗？",
+        "男：很不错，我觉得很有意思。",
+        "问：男的觉得昨天的电影怎么样？"
+      ],
+      "audioStart": 2048.9,
+      "audioEnd": 2082.7
+    },
+    {
+      "n": 41,
+      "section": "r1",
+      "type": "mcq",
+      "prompt": "生日快乐！这是我给你买的礼物，喜欢不喜欢？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爷爷教了我很多次。"
+        },
+        {
+          "key": "B",
+          "text": "做作业遇到不会的词语时，你用铅笔在旁边记一下。"
+        },
+        {
+          "key": "C",
+          "text": "我还以为你忘了呢，你真好！"
+        },
+        {
+          "key": "D",
+          "text": "决定了没？去还是不去？"
+        },
+        {
+          "key": "E",
+          "text": "当然。我们先坐公共汽车，然后换地铁。"
+        },
+        {
+          "key": "F",
+          "text": "你先吃个苹果吧，我去给你做面条儿。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "收到礼物说“生日快乐”，回答“我还以为你忘了呢，你真好！”最合适，选 C。"
+    },
+    {
+      "n": 42,
+      "section": "r1",
+      "type": "mcq",
+      "prompt": "天阴了，我怕一会儿要下雨，明天吧？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爷爷教了我很多次。"
+        },
+        {
+          "key": "B",
+          "text": "做作业遇到不会的词语时，你用铅笔在旁边记一下。"
+        },
+        {
+          "key": "C",
+          "text": "我还以为你忘了呢，你真好！"
+        },
+        {
+          "key": "D",
+          "text": "决定了没？去还是不去？"
+        },
+        {
+          "key": "E",
+          "text": "当然。我们先坐公共汽车，然后换地铁。"
+        },
+        {
+          "key": "F",
+          "text": "你先吃个苹果吧，我去给你做面条儿。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "对方想把时间改到明天，问“决定了没？去还是不去？”正好接上，选 D。"
+    },
+    {
+      "n": 43,
+      "section": "r1",
+      "type": "mcq",
+      "prompt": "现在去看字典吧，字典里有。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爷爷教了我很多次。"
+        },
+        {
+          "key": "B",
+          "text": "做作业遇到不会的词语时，你用铅笔在旁边记一下。"
+        },
+        {
+          "key": "C",
+          "text": "我还以为你忘了呢，你真好！"
+        },
+        {
+          "key": "D",
+          "text": "决定了没？去还是不去？"
+        },
+        {
+          "key": "E",
+          "text": "当然。我们先坐公共汽车，然后换地铁。"
+        },
+        {
+          "key": "F",
+          "text": "你先吃个苹果吧，我去给你做面条儿。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "说“字典里有”，是在讲遇到不会的词语怎么办，B 接得上，选 B。"
+    },
+    {
+      "n": 44,
+      "section": "r1",
+      "type": "mcq",
+      "prompt": "你的游泳水平最近提高很快啊。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爷爷教了我很多次。"
+        },
+        {
+          "key": "B",
+          "text": "做作业遇到不会的词语时，你用铅笔在旁边记一下。"
+        },
+        {
+          "key": "C",
+          "text": "我还以为你忘了呢，你真好！"
+        },
+        {
+          "key": "D",
+          "text": "决定了没？去还是不去？"
+        },
+        {
+          "key": "E",
+          "text": "当然。我们先坐公共汽车，然后换地铁。"
+        },
+        {
+          "key": "F",
+          "text": "你先吃个苹果吧，我去给你做面条儿。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "别人夸游泳进步快，回答“爷爷教了我很多次”说明了原因，选 A。"
+    },
+    {
+      "n": 45,
+      "section": "r1",
+      "type": "mcq",
+      "prompt": "我饿了，冰箱里有什么吃的吗？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "爷爷教了我很多次。"
+        },
+        {
+          "key": "B",
+          "text": "做作业遇到不会的词语时，你用铅笔在旁边记一下。"
+        },
+        {
+          "key": "C",
+          "text": "我还以为你忘了呢，你真好！"
+        },
+        {
+          "key": "D",
+          "text": "决定了没？去还是不去？"
+        },
+        {
+          "key": "E",
+          "text": "当然。我们先坐公共汽车，然后换地铁。"
+        },
+        {
+          "key": "F",
+          "text": "你先吃个苹果吧，我去给你做面条儿。"
+        }
+      ],
+      "answer": "F",
+      "explanation": "说饿了，回答“你先吃个苹果吧，我去给你做面条儿”最合适，选 F。"
+    },
+    {
+      "n": 46,
+      "section": "r2",
+      "type": "mcq",
+      "prompt": "安静，你需要换一个眼镜了。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "吃完饭以后，你来洗碗。"
+        },
+        {
+          "key": "B",
+          "text": "他在黑板上写的字太小！我们都看不清楚！"
+        },
+        {
+          "key": "C",
+          "text": "她已经结婚了，孩子都两岁了。"
+        },
+        {
+          "key": "D",
+          "text": "他们很认真、很努力地练习了一个夏天。"
+        },
+        {
+          "key": "E",
+          "text": "他对自己画的画儿总是不满意。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "要换眼镜，是因为黑板上的字太小、看不清楚，选 B。"
+    },
+    {
+      "n": 47,
+      "section": "r2",
+      "type": "mcq",
+      "prompt": "其实，主要是他对自己的要求太高了。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "吃完饭以后，你来洗碗。"
+        },
+        {
+          "key": "B",
+          "text": "他在黑板上写的字太小！我们都看不清楚！"
+        },
+        {
+          "key": "C",
+          "text": "她已经结婚了，孩子都两岁了。"
+        },
+        {
+          "key": "D",
+          "text": "他们很认真、很努力地练习了一个夏天。"
+        },
+        {
+          "key": "E",
+          "text": "他对自己画的画儿总是不满意。"
+        }
+      ],
+      "answer": "E",
+      "explanation": "“对自己的要求太高”和“对自己画的画儿总是不满意”意思一致，选 E。"
+    },
+    {
+      "n": 48,
+      "section": "r2",
+      "type": "mcq",
+      "prompt": "我准备给你妹妹介绍个男朋友。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "吃完饭以后，你来洗碗。"
+        },
+        {
+          "key": "B",
+          "text": "他在黑板上写的字太小！我们都看不清楚！"
+        },
+        {
+          "key": "C",
+          "text": "她已经结婚了，孩子都两岁了。"
+        },
+        {
+          "key": "D",
+          "text": "他们很认真、很努力地练习了一个夏天。"
+        },
+        {
+          "key": "E",
+          "text": "他对自己画的画儿总是不满意。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "要介绍男朋友，回答“她已经结婚了，孩子都两岁了”最合适，选 C。"
+    },
+    {
+      "n": 49,
+      "section": "r2",
+      "type": "mcq",
+      "prompt": "为什么总是我啊？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "吃完饭以后，你来洗碗。"
+        },
+        {
+          "key": "B",
+          "text": "他在黑板上写的字太小！我们都看不清楚！"
+        },
+        {
+          "key": "C",
+          "text": "她已经结婚了，孩子都两岁了。"
+        },
+        {
+          "key": "D",
+          "text": "他们很认真、很努力地练习了一个夏天。"
+        },
+        {
+          "key": "E",
+          "text": "他对自己画的画儿总是不满意。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“为什么总是我啊”是不愿意干活，A 的“你来洗碗”正是这种安排，选 A。"
+    },
+    {
+      "n": 50,
+      "section": "r2",
+      "type": "mcq",
+      "prompt": "今天的节目看了吗？那些学生的表演好极了。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "吃完饭以后，你来洗碗。"
+        },
+        {
+          "key": "B",
+          "text": "他在黑板上写的字太小！我们都看不清楚！"
+        },
+        {
+          "key": "C",
+          "text": "她已经结婚了，孩子都两岁了。"
+        },
+        {
+          "key": "D",
+          "text": "他们很认真、很努力地练习了一个夏天。"
+        },
+        {
+          "key": "E",
+          "text": "他对自己画的画儿总是不满意。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "表演好极了，是因为“他们很认真、很努力地练习了一个夏天”，选 D。"
+    },
+    {
+      "n": 51,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "除了数学，弟弟的（　　）成绩都不错。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "刻"
+        },
+        {
+          "key": "B",
+          "text": "双"
+        },
+        {
+          "key": "C",
+          "text": "音乐"
+        },
+        {
+          "key": "D",
+          "text": "其他"
+        },
+        {
+          "key": "E",
+          "text": "声音"
+        },
+        {
+          "key": "F",
+          "text": "干净"
+        }
+      ],
+      "answer": "D",
+      "explanation": "“其他的成绩”指除了数学以外的成绩，选 D。"
+    },
+    {
+      "n": 52,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "我特别想买这（　　）鞋，问题是我的脚太大。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "刻"
+        },
+        {
+          "key": "B",
+          "text": "双"
+        },
+        {
+          "key": "C",
+          "text": "音乐"
+        },
+        {
+          "key": "D",
+          "text": "其他"
+        },
+        {
+          "key": "E",
+          "text": "声音"
+        },
+        {
+          "key": "F",
+          "text": "干净"
+        }
+      ],
+      "answer": "B",
+      "explanation": "鞋的量词是“双”：这双鞋，选 B。"
+    },
+    {
+      "n": 53,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "这条裤子昨天洗过了，是（　　）的。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "刻"
+        },
+        {
+          "key": "B",
+          "text": "双"
+        },
+        {
+          "key": "C",
+          "text": "音乐"
+        },
+        {
+          "key": "D",
+          "text": "其他"
+        },
+        {
+          "key": "E",
+          "text": "声音"
+        },
+        {
+          "key": "F",
+          "text": "干净"
+        }
+      ],
+      "answer": "F",
+      "explanation": "昨天洗过了，所以现在是“干净”的，选 F。"
+    },
+    {
+      "n": 54,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "现在是三点一（　　），别担心，我们不会迟到。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "刻"
+        },
+        {
+          "key": "B",
+          "text": "双"
+        },
+        {
+          "key": "C",
+          "text": "音乐"
+        },
+        {
+          "key": "D",
+          "text": "其他"
+        },
+        {
+          "key": "E",
+          "text": "声音"
+        },
+        {
+          "key": "F",
+          "text": "干净"
+        }
+      ],
+      "answer": "A",
+      "explanation": "三点一刻就是三点十五分，“刻”是十五分钟，选 A。"
+    },
+    {
+      "n": 55,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "姐姐从小就喜欢唱歌，现在她是一位（　　）老师。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "刻"
+        },
+        {
+          "key": "B",
+          "text": "双"
+        },
+        {
+          "key": "C",
+          "text": "音乐"
+        },
+        {
+          "key": "D",
+          "text": "其他"
+        },
+        {
+          "key": "E",
+          "text": "声音"
+        },
+        {
+          "key": "F",
+          "text": "干净"
+        }
+      ],
+      "answer": "C",
+      "explanation": "喜欢唱歌，所以是“音乐老师”，选 C。"
+    },
+    {
+      "n": 56,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "B：我们正在想（　　），今天应该可以解决。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明白"
+        },
+        {
+          "key": "B",
+          "text": "角"
+        },
+        {
+          "key": "C",
+          "text": "被"
+        },
+        {
+          "key": "D",
+          "text": "爱好"
+        },
+        {
+          "key": "E",
+          "text": "办法"
+        },
+        {
+          "key": "F",
+          "text": "甜"
+        }
+      ],
+      "answer": "E",
+      "explanation": "“想办法”是固定搭配，选 E。",
+      "passage": "A：这个问题你们准备什么时候解决？"
+    },
+    {
+      "n": 57,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "B：对不起，您读得太快，我没听懂。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明白"
+        },
+        {
+          "key": "B",
+          "text": "角"
+        },
+        {
+          "key": "C",
+          "text": "被"
+        },
+        {
+          "key": "D",
+          "text": "爱好"
+        },
+        {
+          "key": "E",
+          "text": "办法"
+        },
+        {
+          "key": "F",
+          "text": "甜"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“听明白”就是听懂了，选 A。",
+      "passage": "A：怎么样，听（　　）了吗？"
+    },
+    {
+      "n": 58,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "B：那你该给它准备点儿水了。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明白"
+        },
+        {
+          "key": "B",
+          "text": "角"
+        },
+        {
+          "key": "C",
+          "text": "被"
+        },
+        {
+          "key": "D",
+          "text": "爱好"
+        },
+        {
+          "key": "E",
+          "text": "办法"
+        },
+        {
+          "key": "F",
+          "text": "甜"
+        }
+      ],
+      "answer": "C",
+      "explanation": "“被那只黄猫吃了”是被动句，选 C。",
+      "passage": "A：盘子里的肉（　　）那只黄猫吃了。"
+    },
+    {
+      "n": 59,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "B：我妈妈是上海人，她做菜喜欢放糖。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明白"
+        },
+        {
+          "key": "B",
+          "text": "角"
+        },
+        {
+          "key": "C",
+          "text": "被"
+        },
+        {
+          "key": "D",
+          "text": "爱好"
+        },
+        {
+          "key": "E",
+          "text": "办法"
+        },
+        {
+          "key": "F",
+          "text": "甜"
+        }
+      ],
+      "answer": "F",
+      "explanation": "后面说做菜喜欢放糖，所以菜有点儿“甜”，选 F。",
+      "passage": "A：菜有点儿（　　），但很好吃。"
+    },
+    {
+      "n": 60,
+      "section": "r3",
+      "type": "mcq",
+      "prompt": "B：这种三块五一斤，那种便宜两（　　）五分。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明白"
+        },
+        {
+          "key": "B",
+          "text": "角"
+        },
+        {
+          "key": "C",
+          "text": "被"
+        },
+        {
+          "key": "D",
+          "text": "爱好"
+        },
+        {
+          "key": "E",
+          "text": "办法"
+        },
+        {
+          "key": "F",
+          "text": "甜"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“两角五分”是钱的说法，一角等于十分，选 B。",
+      "passage": "A：你好，香蕉怎么卖？"
+    },
+    {
+      "n": 61,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 根据这句话，可以知道：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "早饭要少吃"
+        },
+        {
+          "key": "B",
+          "text": "午饭要多吃"
+        },
+        {
+          "key": "C",
+          "text": "不要吃晚饭"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“午饭要吃饱”就是要多吃一点儿，选 B。",
+      "passage": "中国人经常说：早饭要吃好，午饭要吃饱，晚饭要吃少。"
+    },
+    {
+      "n": 62,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 新来的同事：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "是我哥"
+        },
+        {
+          "key": "B",
+          "text": "长得像我"
+        },
+        {
+          "key": "C",
+          "text": "长得像我弟弟"
+        }
+      ],
+      "answer": "B",
+      "explanation": "新同事“长得跟我有点儿像”，所以大家开玩笑说是不是他哥哥，选 B。",
+      "passage": "公司来了一位新同事，长得跟我有点儿像，而且我们都姓王，很多人总是笑着问我：“新来的同事是不是你哥哥？”"
+    },
+    {
+      "n": 63,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 北京的秋天：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "很舒服"
+        },
+        {
+          "key": "B",
+          "text": "非常热"
+        },
+        {
+          "key": "C",
+          "text": "经常刮风"
+        }
+      ],
+      "answer": "A",
+      "explanation": "秋天不冷也不热，下雨的时候不多，所以说很舒服；经常刮大风的是春天，选 A。",
+      "passage": "北京的秋天比较短，但这是北京最好的季节。秋天的北京不冷也不热，下雨的时候不多，这时候去北京旅游最好。北京的春天也很漂亮，只是有时候会刮大风。"
+    },
+    {
+      "n": 64,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 张先生 5 点做什么？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "和经理见面"
+        },
+        {
+          "key": "B",
+          "text": "到外面去看看"
+        },
+        {
+          "key": "C",
+          "text": "和经理一起吃饭"
+        }
+      ],
+      "answer": "A",
+      "explanation": "5 点经理和张先生见面，晚饭是晚上，选 A。",
+      "passage": "张先生，您到饭店以后，先休息一下。中午我们一起吃午饭，下午 4 点以前没有什么事，如果您愿意，我可以带您到附近看看。5 点，我们经理和您见面，晚上经理请您吃晚饭。"
+    },
+    {
+      "n": 65,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 根据这段话，可以知道：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "小李是客人"
+        },
+        {
+          "key": "B",
+          "text": "小李表示同意"
+        },
+        {
+          "key": "C",
+          "text": "别关洗手间的灯"
+        }
+      ],
+      "answer": "C",
+      "explanation": "话里说“注意洗手间的灯不要关”，选 C。",
+      "passage": "小李，洗手间在一楼东边，如果有客人要去，你带他们去。还有，注意洗手间的灯不要关。"
+    },
+    {
+      "n": 66,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 这次考试：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "很难"
+        },
+        {
+          "key": "B",
+          "text": "题很多"
+        },
+        {
+          "key": "C",
+          "text": "时间不长"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“虽然题很多，但不难”，所以这次考试题很多，选 B。",
+      "passage": "一年级二班的考试已经结束了，我听大家说，虽然题很多，但不难，很简单。"
+    },
+    {
+      "n": 67,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 我希望：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "学习普通话"
+        },
+        {
+          "key": "B",
+          "text": "有很多节日"
+        },
+        {
+          "key": "C",
+          "text": "去国外看看"
+        }
+      ],
+      "answer": "C",
+      "explanation": "“到别的国家看一看”就是去国外看看，选 C。",
+      "passage": "我对外面的世界很有兴趣，我希望有机会到别的国家看一看，了解它们不同的文化。"
+    },
+    {
+      "n": 68,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 那辆自行车：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "坏了"
+        },
+        {
+          "key": "B",
+          "text": "是蓝色的"
+        },
+        {
+          "key": "C",
+          "text": "是别人的"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“就是那辆蓝色的”，自行车是蓝色的，选 B。",
+      "passage": "自行车？没问题，你别客气。就在楼下，就是那辆蓝色的。我这几天不骑，你不用急着还。"
+    },
+    {
+      "n": 69,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 他以前怎么样？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "又矮又瘦"
+        },
+        {
+          "key": "B",
+          "text": "容易生气"
+        },
+        {
+          "key": "C",
+          "text": "热情、快乐"
+        }
+      ],
+      "answer": "C",
+      "explanation": "“和以前一样”的还是那么热情、快乐、关心别人，选 C。",
+      "passage": "两年不见，没想到他变化这么大，比以前瘦了很多，但和以前一样的是，他还是那么热情、快乐、关心别人。"
+    },
+    {
+      "n": 70,
+      "section": "r4",
+      "type": "mcq",
+      "prompt": "★ 我的行李箱现在最可能在：",
+      "choices": [
+        {
+          "key": "A",
+          "text": "机场"
+        },
+        {
+          "key": "B",
+          "text": "飞机上"
+        },
+        {
+          "key": "C",
+          "text": "出租车上"
+        }
+      ],
+      "answer": "C",
+      "explanation": "行李箱是下了飞机坐出租车时放上去的，下车忘了拿，所以现在最可能在出租车上，选 C。",
+      "passage": "下了飞机，坐出租车的时候，我把行李箱放在了车箱里。下车时，我忘了拿行李箱，里面有很多重要的东西。但是，我有出租车票，我相信能找到我的行李箱。"
+    },
+    {
+      "n": 71,
+      "section": "w1",
+      "type": "order",
+      "prompt": "最　吃　我　西瓜　爱",
+      "choices": [
+        {
+          "key": "A",
+          "text": "我最爱吃西瓜。"
+        },
+        {
+          "key": "B",
+          "text": "我最吃爱西瓜。"
+        },
+        {
+          "key": "C",
+          "text": "吃我最爱西瓜。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正确语序是“主语＋最＋爱＋吃＋宾语”：我最爱吃西瓜。"
+    },
+    {
+      "n": 72,
+      "section": "w1",
+      "type": "order",
+      "prompt": "终于　同意　他　了",
+      "choices": [
+        {
+          "key": "A",
+          "text": "他同意终于了。"
+        },
+        {
+          "key": "B",
+          "text": "他终于同意了。"
+        },
+        {
+          "key": "C",
+          "text": "终于他了同意。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“终于”放在主语的后面、动词的前面：他终于同意了。"
+    },
+    {
+      "n": 73,
+      "section": "w1",
+      "type": "order",
+      "prompt": "哪　复习　一　课　在　他们",
+      "choices": [
+        {
+          "key": "A",
+          "text": "他们复习在哪一课？"
+        },
+        {
+          "key": "B",
+          "text": "在哪一课复习他们？"
+        },
+        {
+          "key": "C",
+          "text": "他们在复习哪一课？"
+        }
+      ],
+      "answer": "C",
+      "explanation": "“在＋动词”表示正在做，疑问词放在它要问的地方：他们在复习哪一课？"
+    },
+    {
+      "n": 74,
+      "section": "w1",
+      "type": "order",
+      "prompt": "菜单　汉语　是　用　这个　写　的",
+      "choices": [
+        {
+          "key": "A",
+          "text": "这个菜单是用汉语写的。"
+        },
+        {
+          "key": "B",
+          "text": "这个菜单用是汉语写的。"
+        },
+        {
+          "key": "C",
+          "text": "是汉语用这个菜单写的。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "“是……的”强调方式：这个菜单是用汉语写的。"
+    },
+    {
+      "n": 75,
+      "section": "w1",
+      "type": "order",
+      "prompt": "举行　会议　在　这　次　冬天　2010　年",
+      "choices": [
+        {
+          "key": "A",
+          "text": "这次举行会议在 2010 年冬天。"
+        },
+        {
+          "key": "B",
+          "text": "这次会议在 2010 年冬天举行。"
+        },
+        {
+          "key": "C",
+          "text": "2010 年这次在冬天会议举行。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "时间和地点放在动词前：这次会议在 2010 年冬天举行。"
+    },
+    {
+      "n": 76,
+      "section": "w2",
+      "type": "char",
+      "prompt": "今天的云很多，看不见（tài）阳。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "太"
+        },
+        {
+          "key": "B",
+          "text": "大"
+        }
+      ],
+      "answer": "A",
+      "explanation": "tài yáng 是“太阳”。"
+    },
+    {
+      "n": 77,
+      "section": "w2",
+      "type": "char",
+      "prompt": "那只熊猫叫什么（míng）字？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "明"
+        },
+        {
+          "key": "B",
+          "text": "名"
+        }
+      ],
+      "answer": "B",
+      "explanation": "míng zi 是“名字”。"
+    },
+    {
+      "n": 78,
+      "section": "w2",
+      "type": "char",
+      "prompt": "你敢跑一万五千（mǐ）吗？",
+      "choices": [
+        {
+          "key": "A",
+          "text": "米"
+        },
+        {
+          "key": "B",
+          "text": "来"
+        }
+      ],
+      "answer": "A",
+      "explanation": "mǐ 是长度单位“米”，一万五千米。"
+    },
+    {
+      "n": 79,
+      "section": "w2",
+      "type": "char",
+      "prompt": "我认为他（huí）答得很好。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "会"
+        },
+        {
+          "key": "B",
+          "text": "回"
+        }
+      ],
+      "answer": "B",
+      "explanation": "huí dá 是“回答”。"
+    },
+    {
+      "n": 80,
+      "section": "w2",
+      "type": "char",
+      "prompt": "早饭是（niú）奶、面包和鸡蛋。",
+      "choices": [
+        {
+          "key": "A",
+          "text": "牛"
+        },
+        {
+          "key": "B",
+          "text": "午"
+        }
+      ],
+      "answer": "A",
+      "explanation": "niú nǎi 是“牛奶”。"
+    }
+  ],
+  "audioFallback": "audio.mp3"
+}
