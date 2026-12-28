@@ -91,6 +91,7 @@ export default function VocabDrawer({ onClose, onPractice, practiceOpen }) {
               inline
               onPractice={onPractice}
               onBack={() => setDetail(null)}
+              onRemoved={() => setDetail(null)}
             />
           ) : (
             <VocabList

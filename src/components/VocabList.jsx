@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { removeWord, wordKey } from '../lib/vocab.js'
+import { levelShort } from '../lib/dict.js'
 import { canDraw } from '../lib/device.js'
 import { PenIcon } from './Icons.jsx'
 
@@ -33,6 +34,7 @@ export default function VocabList({
             <button type="button" className="vocab-main" onClick={() => onSelect?.(v)}>
               <span className="vocab-word">{v.w}</span>
               <span className="vocab-py">{v.py}</span>
+              {v.lvl > 0 && <span className="vocab-lvl">{levelShort(v.lvl)}</span>}
               <span className="vocab-gloss">{v.gloss}</span>
             </button>
 

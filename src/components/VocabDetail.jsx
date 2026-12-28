@@ -142,10 +142,16 @@ export function WordBody({
   )
 }
 
-// A word that is already in 生词本, shown in the page's column or the drawer.
+// A word shown in the page's column: from 生词本, where it can be removed, or
+// from a level set, where it can be taken in. Same body, same pad, one action
+// that depends on which of the two lists you came from.
 export default function VocabDetail({
   item,
+  saved = true,
+  onAdd,
   onBack,
+  onRemoved,
+  backLabel = '全部生词',
   onPractice,
   inline = false,
   tabs = false,
@@ -153,6 +159,10 @@ export default function VocabDetail({
   onTab,
 }) {
   const [ask, setAsk] = useState(false)
+
+  // adding or removing a word changes what the foot offers: a half-asked
+  // question must not follow the word into its new state
+  useEffect(() => setAsk(false), [saved, item.w])
   // the page owns the tab so it survives a move to another word: choosing 练习
   // once means the next word opens on the pad too, rather than dropping you back
   // into the text you just left
@@ -168,7 +178,7 @@ export default function VocabDetail({
   return (
     <div className={`vocab-detail ${inline ? 'is-inline' : ''}`}>
       <button type="button" className="vocab-back" onClick={onBack}>
-        ‹ 全部生词
+        ‹ {backLabel}
       </button>
 
       {canPractice && (
@@ -211,7 +221,15 @@ export default function VocabDetail({
           onPractice={tabs ? undefined : onPractice}
         >
           <div className="vocab-detail-foot">
-            {ask ? (
+            {!saved ? (
+              <button
+                type="button"
+                className="vocab-detail-add"
+                onClick={() => onAdd?.(item)}
+              >
+                ＋ 加入生词本
+              </button>
+            ) : ask ? (
               <span className="vocab-confirm" role="group" aria-label={`删除 ${item.w}`}>
                 <span className="vocab-ask">确定移除「{item.w}」？</span>
                 <button type="button" className="vocab-keep" onClick={() => setAsk(false)}>
@@ -222,7 +240,7 @@ export default function VocabDetail({
                   className="vocab-drop"
                   onClick={() => {
                     removeWord(item)
-                    onBack?.()
+                    onRemoved?.()
                   }}
                 >
                   确认删除
