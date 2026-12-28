@@ -38,7 +38,13 @@ export default function PlayerScreen() {
   // true while a seek is in flight and playback should start as soon as it lands
   const pendingPlay = useRef(false)
   const fallbackTried = useRef(false)
-  const retryAt = useRef(0)
+  // Where playback is supposed to be. An element without a timeline cannot take
+  // a position — and iOS drops the request instead of remembering it — so a tap
+  // on 听本题 in the seconds before metadata arrives used to start the recording
+  // from zero. The position is parked here and applied as soon as the element is
+  // ready; it also survives a reload of the same file (stall retry, fallback).
+  const wantPos = useRef(null)
+  const seekTries = useRef(0)
 
   // ---- load pack + saved progress -------------------------------------
   useEffect(() => {
@@ -53,6 +59,9 @@ export default function PlayerScreen() {
         setPack(p)
         fallbackTried.current = false
         pendingPlay.current = false
+        // a position from the previous paper means nothing in this recording
+        wantPos.current = null
+        seekTries.current = 0
         setAudioError(null)
         setBuffering(false)
         const prog = loadProgress(p.id)
@@ -181,9 +190,15 @@ export default function PlayerScreen() {
     if (p && typeof p.catch === 'function') {
       p.catch((err) => {
         if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return
+        // Safari rejects play() while the file is still being fetched or a seek
+        // is in flight. That is not a broken recording: keep the request pending
+        // and let onSeeked / onCanPlay start it. Only a real media error is
+        // worth putting in front of the reader.
         pendingPlay.current = true
-        setBuffering(false)
-        setAudioError('音频加载失败')
+        if (a.error) {
+          setBuffering(false)
+          setAudioError('音频加载失败')
+        }
       })
     }
   }, [])
@@ -195,10 +210,20 @@ export default function PlayerScreen() {
       const a = audioRef.current
       if (!a) return
       const target = Math.max(0, Math.min(t, a.duration || t))
+      wantPos.current = target
+      seekTries.current = 0
       const wasPlaying = !a.paused
       if (wasPlaying || playAfter) pendingPlay.current = true
+      setCurrentTime(target)
+      // readyState 0 means there is no duration to seek against yet: park the
+      // request (onLoadedMetadata applies it) rather than let the browser start
+      // at the beginning
+      if (a.readyState < 1) {
+        setBuffering(true)
+        if (playAfter) attemptPlay()
+        return
+      }
       if (Math.abs(a.currentTime - target) < 0.05) {
-        setCurrentTime(target)
         if (playAfter) attemptPlay()
         else if (!wasPlaying) setBuffering(false)
         return
@@ -206,7 +231,6 @@ export default function PlayerScreen() {
       if (wasPlaying) a.pause()
       setBuffering(true)
       a.currentTime = target
-      setCurrentTime(target)
       // keep the play() call inside the user gesture for iOS; if the seek is
       // still in flight the browser waits, and onSeeked retries if it rejected
       if (playAfter) attemptPlay()
@@ -218,21 +242,14 @@ export default function PlayerScreen() {
     const a = audioRef.current
     if (!a) return
     // read the position from the element, not from state: this callback has to
-    // stay stable so the stall watchdog below is not reset on every tick
-    const target = a.currentTime || 0
+    // stay stable so the stall watchdog below is not reset on every tick. A
+    // parked position wins, because before metadata the element still reports 0
+    const target = wantPos.current ?? a.currentTime ?? 0
+    wantPos.current = target
     setAudioError(null)
     setBuffering(true)
     pendingPlay.current = true
     a.load()
-    const onReady = () => {
-      a.removeEventListener('loadedmetadata', onReady)
-      try {
-        a.currentTime = Math.min(target, a.duration || target)
-      } catch {
-        /* the retry will surface its own error if it still fails */
-      }
-    }
-    a.addEventListener('loadedmetadata', onReady)
   }, [])
 
   // A mobile stream that stalls can stay stalled: the element keeps reporting
@@ -706,19 +723,39 @@ export default function PlayerScreen() {
         onLoadedMetadata={(e) => {
           const a = e.currentTarget
           setDuration(a.duration || 0)
-          setBuffering(false)
-          if (retryAt.current > 0) {
-            const target = retryAt.current
-            retryAt.current = 0
+          // the file finally has a timeline: land the position that was asked
+          // for while it was still loading (initial tap, retry, new format)
+          const t = wantPos.current
+          if (t != null && Math.abs(a.currentTime - t) > 0.5) {
+            setBuffering(true)
             try {
-              a.currentTime = Math.min(target, a.duration || target)
+              a.currentTime = Math.min(t, a.duration || t)
             } catch {
               /* the element will report an error if it cannot seek */
             }
+          } else {
+            setBuffering(false)
           }
         }}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const a = e.currentTarget
+          setCurrentTime(a.currentTime)
+          // playback has moved past the parked spot, so it is no longer a
+          // request to be re-applied
+          if (wantPos.current != null && a.currentTime > wantPos.current + 1.5) {
+            wantPos.current = null
+          }
+        }}
         onSeeked={() => {
+          const a = audioRef.current
+          const t = wantPos.current
+          // iOS can drop a seek to a part that has not been fetched and report
+          // zero instead; ask once more rather than play the wrong minute
+          if (a && t != null && Math.abs(a.currentTime - t) > 1 && seekTries.current < 2) {
+            seekTries.current += 1
+            a.currentTime = Math.min(t, a.duration || t)
+            return
+          }
           // the new position is buffered: start playback if one was requested
           setBuffering(false)
           if (pendingPlay.current) {
@@ -735,7 +772,7 @@ export default function PlayerScreen() {
           const unsupported = a.error?.code === 4
           if (unsupported && pack.audioFallback && !fallbackTried.current) {
             fallbackTried.current = true
-            retryAt.current = a.currentTime || currentTime
+            wantPos.current = wantPos.current != null ? wantPos.current : a.currentTime || currentTime
             pendingPlay.current = pendingPlay.current || !a.paused
             a.src = base + pack.audioFallback
             a.load()
