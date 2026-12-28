@@ -20,18 +20,20 @@ export function loadDict() {
     })
     .then((data) => {
       const map = new Map()
+      const all = []
       for (const [w, py, pos, gloss, lvl] of data.entries || []) {
         const entry = { w, py, pos, gloss, lvl }
+        all.push(entry)
         const list = map.get(w)
         if (list) list.push(entry)
         else map.set(w, [entry])
       }
-      cache = { map, maxLen: data.maxLen || 3, size: map.size }
+      cache = { map, all, byLevel: new Map(), maxLen: data.maxLen || 3, size: map.size }
       return cache
     })
     .catch(() => {
       // a missing dictionary must not break reading: text just stays plain
-      cache = { map: new Map(), maxLen: 3, size: 0 }
+      cache = { map: new Map(), all: [], byLevel: new Map(), maxLen: 3, size: 0 }
       return cache
     })
   return pending
@@ -72,6 +74,30 @@ export function segment(text, dict) {
 export function levelLabel(lvl) {
   if (!lvl) return ''
   return lvl >= 7 ? 'HSK 7–9' : `HSK ${lvl} 级`
+}
+
+// the same thing where there is no room for 级: a chip, a badge on a row
+export function levelShort(lvl) {
+  if (!lvl) return ''
+  return lvl >= 7 ? 'HSK 7–9' : `HSK ${lvl}`
+}
+
+// Every word taught at one level, in the order the file already has, which is
+// pinyin order: a set reads like a word list instead of a pile. One row per
+// word — a headword with two readings belongs to one level, not two.
+export function levelEntries(dict, lvl) {
+  if (!dict || !dict.all || !lvl) return []
+  const done = dict.byLevel.get(lvl)
+  if (done) return done
+  const seen = new Set()
+  const out = []
+  for (const e of dict.all) {
+    if (e.lvl !== lvl || seen.has(e.w)) continue
+    seen.add(e.w)
+    out.push(e)
+  }
+  dict.byLevel.set(lvl, out)
+  return out
 }
 
 // the source data uses terse part-of-speech tags; only the ones a learner would
